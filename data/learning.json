@@ -1,0 +1,550 @@
+{
+ "schemaVersion": 1,
+ "status": "accumulating",
+ "updatedAt": "2026-12-13T23:45:23.794Z",
+ "lastScan": {
+  "at": "2026-12-13T23:45:23.794Z",
+  "scanned": 289,
+  "liquid": 123,
+  "detailed": 37,
+  "added": 0,
+  "resolved": 0,
+  "topLong": [
+   {
+    "sym": "BTW",
+    "score": 100,
+    "price": 4.3718
+   },
+   {
+    "sym": "DATA",
+    "score": 100,
+    "price": 0.06609
+   },
+   {
+    "sym": "EDEN",
+    "score": 95,
+    "price": 0.13403
+   }
+  ],
+  "topShort": [
+   {
+    "sym": "AT",
+    "score": 94,
+    "price": 0.06278
+   },
+   {
+    "sym": "RIVER",
+    "score": 69,
+    "price": 1.0117
+   },
+   {
+    "sym": "MON",
+    "score": 68,
+    "price": 0.006746
+   }
+  ],
+  "topGrid": {
+   "sym": "ZEC",
+   "score": 95,
+   "price": 721.51
+  }
+ },
+ "stats": {
+  "overall": {
+   "total": 7,
+   "pending": 7,
+   "resolved": 0,
+   "decisive": 0,
+   "wins": 0,
+   "winRate": null,
+   "avgRet": null
+  },
+  "byKind": {
+   "long-rec": {
+    "total": 3,
+    "pending": 3,
+    "resolved": 0,
+    "decisive": 0,
+    "wins": 0,
+    "winRate": null,
+    "avgRet": null
+   },
+   "short-rec": {
+    "total": 3,
+    "pending": 3,
+    "resolved": 0,
+    "decisive": 0,
+    "wins": 0,
+    "winRate": null,
+    "avgRet": null
+   },
+   "signal-long": {
+    "total": 0,
+    "pending": 0,
+    "resolved": 0,
+    "decisive": 0,
+    "wins": 0,
+    "winRate": null,
+    "avgRet": null
+   },
+   "signal-short": {
+    "total": 0,
+    "pending": 0,
+    "resolved": 0,
+    "decisive": 0,
+    "wins": 0,
+    "winRate": null,
+    "avgRet": null
+   },
+   "grid": {
+    "total": 1,
+    "pending": 1,
+    "resolved": 0,
+    "decisive": 0,
+    "wins": 0,
+    "winRate": null,
+    "avgRet": null
+   }
+  },
+  "byBucket": {
+   "90+": {
+    "total": 4,
+    "pending": 4,
+    "resolved": 0,
+    "decisive": 0,
+    "wins": 0,
+    "winRate": null,
+    "avgRet": null
+   },
+   "75–89": {
+    "total": 0,
+    "pending": 0,
+    "resolved": 0,
+    "decisive": 0,
+    "wins": 0,
+    "winRate": null,
+    "avgRet": null
+   },
+   "60–74": {
+    "total": 2,
+    "pending": 2,
+    "resolved": 0,
+    "decisive": 0,
+    "wins": 0,
+    "winRate": null,
+    "avgRet": null
+   },
+   "<60": {
+    "total": 0,
+    "pending": 0,
+    "resolved": 0,
+    "decisive": 0,
+    "wins": 0,
+    "winRate": null,
+    "avgRet": null
+   }
+  },
+  "byDir": {
+   "long": {
+    "total": 3,
+    "pending": 3,
+    "resolved": 0,
+    "decisive": 0,
+    "wins": 0,
+    "winRate": null,
+    "avgRet": null
+   },
+   "short": {
+    "total": 3,
+    "pending": 3,
+    "resolved": 0,
+    "decisive": 0,
+    "wins": 0,
+    "winRate": null,
+    "avgRet": null
+   },
+   "neutral": {
+    "total": 1,
+    "pending": 1,
+    "resolved": 0,
+    "decisive": 0,
+    "wins": 0,
+    "winRate": null,
+    "avgRet": null
+   }
+  },
+  "weights": {
+   "long-rec": 0,
+   "short-rec": 0,
+   "signal-long": 0,
+   "signal-short": 0,
+   "grid": 0
+  },
+  "bucketAdjustments": {
+   "90+": 0,
+   "75–89": 0,
+   "60–74": 0,
+   "<60": 0
+  },
+  "calibrating": false
+ },
+ "archive": {
+  "overall": {
+   "total": 0,
+   "resolved": 0,
+   "decisive": 0,
+   "wins": 0,
+   "retSum": 0,
+   "retCount": 0
+  },
+  "byKind": {
+   "long-rec": {
+    "total": 0,
+    "resolved": 0,
+    "decisive": 0,
+    "wins": 0,
+    "retSum": 0,
+    "retCount": 0
+   },
+   "short-rec": {
+    "total": 0,
+    "resolved": 0,
+    "decisive": 0,
+    "wins": 0,
+    "retSum": 0,
+    "retCount": 0
+   },
+   "signal-long": {
+    "total": 0,
+    "resolved": 0,
+    "decisive": 0,
+    "wins": 0,
+    "retSum": 0,
+    "retCount": 0
+   },
+   "signal-short": {
+    "total": 0,
+    "resolved": 0,
+    "decisive": 0,
+    "wins": 0,
+    "retSum": 0,
+    "retCount": 0
+   },
+   "grid": {
+    "total": 0,
+    "resolved": 0,
+    "decisive": 0,
+    "wins": 0,
+    "retSum": 0,
+    "retCount": 0
+   }
+  },
+  "byBucket": {
+   "90+": {
+    "total": 0,
+    "resolved": 0,
+    "decisive": 0,
+    "wins": 0,
+    "retSum": 0,
+    "retCount": 0
+   },
+   "75–89": {
+    "total": 0,
+    "resolved": 0,
+    "decisive": 0,
+    "wins": 0,
+    "retSum": 0,
+    "retCount": 0
+   },
+   "60–74": {
+    "total": 0,
+    "resolved": 0,
+    "decisive": 0,
+    "wins": 0,
+    "retSum": 0,
+    "retCount": 0
+   },
+   "<60": {
+    "total": 0,
+    "resolved": 0,
+    "decisive": 0,
+    "wins": 0,
+    "retSum": 0,
+    "retCount": 0
+   }
+  },
+  "byDir": {
+   "long": {
+    "total": 0,
+    "resolved": 0,
+    "decisive": 0,
+    "wins": 0,
+    "retSum": 0,
+    "retCount": 0
+   },
+   "short": {
+    "total": 0,
+    "resolved": 0,
+    "decisive": 0,
+    "wins": 0,
+    "retSum": 0,
+    "retCount": 0
+   },
+   "neutral": {
+    "total": 0,
+    "resolved": 0,
+    "decisive": 0,
+    "wins": 0,
+    "retSum": 0,
+    "retCount": 0
+   }
+  }
+ },
+ "samples": [
+  {
+   "id": "rec-long-BTW-1797205516921",
+   "ts": 1797205516921,
+   "sym": "BTW",
+   "instId": "BTW-USDT-SWAP",
+   "kind": "long-rec",
+   "direction": "long",
+   "score": 100,
+   "price": 4.372,
+   "atrPct": 4.72,
+   "pos72": 75,
+   "rsi14": 54,
+   "fundingPct": -0.3629,
+   "chg24": 0.99,
+   "oiUsd": 13270390,
+   "gridLow": null,
+   "gridHigh": null,
+   "checkpoints": {
+    "h1": {
+     "due": 1797209116921
+    },
+    "h4": {
+     "due": 1797219916921
+    },
+    "h24": {
+     "due": 1797291916921
+    }
+   },
+   "maxFavPct": 0,
+   "maxAdvPct": 0.0046,
+   "lastPrice": 4.3718,
+   "outcome": "pending",
+   "resolvedAt": null,
+   "finalRetPct": null
+  },
+  {
+   "id": "rec-long-DATA-1797205516921",
+   "ts": 1797205516921,
+   "sym": "DATA",
+   "instId": "DATA-USDT-SWAP",
+   "kind": "long-rec",
+   "direction": "long",
+   "score": 100,
+   "price": 0.06619,
+   "atrPct": 3.35,
+   "pos72": 76,
+   "rsi14": 73,
+   "fundingPct": -0.0903,
+   "chg24": 24.14,
+   "oiUsd": 1079636,
+   "gridLow": null,
+   "gridHigh": null,
+   "checkpoints": {
+    "h1": {
+     "due": 1797209116921
+    },
+    "h4": {
+     "due": 1797219916921
+    },
+    "h24": {
+     "due": 1797291916921
+    }
+   },
+   "maxFavPct": 0,
+   "maxAdvPct": 0.1511,
+   "lastPrice": 0.06609,
+   "outcome": "pending",
+   "resolvedAt": null,
+   "finalRetPct": null
+  },
+  {
+   "id": "rec-long-EDEN-1797205516921",
+   "ts": 1797205516921,
+   "sym": "EDEN",
+   "instId": "EDEN-USDT-SWAP",
+   "kind": "long-rec",
+   "direction": "long",
+   "score": 94,
+   "price": 0.1339,
+   "atrPct": 7.11,
+   "pos72": 92,
+   "rsi14": 76,
+   "fundingPct": 0.005,
+   "chg24": 48.53,
+   "oiUsd": 7380805,
+   "gridLow": null,
+   "gridHigh": null,
+   "checkpoints": {
+    "h1": {
+     "due": 1797209116921
+    },
+    "h4": {
+     "due": 1797219916921
+    },
+    "h24": {
+     "due": 1797291916921
+    }
+   },
+   "maxFavPct": 0.0971,
+   "maxAdvPct": 0,
+   "lastPrice": 0.13403,
+   "outcome": "pending",
+   "resolvedAt": null,
+   "finalRetPct": null
+  },
+  {
+   "id": "rec-short-AT-1797205516921",
+   "ts": 1797205516921,
+   "sym": "AT",
+   "instId": "AT-USDT-SWAP",
+   "kind": "short-rec",
+   "direction": "short",
+   "score": 95,
+   "price": 0.06277,
+   "atrPct": 6.43,
+   "pos72": 17,
+   "rsi14": 27,
+   "fundingPct": -0.0059,
+   "chg24": -57.81,
+   "oiUsd": 1004904,
+   "gridLow": null,
+   "gridHigh": null,
+   "checkpoints": {
+    "h1": {
+     "due": 1797209116921
+    },
+    "h4": {
+     "due": 1797219916921
+    },
+    "h24": {
+     "due": 1797291916921
+    }
+   },
+   "maxFavPct": 0,
+   "maxAdvPct": 0.0159,
+   "lastPrice": 0.06278,
+   "outcome": "pending",
+   "resolvedAt": null,
+   "finalRetPct": null
+  },
+  {
+   "id": "rec-short-RIVER-1797205516921",
+   "ts": 1797205516921,
+   "sym": "RIVER",
+   "instId": "RIVER-USDT-SWAP",
+   "kind": "short-rec",
+   "direction": "short",
+   "score": 69,
+   "price": 1.0118,
+   "atrPct": 6,
+   "pos72": 57,
+   "rsi14": 35,
+   "fundingPct": 0.0189,
+   "chg24": -6.53,
+   "oiUsd": 5109574,
+   "gridLow": null,
+   "gridHigh": null,
+   "checkpoints": {
+    "h1": {
+     "due": 1797209116921
+    },
+    "h4": {
+     "due": 1797219916921
+    },
+    "h24": {
+     "due": 1797291916921
+    }
+   },
+   "maxFavPct": 0.0099,
+   "maxAdvPct": 0,
+   "lastPrice": 1.0117,
+   "outcome": "pending",
+   "resolvedAt": null,
+   "finalRetPct": null
+  },
+  {
+   "id": "rec-short-MON-1797205516921",
+   "ts": 1797205516921,
+   "sym": "MON",
+   "instId": "MON-USDT-SWAP",
+   "kind": "short-rec",
+   "direction": "short",
+   "score": 68,
+   "price": 0.006744,
+   "atrPct": 1.93,
+   "pos72": 41,
+   "rsi14": 51,
+   "fundingPct": 0.0001,
+   "chg24": -7.34,
+   "oiUsd": 2285356,
+   "gridLow": null,
+   "gridHigh": null,
+   "checkpoints": {
+    "h1": {
+     "due": 1797209116921
+    },
+    "h4": {
+     "due": 1797219916921
+    },
+    "h24": {
+     "due": 1797291916921
+    }
+   },
+   "maxFavPct": 0,
+   "maxAdvPct": 0.0297,
+   "lastPrice": 0.006746,
+   "outcome": "pending",
+   "resolvedAt": null,
+   "finalRetPct": null
+  },
+  {
+   "id": "grid-ZEC-1797205516921",
+   "ts": 1797205516921,
+   "sym": "ZEC",
+   "instId": "ZEC-USDT-SWAP",
+   "kind": "grid",
+   "direction": "neutral",
+   "score": 94,
+   "price": 720.91,
+   "atrPct": 1.17,
+   "pos72": 45,
+   "rsi14": null,
+   "fundingPct": 0.0085,
+   "chg24": 0.82,
+   "oiUsd": 119277328,
+   "gridLow": 678.737,
+   "gridHigh": 763.083,
+   "checkpoints": {
+    "h1": {
+     "due": 1797209116921
+    },
+    "h4": {
+     "due": 1797219916921
+    },
+    "h24": {
+     "due": 1797291916921
+    }
+   },
+   "maxFavPct": 0,
+   "maxAdvPct": 0,
+   "lastPrice": 721.51,
+   "outcome": "pending",
+   "resolvedAt": null,
+   "finalRetPct": null
+  }
+ ]
+}
