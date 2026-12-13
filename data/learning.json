@@ -1,58 +1,58 @@
 {
  "schemaVersion": 1,
  "status": "accumulating",
- "updatedAt": "2026-12-13T23:45:23.794Z",
+ "updatedAt": "2026-12-13T23:51:22.669Z",
  "lastScan": {
-  "at": "2026-12-13T23:45:23.794Z",
+  "at": "2026-12-13T23:51:22.669Z",
   "scanned": 289,
-  "liquid": 123,
-  "detailed": 37,
-  "added": 0,
+  "liquid": 125,
+  "detailed": 25,
+  "added": 1,
   "resolved": 0,
   "topLong": [
    {
-    "sym": "BTW",
-    "score": 100,
-    "price": 4.3718
-   },
-   {
     "sym": "DATA",
     "score": 100,
-    "price": 0.06609
+    "price": 0.06635
+   },
+   {
+    "sym": "BTW",
+    "score": 95,
+    "price": 4.3403
    },
    {
     "sym": "EDEN",
-    "score": 95,
-    "price": 0.13403
+    "score": 94,
+    "price": 0.13401
    }
   ],
   "topShort": [
    {
     "sym": "AT",
-    "score": 94,
-    "price": 0.06278
+    "score": 97,
+    "price": 0.0623
    },
    {
     "sym": "RIVER",
-    "score": 69,
-    "price": 1.0117
+    "score": 70,
+    "price": 1.0097
    },
    {
-    "sym": "MON",
-    "score": 68,
-    "price": 0.006746
+    "sym": "INIT",
+    "score": 66,
+    "price": 0.16196
    }
   ],
   "topGrid": {
    "sym": "ZEC",
-   "score": 95,
-   "price": 721.51
+   "score": 96,
+   "price": 723.15
   }
  },
  "stats": {
   "overall": {
-   "total": 7,
-   "pending": 7,
+   "total": 8,
+   "pending": 8,
    "resolved": 0,
    "decisive": 0,
    "wins": 0,
@@ -70,8 +70,8 @@
     "avgRet": null
    },
    "short-rec": {
-    "total": 3,
-    "pending": 3,
+    "total": 4,
+    "pending": 4,
     "resolved": 0,
     "decisive": 0,
     "wins": 0,
@@ -126,8 +126,8 @@
     "avgRet": null
    },
    "60–74": {
-    "total": 2,
-    "pending": 2,
+    "total": 3,
+    "pending": 3,
     "resolved": 0,
     "decisive": 0,
     "wins": 0,
@@ -155,8 +155,8 @@
     "avgRet": null
    },
    "short": {
-    "total": 3,
-    "pending": 3,
+    "total": 4,
+    "pending": 4,
     "resolved": 0,
     "decisive": 0,
     "wins": 0,
@@ -330,8 +330,8 @@
     }
    },
    "maxFavPct": 0,
-   "maxAdvPct": 0.0046,
-   "lastPrice": 4.3718,
+   "maxAdvPct": 0.7251,
+   "lastPrice": 4.3403,
    "outcome": "pending",
    "resolvedAt": null,
    "finalRetPct": null
@@ -364,9 +364,9 @@
      "due": 1797291916921
     }
    },
-   "maxFavPct": 0,
+   "maxFavPct": 0.2417,
    "maxAdvPct": 0.1511,
-   "lastPrice": 0.06609,
+   "lastPrice": 0.06635,
    "outcome": "pending",
    "resolvedAt": null,
    "finalRetPct": null
@@ -401,7 +401,7 @@
    },
    "maxFavPct": 0.0971,
    "maxAdvPct": 0,
-   "lastPrice": 0.13403,
+   "lastPrice": 0.13401,
    "outcome": "pending",
    "resolvedAt": null,
    "finalRetPct": null
@@ -434,9 +434,9 @@
      "due": 1797291916921
     }
    },
-   "maxFavPct": 0,
+   "maxFavPct": 0.7488,
    "maxAdvPct": 0.0159,
-   "lastPrice": 0.06278,
+   "lastPrice": 0.0623,
    "outcome": "pending",
    "resolvedAt": null,
    "finalRetPct": null
@@ -469,9 +469,9 @@
      "due": 1797291916921
     }
    },
-   "maxFavPct": 0.0099,
+   "maxFavPct": 0.2076,
    "maxAdvPct": 0,
-   "lastPrice": 1.0117,
+   "lastPrice": 1.0097,
    "outcome": "pending",
    "resolvedAt": null,
    "finalRetPct": null
@@ -505,8 +505,8 @@
     }
    },
    "maxFavPct": 0,
-   "maxAdvPct": 0.0297,
-   "lastPrice": 0.006746,
+   "maxAdvPct": 0.2817,
+   "lastPrice": 0.006763,
    "outcome": "pending",
    "resolvedAt": null,
    "finalRetPct": null
@@ -541,7 +541,42 @@
    },
    "maxFavPct": 0,
    "maxAdvPct": 0,
-   "lastPrice": 721.51,
+   "lastPrice": 723.15,
+   "outcome": "pending",
+   "resolvedAt": null,
+   "finalRetPct": null
+  },
+  {
+   "id": "rec-short-INIT-1797205882669",
+   "ts": 1797205882669,
+   "sym": "INIT",
+   "instId": "INIT-USDT-SWAP",
+   "kind": "short-rec",
+   "direction": "short",
+   "score": 66,
+   "price": 0.16196,
+   "atrPct": 13.32,
+   "pos72": 30,
+   "rsi14": 53,
+   "fundingPct": -0.0553,
+   "chg24": 9.06,
+   "oiUsd": 2096249,
+   "gridLow": null,
+   "gridHigh": null,
+   "checkpoints": {
+    "h1": {
+     "due": 1797209482669
+    },
+    "h4": {
+     "due": 1797220282669
+    },
+    "h24": {
+     "due": 1797292282669
+    }
+   },
+   "maxFavPct": 0,
+   "maxAdvPct": 0,
+   "lastPrice": 0.16196,
    "outcome": "pending",
    "resolvedAt": null,
    "finalRetPct": null
