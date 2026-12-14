@@ -807,11 +807,27 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       " 次 · " + bgNum(c.coins) + " 幣 · 共 " + bgNum(c.rows).toLocaleString() + " 筆 · 更新 " +
       fmtWhen(c.lastAt) + stale + "</p>";
   }
+  function bgGate() {
+    var cal = (bgData && bgData.calibration) || {}, c = (bgData && bgData.coverage) || {};
+    var need = bgNum(cal.minSettledBatches || c.minSettledBatches) || 6;
+    var done = bgNum(cal.settledBatches4 != null ? cal.settledBatches4 : c.settledBatches4);
+    return { done: done, need: need, open: cal.adjustmentActive === true || done >= need };
+  }
+  function bgGateOpen() { return bgGate().open; }
+  function bgGateLine() {
+    if (!bgData) return "";
+    var g = bgGate();
+    return '<p class="sub">校準門檻：已結算 ' + g.done + "/" + g.need + " 批" +
+      (g.open
+        ? "，已滿 " + g.need + " 批不同時段，開始依勝率調整分數（上限 ±10 分）。"
+        : "，滿 " + g.need + " 批才開始調整分數（避免單一時段市場方向誤導），目前只顯示勝率不調整。") +
+      "</p>";
+  }
   function bgBucketRows(kind, label) {
     var cal = (bgData.calibration || {})[kind];
     if (!cal) return "";
     var rows = Object.keys(cal.buckets).map(function (b) {
-      var a = cal.buckets[b]; a = { n4: bgNum(a.n4), n24: bgNum(a.n24), winRate4: bgNum(a.winRate4), avgRet4: bgNum(a.avgRet4), avgRet24: bgNum(a.avgRet24), avgMfe24: bgNum(a.avgMfe24), avgMae24: bgNum(a.avgMae24), adjustment: bgNum(a.adjustment) };
+      var a = cal.buckets[b]; a = { n4: bgNum(a.n4), n24: bgNum(a.n24), winRate4: bgNum(a.winRate4), avgRet4: bgNum(a.avgRet4), avgRet24: bgNum(a.avgRet24), avgMfe24: bgNum(a.avgMfe24), avgMae24: bgNum(a.avgMae24), adjustment: bgGateOpen() ? bgNum(a.adjustment) : 0 };
       var right = a.n4 >= 10
         ? "勝率 " + Math.round(a.winRate4 * 100) + "% · 4h均 " + fmtPct(a.avgRet4) +
           (a.n24 ? " · 24h均 " + fmtPct(a.avgRet24) + " · MFE " + fmtPct(a.avgMfe24) + " / MAE " + fmtPct(a.avgMae24) : "") +
@@ -842,7 +858,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       "</div>" +
       '<p class="sub" style="margin-top:8px">累計 ' + bgNum(c.rows).toLocaleString() + " 筆幣種紀錄 · 有評分 " +
         bgNum(c.scoredCoins) + " 幣 · 原始檔 " + bgNum(c.rawFiles) + " 個（" + esc(c.rawFirstDay || "—") + " 起）· " +
-        archived + " · 結算至 " + fmtWhen(c.settledThrough) + "</p>" +
+        archived + " · 結算至 " + fmtWhen(c.settledThrough) + "</p>" + bgGateLine() +
       bgBucketRows("long", "做多") + bgBucketRows("short", "做空") + bgBucketRows("grid", "網格") +
       legacy +
       '<p class="note">背景資料由 GitHub Actions 每 15 分鐘掃描全部幣種累積（與本頁相同評分公式），' +
@@ -850,7 +866,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       "儲存不是無上限（約 2.2 MB/天原始、壓縮後約 0.9 MB/天）。排程可能被 GitHub 延遲或漏跑，" +
       "實際間隔以快照時間為準；15 分鐘觀測看不到盤中極值，MFE/MAE 為觀測點近似。" +
       "校準樣本每幣每 4 小時最多計 1 筆（24h 標籤每幣每天最多 1 筆），避免連續快照灌水；" +
-      "調整上限 ±10 分、未滿 10 筆不校準。與這台裝置的本機學習分開計算。</p>";
+      "調整上限 ±10 分、未滿 10 筆不校準，且需滿 6 批不同時段結算才開始調整" +
+      "（單一批次是全部幣種同漲同跌，勝率反映市場方向而非評分品質）。與這台裝置的本機學習分開計算。</p>";
   }
   function panelHtml(cal) {
     var o = cal.overall;

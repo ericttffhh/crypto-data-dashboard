@@ -34,7 +34,13 @@
  *      do not inflate the sample count. Adjustment is bounded to
  *      +/-10 points, zero until 10 decisive samples, and shrunk by
  *      n/(n+100) because cross-coin samples are still correlated
- *      through the market factor.
+ *      through the market factor. On top of that, adjustments stay
+ *      at zero until 6 distinct settled batches (separate snapshot
+ *      periods that contributed counted 4h samples) have matured:
+ *      one batch is ~288 coins moving together, so its win rate
+ *      mostly reflects that period's market direction, not score
+ *      quality. Win rates and sample counts are still published
+ *      before the gate opens; only the adjustment is held at 0.
  *   5. Writes data/learning.json (summary + calibration only; this is
  *      what the website reads) and data/state.json (watermarks and
  *      aggregates). Raw day files older than today are gzipped in
@@ -72,6 +78,7 @@ const RETENTION_DAYS = 90;
 const FIELDS = ["sym", "price", "chg24", "volK", "oiK", "fund", "atr", "pos72", "rsi", "chg1h", "chg4h", "chg72", "volSpike", "long", "short", "grid"];
 const BUCKETS = ["90+", "80–89", "70–79", "60–69", "50–59", "<50"];
 const KINDS = ["long", "short", "grid"];
+const MIN_SETTLED_BATCHES = 6; // distinct settled periods before adjusting
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const num = (v) => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
@@ -359,6 +366,8 @@ function initialState(now) {
     watermark24: now - 60000,
     lastCounted: {},   // sym -> [longTs, shortTs, gridTs] last counted sample
     lastCounted24: {}, // sym -> [longTs, shortTs, gridTs] for 24h labels
+    settledBatchTimes4: [],  // snapshot times (ms) that contributed counted 4h samples
+    settledBatchTimes24: [], // same for 24h labels
     aggs: emptyAggs(),
     legacy: null,      // pre-v2 top-pick samples summary, preserved as-is
     missedSettlements: 0,
@@ -370,6 +379,17 @@ async function loadState(now) {
     if (!data || data.schemaVersion !== 2 || !data.aggs) throw new Error("state.json 結構不正確");
     if (!data.lastCounted || Array.isArray(data.lastCounted)) data.lastCounted = {};
     if (!data.lastCounted24 || Array.isArray(data.lastCounted24)) data.lastCounted24 = {};
+    // Migration: seed settled-batch times from the last counted
+    // sample times already on record (exact while only the latest
+    // batch exists, which is when this field was introduced).
+    if (!Array.isArray(data.settledBatchTimes4)) {
+      data.settledBatchTimes4 = clusterBatchTimes(
+        Object.values(data.lastCounted).flat(), 2 * HOUR);
+    }
+    if (!Array.isArray(data.settledBatchTimes24)) {
+      data.settledBatchTimes24 = clusterBatchTimes(
+        Object.values(data.lastCounted24).flat(), 12 * HOUR);
+    }
     // Migration from the single-watermark version: 4h labels used to
     // wait for the 24h window, and the initial watermark equalled the
     // first snapshot time, which would have skipped it forever. If
@@ -404,6 +424,24 @@ async function loadState(now) {
 const bucketOf = (score) =>
   score >= 90 ? "90+" : score >= 80 ? "80–89" : score >= 70 ? "70–79" :
   score >= 60 ? "60–69" : score >= 50 ? "50–59" : "<50";
+
+/* A settled batch is a snapshot period that contributed at least
+ * one counted sample. Counted times within half the spacing window
+ * of the previous batch are the same period (straggler coins first
+ * becoming scoreable a snapshot or two later must not inflate the
+ * batch count), so a new batch needs a >=2h gap for 4h labels and
+ * >=12h for 24h labels. */
+function clusterBatchTimes(times, minGapMs) {
+  const out = [];
+  for (const t of [...new Set(times.filter((v) => v > 0))].sort((a, b) => a - b)) {
+    if (!out.length || t - out[out.length - 1] >= minGapMs) out.push(t);
+  }
+  return out;
+}
+function noteSettledBatch(state, key, tMs, minGapMs) {
+  const arr = state[key];
+  if (!arr.length || tMs - arr[arr.length - 1] >= minGapMs) arr.push(tMs);
+}
 
 /* Settle snapshots in (watermark, now-horizon] for one horizon
  * (4h: 1h/4h returns; 24h: 24h return + MFE/MAE) using the raw price
@@ -486,6 +524,7 @@ async function settle(state, now, horizonH) {
           const last = (state.lastCounted[sym] ||= [0, 0, 0]);
           if (p4 !== null && tMs - last[ki] >= 4 * HOUR) {
             last[ki] = tMs;
+            noteSettledBatch(state, "settledBatchTimes4", tMs, 2 * HOUR);
             const r4 = ret(p4);
             const win = kind === "grid"
               ? Math.abs(p4 / price - 1) * 100 < clamp(5 * Math.max(r[idx.atr] || 0.8, 0.15), 3.5, 15)
@@ -501,6 +540,7 @@ async function settle(state, now, horizonH) {
           const last24 = (state.lastCounted24[sym] ||= [0, 0, 0]);
           if (p24 !== null && tMs - last24[ki] >= DAY) {
             last24[ki] = tMs;
+            noteSettledBatch(state, "settledBatchTimes24", tMs, 12 * HOUR);
             // MFE/MAE from 15-min observations inside (t, t+24h]
             let hiP = price, loP = price;
             for (const [pt, pp] of pts) {
@@ -587,15 +627,15 @@ async function pendingCounts(state, now) {
 }
 
 /* ---------- formatting for the website ---------- */
-function adjustment(agg) {
-  if (!agg || agg.n4 < 10) return 0;
+function adjustment(agg, gateOpen) {
+  if (!gateOpen || !agg || agg.n4 < 10) return 0;
   const winRate = agg.wins4 / agg.n4;
   const avgRet = agg.ret4 / agg.n4;
   const conf = agg.n4 / (agg.n4 + 100); // cross-coin correlation shrink
   const adj = ((winRate - 0.5) * 20 + clamp(avgRet, -2, 2) * 1.5) * conf;
   return round(clamp(adj, -10, 10), 1);
 }
-function formatAgg(agg, pending, pending24) {
+function formatAgg(agg, pending, pending24, gateOpen) {
   return {
     n4: agg.n4,
     pending: pending || 0,
@@ -608,17 +648,23 @@ function formatAgg(agg, pending, pending24) {
     avgMfe24: agg.n24 ? round(agg.mfe / agg.n24, 4) : null,
     avgMae24: agg.n24 ? round(agg.mae / agg.n24, 4) : null,
     breakoutRate24: agg.n24 ? round(agg.breakouts24 / agg.n24, 4) : null,
-    adjustment: adjustment(agg),
+    adjustment: adjustment(agg, gateOpen),
   };
 }
-function formatCalibration(aggs, pending) {
-  const out = { horizonH: 4, spacingH: 4, labelWindowH: 24, maxAdjustment: 10, minSamples: 10 };
+function formatCalibration(aggs, pending, settledBatches4, settledBatches24) {
+  const gateOpen = settledBatches4 >= MIN_SETTLED_BATCHES;
+  const out = {
+    horizonH: 4, spacingH: 4, labelWindowH: 24, maxAdjustment: 10, minSamples: 10,
+    minSettledBatches: MIN_SETTLED_BATCHES,
+    settledBatches4, settledBatches24,
+    adjustmentActive: gateOpen,
+  };
   for (const kind of KINDS) {
     const p = pending && pending.counts[kind];
     out[kind] = {
-      overall: formatAgg(aggs[kind].overall, p && p.pending.overall, p && p.pending24.overall),
+      overall: formatAgg(aggs[kind].overall, p && p.pending.overall, p && p.pending24.overall, gateOpen),
       buckets: Object.fromEntries(BUCKETS.map((b) => [
-        b, formatAgg(aggs[kind].buckets[b], p && p.pending.buckets[b], p && p.pending24.buckets[b]),
+        b, formatAgg(aggs[kind].buckets[b], p && p.pending.buckets[b], p && p.pending24.buckets[b], gateOpen),
       ])),
     };
   }
@@ -640,6 +686,8 @@ async function main() {
     state.aggs = emptyAggs();
     state.lastCounted = {};
     state.lastCounted24 = {};
+    state.settledBatchTimes4 = [];
+    state.settledBatchTimes24 = [];
     const names = await listRaw();
     state.watermark = state.watermark4 = state.watermark24 =
       names.length ? Date.parse(names[0].slice(0, 10) + "T00:00:00Z") - 1 : now - 60000;
@@ -698,7 +746,7 @@ async function main() {
     .map((r) => ({ sym: r.sym, score: r[key], price: r.price }));
   const learning = {
     schemaVersion: 2,
-    status: state.aggs.long.overall.n4 >= 10 ? "calibrating" : "accumulating",
+    status: state.settledBatchTimes4.length >= MIN_SETTLED_BATCHES && state.aggs.long.overall.n4 >= 10 ? "calibrating" : "accumulating",
     updatedAt: new Date(now).toISOString(),
     frequencyMin: 15,
     coverage: {
@@ -719,6 +767,9 @@ async function main() {
       rawLastDay: coverage.lastDay,
       retentionDays: RETENTION_DAYS,
       archivedMonths: coverage.archivedMonths,
+      settledBatches4: state.settledBatchTimes4.length,
+      settledBatches24: state.settledBatchTimes24.length,
+      minSettledBatches: MIN_SETTLED_BATCHES,
       settledThrough: new Date(state.watermark24).toISOString(),
       settled4Through: new Date(state.watermark4).toISOString(),
       settled24Through: new Date(state.watermark24).toISOString(),
@@ -730,7 +781,7 @@ async function main() {
       settled4Snapshots: settled4, settled24Snapshots: settled24,
       topLong: top("long"), topShort: top("short"), topGrid: top("grid").slice(0, 1)[0] || null,
     },
-    calibration: formatCalibration(state.aggs, pending),
+    calibration: formatCalibration(state.aggs, pending, state.settledBatchTimes4.length, state.settledBatchTimes24.length),
     rubik,
     legacy: state.legacy,
     notes: [
@@ -738,6 +789,7 @@ async function main() {
       "15分鐘觀測看不到盤中極值，MFE/MAE 為觀測點近似",
       "4小時成績滿4小時就結算，24小時成績滿24小時結算；pending 為已記錄但還沒到結算時間的筆數",
       "校準樣本每幣每4小時最多計1筆（24h標籤每幣每天最多1筆），避免連續快照灌水",
+      "校準調整需滿6批不同時段結算才啟動：單一批次是全部幣種同漲同跌，勝率反映市場方向而非評分品質；門檻前只顯示勝率與樣本，調整為0",
       "原始檔保留90天，之後封存到 GitHub Release 並從 repo 工作樹移除；儲存不是無上限",
     ],
   };
@@ -746,7 +798,9 @@ async function main() {
   console.log(`scan ok: scanned=${scanned} coins=${rows.length} scored=${scored} appended=${appended} ` +
     `settled4=${settled4} settled24=${settled24} pending=${pending.counts.long.pending.overall} ` +
     `nextMature=${pending.nextMatureAt ? new Date(pending.nextMatureAt).toISOString() : "-"} snapshots=${state.totals.scans} rows=${state.totals.rows} ` +
-    `rawBytes=${coverage.bytes} longN4=${state.aggs.long.overall.n4} status=${learning.status}`);
+    `rawBytes=${coverage.bytes} longN4=${state.aggs.long.overall.n4} ` +
+    `settledBatches4=${state.settledBatchTimes4.length}/${MIN_SETTLED_BATCHES} ` +
+    `adjustmentActive=${learning.calibration.adjustmentActive} status=${learning.status}`);
 }
 
 main().catch((err) => {
