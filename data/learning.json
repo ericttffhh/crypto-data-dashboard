@@ -1,36 +1,36 @@
 {
  "schemaVersion": 2,
  "status": "calibrating",
- "updatedAt": "2026-12-14T12:14:16.613Z",
+ "updatedAt": "2026-12-14T12:29:24.578Z",
  "frequencyMin": 15,
  "coverage": {
-  "snapshots": 14,
-  "rows": 4032,
+  "snapshots": 15,
+  "rows": 4320,
   "coins": 288,
-  "scoredCoins": 267,
+  "scoredCoins": 265,
   "firstAt": "2026-12-14T08:04:07.157Z",
   "firstSnapshotAt": "2026-12-14T08:04:07.157Z",
-  "nextMatureAt": "2026-12-14T12:15:10.000Z",
+  "nextMatureAt": "2026-12-14T13:25:43.000Z",
   "nextMature24At": "2026-12-15T08:04:07.000Z",
   "pendingSnapshots": 13,
-  "pendingSamples": 269,
-  "lastAt": "2026-12-14T12:14:16.613Z",
-  "rawBytes": 322121,
+  "pendingSamples": 286,
+  "lastAt": "2026-12-14T12:29:24.578Z",
+  "rawBytes": 345082,
   "rawFiles": 1,
   "rawFirstDay": "2026-12-14",
   "rawLastDay": "2026-12-14",
   "retentionDays": 90,
   "archivedMonths": [],
   "settledThrough": "2026-12-14T08:04:06.157Z",
-  "settled4Through": "2026-12-14T08:14:16.613Z",
+  "settled4Through": "2026-12-14T08:29:24.578Z",
   "settled24Through": "2026-12-14T08:04:06.157Z",
   "missedSettlements": 0
  },
  "lastScan": {
-  "at": "2026-12-14T12:14:16.613Z",
+  "at": "2026-12-14T12:29:24.578Z",
   "scanned": 288,
   "coins": 288,
-  "scored": 267,
+  "scored": 265,
   "appended": true,
   "settledSnapshots": 1,
   "settled4Snapshots": 1,
@@ -39,40 +39,40 @@
    {
     "sym": "EDEN",
     "score": 100,
-    "price": 0.14419
+    "price": 0.15118
    },
    {
     "sym": "BTW",
     "score": 100,
-    "price": 4.0313
+    "price": 4.1412
    },
    {
-    "sym": "CFX",
+    "sym": "TRUMP",
     "score": 100,
-    "price": 0.02855
+    "price": 0.8214
    }
   ],
   "topShort": [
    {
     "sym": "TRUTH",
     "score": 100,
-    "price": 0.005604
+    "price": 0.005418
    },
    {
     "sym": "SENT",
-    "score": 94,
-    "price": 0.02348
+    "score": 95,
+    "price": 0.02342
    },
    {
     "sym": "KITE",
-    "score": 87,
-    "price": 0.06786
+    "score": 86,
+    "price": 0.0679
    }
   ],
   "topGrid": {
-   "sym": "ETH",
-   "score": 95,
-   "price": 1448.74
+   "sym": "SOL",
+   "score": 97,
+   "price": 57.24
   }
  },
  "calibration": {
@@ -83,12 +83,12 @@
   "minSamples": 10,
   "long": {
    "overall": {
-    "n4": 277,
-    "pending": 269,
+    "n4": 288,
+    "pending": 286,
     "pending24": 288,
-    "winRate4": 0.1444,
-    "avgRet4": -1.2053,
-    "avgRet1": -0.7736,
+    "winRate4": 0.1424,
+    "avgRet4": -1.1928,
+    "avgRet1": -0.7702,
     "n24": 0,
     "avgRet24": null,
     "avgMfe24": null,
@@ -99,7 +99,7 @@
    "buckets": {
     "90+": {
      "n4": 7,
-     "pending": 6,
+     "pending": 7,
      "pending24": 7,
      "winRate4": 0.1429,
      "avgRet4": -3.6336,
@@ -113,7 +113,7 @@
     },
     "80–89": {
      "n4": 3,
-     "pending": 1,
+     "pending": 2,
      "pending24": 3,
      "winRate4": 0.3333,
      "avgRet4": -1.536,
@@ -126,26 +126,26 @@
      "adjustment": 0
     },
     "70–79": {
-     "n4": 12,
-     "pending": 6,
+     "n4": 13,
+     "pending": 5,
      "pending24": 13,
-     "winRate4": 0.5,
-     "avgRet4": -0.4836,
-     "avgRet1": 0.4271,
+     "winRate4": 0.4615,
+     "avgRet4": -0.566,
+     "avgRet1": 0.311,
      "n24": 0,
      "avgRet24": null,
      "avgMfe24": null,
      "avgMae24": null,
      "breakoutRate24": null,
-     "adjustment": -0.1
+     "adjustment": -0.2
     },
     "60–69": {
-     "n4": 32,
-     "pending": 14,
+     "n4": 33,
+     "pending": 15,
      "pending24": 33,
-     "winRate4": 0.1563,
-     "avgRet4": -1.0576,
-     "avgRet1": -0.8298,
+     "winRate4": 0.1515,
+     "avgRet4": -1.0723,
+     "avgRet1": -0.8313,
      "n24": 0,
      "avgRet24": null,
      "avgMfe24": null,
@@ -154,12 +154,12 @@
      "adjustment": -2.1
     },
     "50–59": {
-     "n4": 96,
-     "pending": 44,
+     "n4": 99,
+     "pending": 46,
      "pending24": 99,
-     "winRate4": 0.1042,
-     "avgRet4": -1.0273,
-     "avgRet1": -0.8592,
+     "winRate4": 0.1111,
+     "avgRet4": -1.0096,
+     "avgRet1": -0.8648,
      "n24": 0,
      "avgRet24": null,
      "avgMfe24": null,
@@ -168,35 +168,35 @@
      "adjustment": -4.6
     },
     "<50": {
-     "n4": 127,
-     "pending": 198,
+     "n4": 133,
+     "pending": 211,
      "pending24": 133,
-     "winRate4": 0.1339,
-     "avgRet4": -1.3036,
-     "avgRet1": -0.7979,
+     "winRate4": 0.1278,
+     "avgRet4": -1.284,
+     "avgRet1": -0.7801,
      "n24": 0,
      "avgRet24": null,
      "avgMfe24": null,
      "avgMae24": null,
      "breakoutRate24": null,
-     "adjustment": -5.2
+     "adjustment": -5.3
     }
    }
   },
   "short": {
    "overall": {
-    "n4": 277,
-    "pending": 269,
+    "n4": 288,
+    "pending": 286,
     "pending24": 288,
-    "winRate4": 0.852,
-    "avgRet4": 1.2053,
-    "avgRet1": 0.7736,
+    "winRate4": 0.8542,
+    "avgRet4": 1.1928,
+    "avgRet1": 0.7702,
     "n24": 0,
     "avgRet24": null,
     "avgMfe24": null,
     "avgMae24": null,
     "breakoutRate24": null,
-    "adjustment": 6.5
+    "adjustment": 6.6
    },
    "buckets": {
     "90+": {
@@ -214,12 +214,12 @@
      "adjustment": 0
     },
     "80–89": {
-     "n4": 1,
-     "pending": 7,
+     "n4": 2,
+     "pending": 6,
      "pending24": 2,
      "winRate4": 1,
-     "avgRet4": 1.6188,
-     "avgRet1": 1.1563,
+     "avgRet4": 1.6339,
+     "avgRet1": 0.9773,
      "n24": 0,
      "avgRet24": null,
      "avgMfe24": null,
@@ -229,7 +229,7 @@
     },
     "70–79": {
      "n4": 14,
-     "pending": 25,
+     "pending": 27,
      "pending24": 14,
      "winRate4": 0.8571,
      "avgRet4": 1.6652,
@@ -242,40 +242,40 @@
      "adjustment": 1.2
     },
     "60–69": {
-     "n4": 40,
-     "pending": 92,
+     "n4": 41,
+     "pending": 100,
      "pending24": 41,
-     "winRate4": 0.75,
-     "avgRet4": 0.8665,
-     "avgRet1": 0.5863,
+     "winRate4": 0.7561,
+     "avgRet4": 0.8741,
+     "avgRet1": 0.5596,
      "n24": 0,
      "avgRet24": null,
      "avgMfe24": null,
      "avgMae24": null,
      "breakoutRate24": null,
-     "adjustment": 1.8
+     "adjustment": 1.9
     },
     "50–59": {
-     "n4": 92,
-     "pending": 79,
+     "n4": 97,
+     "pending": 83,
      "pending24": 97,
-     "winRate4": 0.9348,
-     "avgRet4": 1.3054,
-     "avgRet1": 0.7255,
+     "winRate4": 0.9381,
+     "avgRet4": 1.2731,
+     "avgRet1": 0.7227,
      "n24": 0,
      "avgRet24": null,
      "avgMfe24": null,
      "avgMae24": null,
      "breakoutRate24": null,
-     "adjustment": 5.1
+     "adjustment": 5.3
     },
     "<50": {
-     "n4": 128,
-     "pending": 64,
+     "n4": 132,
+     "pending": 68,
      "pending24": 132,
-     "winRate4": 0.8203,
-     "avgRet4": 1.1533,
-     "avgRet1": 0.7502,
+     "winRate4": 0.8182,
+     "avgRet4": 1.1443,
+     "avgRet1": 0.7569,
      "n24": 0,
      "avgRet24": null,
      "avgMfe24": null,
@@ -287,23 +287,23 @@
   },
   "grid": {
    "overall": {
-    "n4": 277,
-    "pending": 269,
+    "n4": 288,
+    "pending": 286,
     "pending24": 288,
-    "winRate4": 0.9964,
-    "avgRet4": 1.7195,
-    "avgRet1": 1.1672,
+    "winRate4": 0.9965,
+    "avgRet4": 1.6915,
+    "avgRet1": 1.1523,
     "n24": 0,
     "avgRet24": null,
     "avgMfe24": null,
     "avgMae24": null,
     "breakoutRate24": null,
-    "adjustment": 9.2
+    "adjustment": 9.3
    },
    "buckets": {
     "90+": {
      "n4": 2,
-     "pending": 4,
+     "pending": 6,
      "pending24": 2,
      "winRate4": 1,
      "avgRet4": 1.1343,
@@ -316,40 +316,40 @@
      "adjustment": 0
     },
     "80–89": {
-     "n4": 13,
-     "pending": 15,
+     "n4": 14,
+     "pending": 14,
      "pending24": 14,
      "winRate4": 1,
-     "avgRet4": 1.2498,
-     "avgRet1": 1.0128,
+     "avgRet4": 1.2271,
+     "avgRet1": 0.9952,
      "n24": 0,
      "avgRet24": null,
      "avgMfe24": null,
      "avgMae24": null,
      "breakoutRate24": null,
-     "adjustment": 1.4
+     "adjustment": 1.5
     },
     "70–79": {
-     "n4": 108,
-     "pending": 74,
+     "n4": 113,
+     "pending": 77,
      "pending24": 113,
      "winRate4": 1,
-     "avgRet4": 1.4228,
-     "avgRet1": 0.9026,
+     "avgRet4": 1.3946,
+     "avgRet1": 0.9017,
      "n24": 0,
      "avgRet24": null,
      "avgMfe24": null,
      "avgMae24": null,
      "breakoutRate24": null,
-     "adjustment": 6.3
+     "adjustment": 6.4
     },
     "60–69": {
-     "n4": 91,
-     "pending": 96,
+     "n4": 92,
+     "pending": 106,
      "pending24": 92,
      "winRate4": 1,
-     "avgRet4": 1.4598,
-     "avgRet1": 0.9006,
+     "avgRet4": 1.4607,
+     "avgRet1": 0.9004,
      "n24": 0,
      "avgRet24": null,
      "avgMfe24": null,
@@ -358,32 +358,32 @@
      "adjustment": 5.8
     },
     "50–59": {
-     "n4": 33,
-     "pending": 48,
+     "n4": 35,
+     "pending": 49,
      "pending24": 35,
      "winRate4": 1,
-     "avgRet4": 1.9357,
-     "avgRet1": 1.3658,
+     "avgRet4": 1.9032,
+     "avgRet1": 1.3332,
      "n24": 0,
      "avgRet24": null,
      "avgMfe24": null,
      "avgMae24": null,
      "breakoutRate24": null,
-     "adjustment": 3.2
+     "adjustment": 3.3
     },
     "<50": {
-     "n4": 30,
-     "pending": 32,
+     "n4": 32,
+     "pending": 34,
      "pending24": 32,
-     "winRate4": 0.9667,
-     "avgRet4": 3.5801,
-     "avgRet1": 2.7958,
+     "winRate4": 0.9688,
+     "avgRet4": 3.4098,
+     "avgRet1": 2.6488,
      "n24": 0,
      "avgRet24": null,
      "avgMfe24": null,
      "avgMae24": null,
      "breakoutRate24": null,
-     "adjustment": 2.8
+     "adjustment": 3
     }
    }
   }
