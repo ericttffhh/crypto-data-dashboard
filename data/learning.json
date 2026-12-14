@@ -1,21 +1,21 @@
 {
  "schemaVersion": 2,
  "status": "accumulating",
- "updatedAt": "2026-12-14T11:14:23.584Z",
+ "updatedAt": "2026-12-14T11:29:23.630Z",
  "frequencyMin": 15,
  "coverage": {
-  "snapshots": 10,
-  "rows": 2880,
+  "snapshots": 11,
+  "rows": 3168,
   "coins": 288,
-  "scoredCoins": 269,
+  "scoredCoins": 263,
   "firstAt": "2026-12-14T08:04:07.157Z",
   "firstSnapshotAt": "2026-12-14T08:04:07.157Z",
   "nextMatureAt": "2026-12-14T12:04:07.000Z",
   "nextMature24At": "2026-12-15T08:04:07.000Z",
-  "pendingSnapshots": 10,
+  "pendingSnapshots": 11,
   "pendingSamples": 288,
-  "lastAt": "2026-12-14T11:14:23.584Z",
-  "rawBytes": 230018,
+  "lastAt": "2026-12-14T11:29:23.630Z",
+  "rawBytes": 252986,
   "rawFiles": 1,
   "rawFirstDay": "2026-12-14",
   "rawLastDay": "2026-12-14",
@@ -27,10 +27,10 @@
   "missedSettlements": 0
  },
  "lastScan": {
-  "at": "2026-12-14T11:14:23.584Z",
+  "at": "2026-12-14T11:29:23.630Z",
   "scanned": 288,
   "coins": 288,
-  "scored": 269,
+  "scored": 263,
   "appended": true,
   "settledSnapshots": 0,
   "settled4Snapshots": 0,
@@ -39,40 +39,40 @@
    {
     "sym": "EDEN",
     "score": 100,
-    "price": 0.13766
-   },
-   {
-    "sym": "INIT",
-    "score": 100,
-    "price": 0.15456
+    "price": 0.14002
    },
    {
     "sym": "TRUMP",
     "score": 100,
-    "price": 0.8247
+    "price": 0.8254
+   },
+   {
+    "sym": "NES",
+    "score": 100,
+    "price": 0.1046
    }
   ],
   "topShort": [
    {
-    "sym": "TRUTH",
-    "score": 100,
-    "price": 0.005671
-   },
-   {
     "sym": "SENT",
-    "score": 98,
-    "price": 0.02369
+    "score": 96,
+    "price": 0.02374
    },
    {
     "sym": "KITE",
     "score": 89,
-    "price": 0.06872
+    "price": 0.06893
+   },
+   {
+    "sym": "AT",
+    "score": 88,
+    "price": 0.05641
    }
   ],
   "topGrid": {
-   "sym": "ETH",
-   "score": 96,
-   "price": 1453.04
+   "sym": "SOL",
+   "score": 97,
+   "price": 57.34
   }
  },
  "calibration": {
