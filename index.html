@@ -133,6 +133,23 @@ nav[aria-label="主要導覽"] button{transition:color .2s,background-color .25s
 .dash-learn .actions button.confirm{background:#f0455a;color:#fff;border-color:#f0455a}
 .dash-learn .note{margin-top:12px;font-size:11.5px;line-height:1.6;color:var(--dim,#9aa6bb)}
 .dash-learn .log{margin-top:6px;font-size:12px;line-height:1.65;color:var(--dim,#9aa6bb)}
+.dash-learn .learn-status{margin-top:10px;padding:11px 12px;border-radius:14px;background:rgba(217,178,106,.10);border:1px solid rgba(217,178,106,.35);font-size:13px;line-height:1.65}
+.dash-learn .learn-status b{color:#eed9a4}
+.dash-learn .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.dash-learn .step{padding:9px 9px;border-radius:13px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);font-size:11.5px;line-height:1.55;color:var(--dim,#9aa6bb)}
+.dash-learn .step b{display:block;font-size:12.5px;color:#e8ecf4;margin-bottom:2px}
+.dash-learn .step.on{border-color:rgba(217,178,106,.55);background:rgba(217,178,106,.10)}
+.dash-learn .step .tag{display:inline-block;margin-bottom:5px;padding:0 7px;border-radius:999px;font-size:10px;font-weight:700;background:rgba(255,255,255,.08);color:#c6cede}
+.dash-learn .step.on .tag{background:#d9b26a;color:#231a08}
+.dash-learn .bar{height:6px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:6px}
+.dash-learn .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#d9b26a,#eed9a4)}
+.dash-learn .bar i.wait{background:rgba(217,178,106,.45)}
+.dash-learn .rows li.bucket{display:block}
+.dash-learn .bucket-top{display:flex;justify-content:space-between;gap:10px}
+.dash-learn .bucket-top .r{text-align:right;font-variant-numeric:tabular-nums}
+.dash-learn details{margin-top:14px}
+.dash-learn summary{cursor:pointer;font-size:12.5px;font-weight:600;color:var(--dim,#9aa6bb);padding:4px 0}
+@media (max-width:430px){.dash-learn .steps{grid-template-columns:1fr}.dash-learn .step{display:flex;gap:9px;align-items:flex-start}.dash-learn .step .tag{margin:2px 0 0;flex:none}}
 @media (max-width:380px){.dash-learn .grid4{grid-template-columns:repeat(2,1fr)}}
 @media (prefers-reduced-motion:reduce){.dash-nav-ind,.dash-pull,.dash-toast,.dash-hint{transition:none}}
 </style>
@@ -652,60 +669,182 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     if (!iso) return "—";
     return new Date(iso).toLocaleString("zh-TW", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false });
   }
-  function bgSummaryLine() {
-    if (!bgData) return '<p class="sub">背景全幣種累積：' + (bgFailedAt ? "暫時無法取得（" + fmtWhen(new Date(bgFailedAt).toISOString()) + " 嘗試失敗，稍後自動重試）" : "載入中…") + "</p>";
-    var c = bgData.coverage || {};
-    var staleMin = c.lastAt ? Math.round((Date.now() - Date.parse(c.lastAt)) / 60000) : null;
-    var stale = staleMin != null && staleMin > 45
-      ? ' · <span class="down">已 ' + staleMin + ' 分鐘未更新（排程可能延遲/漏跑）</span>' : "";
-    return '<p class="sub">背景全幣種（GitHub Actions 每 15 分鐘）：快照 ' + bgNum(c.snapshots) +
-      " 次 · " + bgNum(c.coins) + " 幣 · 共 " + bgNum(c.rows).toLocaleString() + " 筆 · 更新 " +
-      fmtWhen(c.lastAt) + stale + "</p>";
+  function fmtClock(iso) {
+    if (!iso) return "—";
+    var d = new Date(iso), now = new Date();
+    var hm = d.toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit", hour12: false });
+    if (d.toDateString() === now.toDateString()) return "今天 " + hm;
+    var tmr = new Date(now); tmr.setDate(tmr.getDate() + 1);
+    if (d.toDateString() === tmr.toDateString()) return "明天 " + hm;
+    return (d.getMonth() + 1) + "/" + d.getDate() + " " + hm;
   }
-  function bgBucketRows(kind, label) {
+  function fmtCountdown(iso) {
+    if (!iso) return "";
+    var mins = Math.round((Date.parse(iso) - Date.now()) / 60000);
+    if (mins <= 0) return "即將結算";
+    if (mins < 60) return "約 " + mins + " 分鐘後";
+    var h = Math.floor(mins / 60), m = mins % 60;
+    return "約 " + h + " 小時" + (m ? " " + m + " 分" : "") + "後";
+  }
+  /* Plain-language state of the background accumulation, derived from
+     learning.json. Tolerates the older file shape (no pending fields)
+     by estimating the first verdict time from the first snapshot. */
+  function bgInfo() {
+    if (!bgData) return null;
+    var c = bgData.coverage || {}, cal = bgData.calibration || {};
+    var settled = 0, pending = null, groupsReady = 0, groupsTotal = 0;
+    ["long", "short", "grid"].forEach(function (k) {
+      var o = cal[k] && cal[k].overall;
+      if (o) {
+        settled = Math.max(settled, bgNum(o.n4));
+        if (o.pending != null) pending = Math.max(pending || 0, bgNum(o.pending));
+      }
+      var buckets = (cal[k] && cal[k].buckets) || {};
+      Object.keys(buckets).forEach(function (b) {
+        groupsTotal += 1;
+        if (bgNum(buckets[b].n4) >= 10) groupsReady += 1;
+      });
+    });
+    var firstAt = c.firstSnapshotAt || c.firstAt || null;
+    var nextMatureAt = c.nextMatureAt ||
+      (firstAt && settled === 0 ? new Date(Date.parse(firstAt) + 4 * HOUR).toISOString() : null);
+    var staleMin = c.lastAt ? Math.round((Date.now() - Date.parse(c.lastAt)) / 60000) : null;
+    return {
+      snapshots: bgNum(c.snapshots), rows: bgNum(c.rows), coins: bgNum(c.coins),
+      firstAt: firstAt, lastAt: c.lastAt || null, nextMatureAt: nextMatureAt,
+      nextMature24At: c.nextMature24At || null,
+      settled: settled, pending: pending,
+      groupsReady: groupsReady, groupsTotal: groupsTotal,
+      calibrating: groupsReady > 0,
+      staleMin: staleMin != null && staleMin > 45 ? staleMin : null
+    };
+  }
+  function bgStatusHtml() {
+    var info = bgInfo();
+    if (!info) {
+      return '<div class="learn-status">' + (bgFailedAt
+        ? "背景累積資料暫時讀不到（" + fmtClock(new Date(bgFailedAt).toISOString()) + " 嘗試失敗），稍後會自動重試；這台裝置自己的學習紀錄不受影響。"
+        : "正在讀取背景累積進度…") + "</div>";
+    }
+    var stale = info.staleMin
+      ? ' <span class="down">注意：已 ' + info.staleMin + " 分鐘沒有新快照，排程可能延遲或漏跑。</span>" : "";
+    var head;
+    if (info.calibrating) {
+      head = "<b>已經開始用歷史結果微調分數了。</b>累計 " + info.settled.toLocaleString() +
+        " 筆已驗證（看過 4 小時後的漲跌）" +
+        (info.pending != null ? "、" + info.pending.toLocaleString() + " 筆還在等待驗證" : "") +
+        "；已有 " + info.groupsReady + " 組分數達到門檻，微調幅度最多 ±10 分。";
+    } else if (info.settled > 0) {
+      head = "<b>已經開始驗證分數準不準。</b>累計 " + info.settled.toLocaleString() +
+        " 筆已看過 4 小時後的結果" +
+        (info.pending != null ? "、" + info.pending.toLocaleString() + " 筆還在等待" : "") +
+        "。某一組分數滿 10 筆後，才會開始微調那一組（最多 ±10 分），還沒滿的組先不動，不假裝已學會。";
+    } else {
+      head = "<b>正在收集資料，還沒到看結果的時間。</b>已記錄 " + info.snapshots.toLocaleString() +
+        " 次全市場快照（" + info.coins + " 個幣、共 " + info.rows.toLocaleString() + " 筆）。" +
+        "每一筆要等 4 小時後才知道漲跌，第一批結果 <b>" + fmtClock(info.nextMatureAt) + " 後</b>（" +
+        fmtCountdown(info.nextMatureAt) + "）出爐，所以下面「已驗證」現在是 0 是正常的，不是壞掉。" +
+        (info.pending != null ? "目前有 " + info.pending.toLocaleString() + " 筆正在等待驗證。" : "");
+    }
+    var step2 = info.settled > 0
+      ? "已驗證 " + info.settled.toLocaleString() + " 筆" +
+        (info.pending != null ? " · 等待中 " + info.pending.toLocaleString() + " 筆" : "")
+      : "第一批 " + fmtClock(info.nextMatureAt) + " 後（" + fmtCountdown(info.nextMatureAt) + "）" +
+        (info.pending != null ? " · 等待中 " + info.pending.toLocaleString() + " 筆" : "");
+    var step3 = info.calibrating
+      ? "已開始 · " + info.groupsReady + " 組達標，微調最多 ±10 分"
+      : "還沒開始 · 每組滿 10 筆才微調，最多 ±10 分";
+    function step(on, tag, title, body) {
+      return '<div class="step' + (on ? " on" : "") + '"><span class="tag">' + tag + "</span><div><b>" +
+        title + "</b>" + body + "</div></div>";
+    }
+    return '<div class="learn-status">' + head + stale + "</div>" +
+      '<div class="steps">' +
+        step(!info.calibrating && info.settled === 0, "① 進行中", "收集快照",
+          "每 15 分鐘記錄全部 " + info.coins + " 個幣 · 已記錄 " + info.snapshots.toLocaleString() +
+          " 次 · 最後 " + fmtClock(info.lastAt)) +
+        step(!info.calibrating && info.settled > 0, info.settled > 0 ? "② 目前階段" : "② 等待中", "等待結果",
+          "4 小時後看漲跌，驗證分數準不準 · " + step2) +
+        step(info.calibrating, info.calibrating ? "③ 目前階段" : "③ 未開始", "開始校準",
+          step3) +
+      "</div>";
+  }
+  var BUCKET_LABEL = { "90+": "90 分以上", "80–89": "80–89 分", "75–89": "75–89 分", "70–79": "70–79 分", "60–74": "60–74 分", "60–69": "60–69 分", "50–59": "50–59 分", "<60": "60 分以下", "<50": "50 分以下" };
+  var KIND_NOTE = {
+    long: "分數越高代表越看漲。這裡看：給出這個分數後，4 小時後真的上漲的比例和平均漲幅。",
+    short: "分數越高代表越看跌。這裡看：給出這個分數後，4 小時後真的下跌的比例和平均跌幅。",
+    grid: "分數越高代表越適合開網格。這裡看：4 小時內價格有沒有留在區間裡（沒有大漲大跌衝出去）。"
+  };
+  function bucketRowHtml(name, a, winWord) {
+    var n4 = bgNum(a.n4), pending = a.pending == null ? null : bgNum(a.pending);
+    var right, barPct, barWait = false;
+    if (n4 >= 10) {
+      right = winWord + " " + Math.round(bgNum(a.winRate4) * 100) + "% · 平均 " + fmtPct(bgNum(a.avgRet4)) +
+        " · 分數微調 " + (bgNum(a.adjustment) > 0 ? "+" : "") + bgNum(a.adjustment);
+      barPct = 100;
+    } else if (n4 > 0) {
+      right = "已驗證 " + n4 + " 筆 · " + winWord + " " + Math.round(bgNum(a.winRate4) * 100) +
+        "% · 還差 " + (10 - n4) + " 筆開始微調";
+      barPct = n4 * 10;
+    } else if (pending != null && pending > 0) {
+      right = "等待驗證 " + pending.toLocaleString() + " 筆";
+      barPct = Math.min(pending, 10) * 10; barWait = true;
+    } else if (pending != null) {
+      right = "這一組目前沒有等待中的幣";
+      barPct = 0;
+    } else {
+      right = "等待第一批結果";
+      barPct = 0;
+    }
+    return '<li class="bucket"><div class="bucket-top"><span>' + esc(name) +
+      '</span><span class="r">' + esc(right) + '</span></div>' +
+      '<div class="bar" aria-hidden="true"><i class="' + (barWait ? "wait" : "") +
+      '" style="width:' + barPct + '%"></i></div></li>';
+  }
+  function bgBucketRows(kind, label, winWord) {
     var cal = (bgData.calibration || {})[kind];
     if (!cal) return "";
     var rows = Object.keys(cal.buckets).map(function (b) {
-      var a = cal.buckets[b]; a = { n4: bgNum(a.n4), n24: bgNum(a.n24), winRate4: bgNum(a.winRate4), avgRet4: bgNum(a.avgRet4), avgRet24: bgNum(a.avgRet24), avgMfe24: bgNum(a.avgMfe24), avgMae24: bgNum(a.avgMae24), adjustment: bgNum(a.adjustment) };
-      var right = a.n4 >= 10
-        ? "勝率 " + Math.round(a.winRate4 * 100) + "% · 4h均 " + fmtPct(a.avgRet4) +
-          (a.n24 ? " · 24h均 " + fmtPct(a.avgRet24) + " · MFE " + fmtPct(a.avgMfe24) + " / MAE " + fmtPct(a.avgMae24) : "") +
-          " · 校準 " + (a.adjustment > 0 ? "+" : "") + a.adjustment
-        : "累積中（" + a.n4 + "/10）";
-      return "<li><span>" + label + " " + esc(b) + ' <span class="muted">樣本 ' + a.n4 + '</span></span><span class="r">' + esc(right) + "</span></li>";
+      return bucketRowHtml(BUCKET_LABEL[b] || b, cal.buckets[b], winWord);
     }).join("");
-    var o = cal.overall; o = { n4: bgNum(o.n4), winRate4: bgNum(o.winRate4), avgRet4: bgNum(o.avgRet4) };
-    return "<h3>" + label + "分桶校準（4h 標籤）</h3><ul class=\"rows\">" + rows +
-      "<li><span>整體 <span class=\"muted\">樣本 " + o.n4 + "</span></span><span class=\"r\">" +
-      (o.n4 >= 10 ? "勝率 " + Math.round(o.winRate4 * 100) + "% · 4h均 " + fmtPct(o.avgRet4) : "累積中") +
-      "</span></li></ul>";
+    return "<h3>" + label + "分數準不準（用 4 小時後漲跌驗證）</h3>" +
+      '<p class="sub">' + KIND_NOTE[kind] + "進度條是離「滿 10 筆開始微調」還差多少；淡色代表還在等待驗證。</p>" +
+      '<ul class="rows">' + rows + bucketRowHtml("全部幣合計", cal.overall, winWord) + "</ul>";
   }
   function bgExpandedHtml() {
-    if (!bgData) return '<h3>背景累積（GitHub Actions 每 15 分鐘 · 全部幣種）</h3><p class="sub">暫時無法取得 data/learning.json，稍後會自動重試；本機學習不受影響。</p>';
+    var info = bgInfo();
+    if (!info) return '<h3>全市場背景累積（網站關掉也會繼續）</h3><p class="sub">暫時讀不到背景資料，稍後會自動重試；這台裝置自己的學習紀錄不受影響。</p>';
     var c = bgData.coverage || {};
     var archived = (c.archivedMonths || []).length
       ? "已封存月份：" + c.archivedMonths.map(function (m) { return esc(String(m).slice(0, 20)); }).join("、") + "（GitHub Release）"
       : "尚無封存（原始檔未滿 90 天）";
     var legacy = bgData.legacy && bgData.legacy.overall
-      ? '<p class="sub">舊版（每小時前 3 名）樣本 ' + bgNum(bgData.legacy.overall.total) + " 筆已保留為歷史摘要，不與全幣種校準混合。</p>" : "";
-    return "<h3>背景累積（GitHub Actions 每 15 分鐘 · 全部幣種）</h3>" +
+      ? '<p class="sub">舊版（每小時只存前 3 名）共 ' + bgNum(bgData.legacy.overall.total) + " 筆，已保留為歷史摘要，不和全市場驗證混在一起。</p>" : "";
+    return "<h3>全市場背景累積（網站關掉也會繼續）</h3>" +
       '<div class="grid4">' +
-        statBox(bgNum(c.snapshots).toLocaleString(), "總快照次數") +
-        statBox(bgNum(c.coins), "涵蓋幣數") +
-        statBox(fmtBytes(bgNum(c.rawBytes)), "原始資料量") +
-        statBox(fmtWhen(c.lastAt), "最後更新") +
+        statBox(info.snapshots.toLocaleString() + " 次", "已記錄快照") +
+        statBox(info.coins + " 幣", "涵蓋幣數") +
+        statBox(info.pending != null ? info.pending.toLocaleString() + " 筆" : "—", "等待驗證") +
+        statBox(info.settled > 0 ? info.settled.toLocaleString() + " 筆" : fmtClock(info.nextMatureAt), info.settled > 0 ? "已驗證" : "第一批結果") +
       "</div>" +
-      '<p class="sub" style="margin-top:8px">累計 ' + bgNum(c.rows).toLocaleString() + " 筆幣種紀錄 · 有評分 " +
-        bgNum(c.scoredCoins) + " 幣 · 原始檔 " + bgNum(c.rawFiles) + " 個（" + esc(c.rawFirstDay || "—") + " 起）· " +
-        archived + " · 結算至 " + fmtWhen(c.settledThrough) + "</p>" +
-      bgBucketRows("long", "做多") + bgBucketRows("short", "做空") + bgBucketRows("grid", "網格") +
+      bgBucketRows("long", "做多", "上漲機率") +
+      bgBucketRows("short", "做空", "下跌機率") +
+      bgBucketRows("grid", "網格", "留在區間機率") +
+      "<details data-tech><summary>技術細節（資料量、封存、計算方式）</summary>" +
+      '<p class="sub" style="margin-top:8px">累計 ' + info.rows.toLocaleString() + " 筆幣種紀錄 · 有評分 " +
+        bgNum(c.scoredCoins) + " 幣 · 原始資料量 " + fmtBytes(bgNum(c.rawBytes)) + " · 原始檔 " + bgNum(c.rawFiles) +
+        " 個（" + esc(c.rawFirstDay || "—") + " 起）· " + archived +
+        " · 4 小時成績結算至 " + fmtClock(c.settled4Through || c.settledThrough) +
+        " · 24 小時成績結算至 " + fmtClock(c.settled24Through || c.settledThrough) +
+        (info.nextMature24At ? " · 下一批 24 小時結果 " + fmtClock(info.nextMature24At) + " 後" : "") + "</p>" +
       legacy +
-      '<p class="note">背景資料由 GitHub Actions 每 15 分鐘掃描全部幣種累積（與本頁相同評分公式），' +
-      "原始快照按日分檔存 repo 的 data/raw/，保留 90 天後封存到 GitHub Release 並從工作樹移除——" +
+      '<p class="note">背景資料由 GitHub Actions 每 15 分鐘掃描全部幣種累積（和本頁相同的評分公式），' +
+      "原始快照按日分檔存在 repo 的 data/raw/，保留 90 天後封存到 GitHub Release 並從工作樹移除——" +
       "儲存不是無上限（約 2.2 MB/天原始、壓縮後約 0.9 MB/天）。排程可能被 GitHub 延遲或漏跑，" +
-      "實際間隔以快照時間為準；15 分鐘觀測看不到盤中極值，MFE/MAE 為觀測點近似。" +
-      "校準樣本每幣每 4 小時最多計 1 筆（24h 標籤每幣每天最多 1 筆），避免連續快照灌水；" +
-      "調整上限 ±10 分、未滿 10 筆不校準。與這台裝置的本機學習分開計算。</p>";
+      "實際間隔以快照時間為準；15 分鐘觀測看不到盤中極值，24 小時最大有利/不利幅度是觀測點近似。" +
+      "同一個幣每 4 小時最多計 1 筆驗證（24 小時成績每幣每天最多 1 筆），避免連續快照灌水讓樣本看起來很多；" +
+      "等待驗證的筆數也是用同一個規則算的。微調上限 ±10 分、未滿 10 筆不微調。" +
+      "這份全市場資料和這台裝置自己的學習紀錄分開計算。</p></details>";
   }
   function panelHtml(cal) {
     var o = cal.overall;
@@ -713,21 +852,21 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     var kindRows = Object.keys(KIND_LABEL).map(function (k) {
       var st = cal.byKind[k], w = cal.weights[k];
       var right = st.decisive >= 10
-        ? "勝率 " + winTxt(st) + " · 平均 " + fmtPct(st.avgRet) + " · 校準 " + (w > 0 ? "+" : "") + w
-        : "累積中（已判定 " + st.decisive + "/10）";
-      return "<li><span>" + KIND_LABEL[k] + ' <span class="muted">樣本 ' + st.total + " · 追蹤中 " + st.pending + '</span></span><span class="r">' + esc(right) + "</span></li>";
+        ? "勝率 " + winTxt(st) + " · 平均 " + fmtPct(st.avgRet) + " · 分數微調 " + (w > 0 ? "+" : "") + w
+        : "已驗證 " + st.decisive + " 筆 · 還差 " + (10 - st.decisive) + " 筆開始微調";
+      return "<li><span>" + KIND_LABEL[k] + ' <span class="muted">已記錄 ' + st.total + " · 追蹤中 " + st.pending + '</span></span><span class="r">' + esc(right) + "</span></li>";
     }).join("");
     var bucketRows = Object.keys(cal.byBucket).map(function (b) {
       var st = cal.byBucket[b];
-      var right = st.decisive >= 10 ? "勝率 " + winTxt(st) + " · 平均 " + fmtPct(st.avgRet) + " · 校準 " + (adjustment(st, 5) > 0 ? "+" : "") + adjustment(st, 5) : "累積中（" + st.decisive + "/10）";
-      return "<li><span>評分 " + esc(b) + ' <span class="muted">樣本 ' + st.total + '</span></span><span class="r">' + esc(right) + "</span></li>";
+      var right = st.decisive >= 10 ? "勝率 " + winTxt(st) + " · 平均 " + fmtPct(st.avgRet) + " · 分數微調 " + (adjustment(st, 5) > 0 ? "+" : "") + adjustment(st, 5) : "已驗證 " + st.decisive + " 筆 · 還差 " + (10 - st.decisive) + " 筆開始微調";
+      return "<li><span>" + esc(BUCKET_LABEL[b] || ("評分 " + b)) + ' <span class="muted">已記錄 ' + st.total + '</span></span><span class="r">' + esc(right) + "</span></li>";
     }).join("");
     var ranked = Object.keys(KIND_LABEL).filter(function (k) { return cal.byKind[k].decisive >= 3 && cal.byKind[k].winRate != null; })
       .sort(function (a, b) { return cal.byKind[b].winRate - cal.byKind[a].winRate; });
     var bestWorst = ranked.length
       ? "最佳：" + KIND_LABEL[ranked[0]] + "（勝率 " + winTxt(cal.byKind[ranked[0]]) + "）" +
         (ranked.length > 1 ? " · 最差：" + KIND_LABEL[ranked[ranked.length - 1]] + "（勝率 " + winTxt(cal.byKind[ranked[ranked.length - 1]]) + "）" : "")
-      : "最佳/最差類型：樣本不足，累積中";
+      : "哪一類最準：驗證筆數還不夠，累積中";
     var personal = personalList();
     var chips = personal.length ? personal.map(function (x) {
       var chg = x.coin ? ' <span class="' + (x.coin.chg24 >= 0 ? "up" : "down") + '">' + fmtPct(x.coin.chg24) + "</span>" : "";
@@ -737,20 +876,21 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       return "<div>" + new Date(w.ts).toLocaleString("zh-TW", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false }) +
         " " + (KIND_LABEL[w.kind] || w.kind) + " 校準 " + w.from + " → " + w.to + "（" + esc(w.reason) + "）</div>";
     }).join("");
-    return '<div style="display:flex;align-items:center;gap:8px"><h2 style="flex:1">自我學習 · 累積數據</h2>' +
+    return '<div style="display:flex;align-items:center;gap:8px"><h2 style="flex:1">自我學習進度</h2>' +
       '<button type="button" data-dash-act="toggle" aria-expanded="' + panelExpanded + '" style="min-height:0;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#e8ecf4;font-size:12px;font-weight:600;cursor:pointer">' + (panelExpanded ? "收合" : "展開") + "</button></div>" +
-      '<p class="sub">本機樣本 ' + o.total + " · 追蹤中 " + o.pending + " · 整體勝率 " + winTxt(o) + " · 平均報酬 " + fmtPct(o.avgRet) + " · " + (calibrating ? "校準中（上限 ±10 分）" : "累積中，尚未校準") + "</p>" + bgSummaryLine() +
+      bgStatusHtml() +
+      '<p class="sub" style="margin-top:10px">這台裝置自己的紀錄：已記錄 ' + o.total + " 筆推薦 · 追蹤中 " + o.pending + " 筆 · 整體勝率 " + winTxt(o) + " · 平均報酬 " + fmtPct(o.avgRet) + " · " + (calibrating ? "已在微調分數（上限 ±10 分）" : "還沒開始微調分數") + "。點「展開」看每一組分數的驗證進度。</p>" +
       "<h3>為你優先（依常看 / 自選 / 搜尋，不影響客觀推薦）</h3><div class=\"chips\">" + chips + "</div>" +
       (panelExpanded ? '<p class="sub" style="margin-top:10px">' + (calibrating
-        ? "已依本機累積樣本校準推薦指數（調整上限 ±10 分，樣本越多影響越大）。推薦卡上的「校準」徽章就是調整後分數。"
-        : "累積中，尚未校準：已判定樣本未滿 10 個前不調整任何分數，不假裝已學會。每次掃描會存下推薦/訊號快照，之後自動追蹤 1h / 4h / 24h 表現與止盈、平保、失效。") + "</p>" +
+        ? "已依這台裝置累積的驗證結果微調推薦分數（上限 ±10 分，驗證筆數越多影響越大）。推薦卡上的「校準」徽章就是微調後的分數。"
+        : "這台裝置的紀錄還沒開始微調分數：已驗證未滿 10 筆前不調整任何分數，不假裝已學會。每次掃描會存下推薦/訊號，之後自動追蹤 1 / 4 / 24 小時後的表現。") + "</p>" +
       '<div class="grid4">' +
-        statBox(o.total, "累積樣本") + statBox(o.pending, "追蹤中") +
+        statBox(o.total, "已記錄推薦") + statBox(o.pending, "追蹤中") +
         statBox(winTxt(o), "整體勝率") + statBox(fmtPct(o.avgRet), "平均報酬") +
       "</div>" +
       '<p class="sub" style="margin-top:8px">' + esc(bestWorst) + " · 做多勝率 " + winTxt(cal.byDir.long) + " · 做空勝率 " + winTxt(cal.byDir.short) + "</p>" +
-      "<h3>各類型勝率與目前權重</h3><ul class=\"rows\">" + kindRows + "</ul>" +
-      "<h3>評分區間表現</h3><ul class=\"rows\">" + bucketRows + "</ul>" +
+      "<h3>這台裝置記錄的推薦準不準</h3><ul class=\"rows\">" + kindRows + "</ul>" +
+      "<h3>分數區間表現（這台裝置）</h3><ul class=\"rows\">" + bucketRows + "</ul>" +
       (log ? "<h3>權重變化紀錄</h3><div class=\"log\">" + log + "</div>" : "") +
       bgExpandedHtml() +
       '<div class="actions">' +
@@ -789,7 +929,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     var cal = calibration();
     trackWeightChanges(cal);
     var html = panelHtml(cal);
-    if (html !== panelSig) { panelSig = html; el.innerHTML = html; }
+    if (html !== panelSig) {
+      var tech = el.querySelector("details[data-tech]");
+      var techOpen = !!(tech && tech.open);
+      panelSig = html; el.innerHTML = html;
+      if (techOpen) { var t2 = el.querySelector("details[data-tech]"); if (t2) t2.open = true; }
+    }
   }
   function download(name, text, type) {
     var blob = new Blob([text], { type: type || "application/json;charset=utf-8" });

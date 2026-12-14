@@ -17,11 +17,17 @@
  *      volSpike, long, short, grid (scores). Null = not available that
  *      run (e.g. too little candle history); the row is still recorded.
  *   3. Settles labels for older snapshots from the raw series itself
- *      (no look-ahead: a snapshot is only settled once its full 24h
- *      label window has been observed): 1h/4h/24h returns and 24h
- *      MFE/MAE approximated from the 15-minute observations (intra-
- *      interval extremes are NOT seen). Calibration aggregates are
- *      kept per kind (long/short/grid) and score bucket.
+ *      (no look-ahead): 1h/4h returns settle once the 4h point has
+ *      been observed, 24h returns and 24h MFE/MAE once the full 24h
+ *      window has been observed, so the first calibration samples
+ *      appear ~4h after the first snapshot instead of a day later.
+ *      MFE/MAE are approximated from the 15-minute observations
+ *      (intra-interval extremes are NOT seen). Calibration aggregates
+ *      are kept per kind (long/short/grid) and score bucket, and
+ *      learning.json also carries per-bucket pending counts (recorded
+ *      but not yet matured, after the same anti-inflation spacing)
+ *      plus nextMatureAt so the panel can show "waiting" numbers
+ *      instead of a row of zeros.
  *   4. Anti-inflation: a coin contributes a calibration sample at most
  *      once per 4h (the 4h-horizon label window), and 24h labels at
  *      most once per 24h per coin, so consecutive correlated snapshots
@@ -292,8 +298,12 @@ function initialState(now) {
   return {
     schemaVersion: 2,
     totals: { scans: 0, rows: 0, firstAt: null, lastAt: null, lastCoins: 0, lastScored: 0 },
-    // snapshots with t <= watermark have been settled (labels computed)
-    watermark: now,
+    // snapshots with t <= watermark4 / watermark24 have had their
+    // 4h / 24h labels settled. Start slightly before the first
+    // snapshot so it is not skipped. watermark mirrors watermark24.
+    watermark: now - 60000,
+    watermark4: now - 60000,
+    watermark24: now - 60000,
     lastCounted: {},   // sym -> [longTs, shortTs, gridTs] last counted sample
     lastCounted24: {}, // sym -> [longTs, shortTs, gridTs] for 24h labels
     aggs: emptyAggs(),
@@ -305,6 +315,20 @@ async function loadState(now) {
   try {
     const data = JSON.parse(await readFile(STATE_PATH, "utf8"));
     if (!data || data.schemaVersion !== 2 || !data.aggs) throw new Error("state.json 結構不正確");
+    if (!data.lastCounted || Array.isArray(data.lastCounted)) data.lastCounted = {};
+    if (!data.lastCounted24 || Array.isArray(data.lastCounted24)) data.lastCounted24 = {};
+    // Migration from the single-watermark version: 4h labels used to
+    // wait for the 24h window, and the initial watermark equalled the
+    // first snapshot time, which would have skipped it forever. If
+    // nothing has settled yet, restart both watermarks just before
+    // the first snapshot so every recorded snapshot gets labelled.
+    if (data.watermark4 == null || data.watermark24 == null) {
+      const firstAt = data.totals && data.totals.firstAt;
+      const any4 = KINDS.some((k) => data.aggs[k] && data.aggs[k].overall.n4 > 0);
+      const any24 = KINDS.some((k) => data.aggs[k] && data.aggs[k].overall.n24 > 0);
+      if (data.watermark4 == null) data.watermark4 = !any4 && firstAt ? firstAt - 1000 : data.watermark;
+      if (data.watermark24 == null) data.watermark24 = !any24 && firstAt ? firstAt - 1000 : data.watermark;
+    }
     return data;
   } catch (err) {
     if (err.code !== "ENOENT") throw err;
@@ -328,26 +352,37 @@ const bucketOf = (score) =>
   score >= 90 ? "90+" : score >= 80 ? "80–89" : score >= 70 ? "70–79" :
   score >= 60 ? "60–69" : score >= 50 ? "50–59" : "<50";
 
-/* Settle every snapshot in (watermark, now-24h] using raw price series.
- * Loads only the day files covering that range (plus the 24h label
- * window), at most 14 days of snapshots per run. */
-async function settle(state, now) {
-  const settleUntil = now - DAY;
-  if (state.watermark >= settleUntil) return 0;
-  const from = state.watermark;
-  const to = Math.min(settleUntil, from + 14 * DAY);
-  // day files from `from` through `to + 24h`
+/* Settle snapshots in (watermark, now-horizon] for one horizon
+ * (4h: 1h/4h returns; 24h: 24h return + MFE/MAE) using the raw price
+ * series. Loads only the day files covering that range plus the label
+ * window, at most 14 days of snapshots per call. A snapshot whose
+ * horizon point has passed but whose confirming observation has not
+ * arrived yet (within tolerance) is deferred to the next run instead
+ * of being settled with a missing price. */
+async function loadSnaps(fromMs, toMs) {
   const names = (await listRaw()).filter((n) => {
     const d = n.slice(0, 10);
-    return d >= dayKey(from - DAY) && d <= dayKey(to + DAY);
+    return d >= dayKey(fromMs) && d <= dayKey(toMs);
   });
   const snaps = [];
   for (const name of names) snaps.push(...await readRawDay(name));
   snaps.sort((a, b) => a.t - b.t);
+  return snaps;
+}
+async function settle(state, now, horizonH) {
+  const is4 = horizonH === 4;
+  const wmKey = is4 ? "watermark4" : "watermark24";
+  const tolMs = (is4 ? 30 : 60) * 60000;
+  const settleUntil = now - horizonH * HOUR;
+  if (state[wmKey] >= settleUntil) return 0;
+  const from = state[wmKey];
+  const to = Math.min(settleUntil, from + 14 * DAY);
+  const snaps = await loadSnaps(from - DAY, to + horizonH * HOUR + DAY);
   if (!snaps.length) {
     // No raw data in range (e.g. archived before settling): skip ahead.
     state.missedSettlements += 1;
-    state.watermark = to;
+    state[wmKey] = to;
+    state.watermark = state.watermark24;
     return 0;
   }
   // per-coin price series: sym -> [[tSec, price], ...]
@@ -370,65 +405,132 @@ async function settle(state, now) {
     }
     return ans && ans[0] - targetSec <= tolSec ? ans[1] : null;
   };
-  let settledSnaps = 0;
+  const latestSnapMs = snaps[snaps.length - 1].t * 1000;
+  let settledSnaps = 0, advancedTo = from, deferred = false;
   for (const snap of snaps) {
     const tMs = snap.t * 1000;
-    if (tMs <= from || tMs > to) continue;
+    if (tMs <= from) continue;
+    if (tMs > to) break;
+    if (latestSnapMs < tMs + horizonH * HOUR && now < tMs + horizonH * HOUR + tolMs) {
+      deferred = true; // confirming observation may still arrive
+      break;
+    }
     settledSnaps += 1;
+    advancedTo = tMs;
     const idx = Object.fromEntries(snap.f.map((f, i) => [f, i]));
     for (const r of snap.r) {
       const sym = r[idx.sym], price = r[idx.price];
       if (!sym || !(price > 0)) continue;
       const pts = series.get(sym) || [];
-      const p1 = priceAt(pts, snap.t + 3600, 1800);
-      const p4 = priceAt(pts, snap.t + 4 * 3600, 1800);
-      const p24 = priceAt(pts, snap.t + 24 * 3600, 3600);
-      // MFE/MAE from 15-min observations inside (t, t+24h]
-      let hiP = price, loP = price;
-      for (const [pt, pp] of pts) {
-        if (pt <= snap.t) continue;
-        if (pt > snap.t + 24 * 3600) break;
-        if (pp > hiP) hiP = pp;
-        if (pp < loP) loP = pp;
-      }
-      const upPct = (hiP / price - 1) * 100;
-      const dnPct = (1 - loP / price) * 100;
       KINDS.forEach((kind, ki) => {
         const score = r[idx[kind]];
         if (score === null || score === undefined) return;
         const dir = kind === "long" ? 1 : kind === "short" ? -1 : 0;
         const ret = (p) => p === null ? null : dir === 0 ? Math.abs(p / price - 1) * 100 : dir * (p / price - 1) * 100;
         const targets = [state.aggs[kind].overall, state.aggs[kind].buckets[bucketOf(score)]];
-        const last = (state.lastCounted[sym] ||= [0, 0, 0]);
-        if (p4 !== null && tMs - last[ki] >= 4 * HOUR) {
-          last[ki] = tMs;
-          const r4 = ret(p4);
-          const win = kind === "grid"
-            ? Math.abs(p4 / price - 1) * 100 < clamp(5 * Math.max(r[idx.atr] || 0.8, 0.15), 3.5, 15)
-            : r4 > 0;
-          for (const agg of targets) {
-            agg.n4 += 1; agg.wins4 += win ? 1 : 0; agg.ret4 += r4;
-            const r1 = ret(p1);
-            if (r1 !== null) { agg.n1 += 1; agg.ret1 += r1; }
+        if (is4) {
+          const p4 = priceAt(pts, snap.t + 4 * 3600, 1800);
+          const last = (state.lastCounted[sym] ||= [0, 0, 0]);
+          if (p4 !== null && tMs - last[ki] >= 4 * HOUR) {
+            last[ki] = tMs;
+            const r4 = ret(p4);
+            const win = kind === "grid"
+              ? Math.abs(p4 / price - 1) * 100 < clamp(5 * Math.max(r[idx.atr] || 0.8, 0.15), 3.5, 15)
+              : r4 > 0;
+            const r1 = ret(priceAt(pts, snap.t + 3600, 1800));
+            for (const agg of targets) {
+              agg.n4 += 1; agg.wins4 += win ? 1 : 0; agg.ret4 += r4;
+              if (r1 !== null) { agg.n1 += 1; agg.ret1 += r1; }
+            }
           }
-        }
-        const last24 = (state.lastCounted24[sym] ||= [0, 0, 0]);
-        if (p24 !== null && tMs - last24[ki] >= DAY) {
-          last24[ki] = tMs;
-          const mfe = dir === -1 ? dnPct : upPct;
-          const mae = dir === -1 ? upPct : dnPct;
-          const half = clamp(5 * Math.max(r[idx.atr] || 0.8, 0.15), 3.5, 15);
-          for (const agg of targets) {
-            agg.n24 += 1; agg.ret24 += ret(p24);
-            agg.mfe += mfe; agg.mae += mae;
-            if (Math.max(upPct, dnPct) >= half) agg.breakouts24 += 1;
+        } else {
+          const p24 = priceAt(pts, snap.t + 24 * 3600, 3600);
+          const last24 = (state.lastCounted24[sym] ||= [0, 0, 0]);
+          if (p24 !== null && tMs - last24[ki] >= DAY) {
+            last24[ki] = tMs;
+            // MFE/MAE from 15-min observations inside (t, t+24h]
+            let hiP = price, loP = price;
+            for (const [pt, pp] of pts) {
+              if (pt <= snap.t) continue;
+              if (pt > snap.t + 24 * 3600) break;
+              if (pp > hiP) hiP = pp;
+              if (pp < loP) loP = pp;
+            }
+            const upPct = (hiP / price - 1) * 100;
+            const dnPct = (1 - loP / price) * 100;
+            const mfe = dir === -1 ? dnPct : upPct;
+            const mae = dir === -1 ? upPct : dnPct;
+            const half = clamp(5 * Math.max(r[idx.atr] || 0.8, 0.15), 3.5, 15);
+            for (const agg of targets) {
+              agg.n24 += 1; agg.ret24 += ret(p24);
+              agg.mfe += mfe; agg.mae += mae;
+              if (Math.max(upPct, dnPct) >= half) agg.breakouts24 += 1;
+            }
           }
         }
       });
     }
   }
-  state.watermark = to;
+  state[wmKey] = deferred ? advancedTo : to;
+  state.watermark = state.watermark24;
   return settledSnaps;
+}
+
+/* Pending = recorded but not yet matured, counted with the same
+ * anti-inflation spacing as settlement (per coin at most one sample
+ * per 4h / per 24h), so the panel can show how many samples are
+ * waiting for their 4h / 24h verdict instead of zeros. In normal
+ * operation the watermarks lag by 4h / 24h, so this reads 1-2 day
+ * files; the window is capped at 3 days to bound a backlog read. */
+async function pendingCounts(state, now) {
+  const counts = {};
+  for (const k of KINDS) {
+    counts[k] = { pending: { overall: 0, buckets: {} }, pending24: { overall: 0, buckets: {} } };
+    for (const b of BUCKETS) { counts[k].pending.buckets[b] = 0; counts[k].pending24.buckets[b] = 0; }
+  }
+  const from = Math.min(state.watermark4, state.watermark24);
+  const snaps = (await loadSnaps(Math.max(from, now - 3 * DAY), now))
+    .filter((snap) => snap.t * 1000 > from && snap.t * 1000 <= now);
+  const last = {}, last24 = {};
+  for (const sym of Object.keys(state.lastCounted)) last[sym] = [...state.lastCounted[sym]];
+  for (const sym of Object.keys(state.lastCounted24)) last24[sym] = [...state.lastCounted24[sym]];
+  let nextMatureAt = null, nextMature24At = null, pendingSnapshots = 0;
+  for (const snap of snaps) {
+    const tMs = snap.t * 1000;
+    const idx = Object.fromEntries(snap.f.map((f, i) => [f, i]));
+    const do4 = tMs > state.watermark4, do24 = tMs > state.watermark24;
+    if (do4) {
+      pendingSnapshots += 1;
+      if (nextMatureAt === null) nextMatureAt = tMs + 4 * HOUR;
+    }
+    if (do24 && nextMature24At === null) nextMature24At = tMs + DAY;
+    for (const r of snap.r) {
+      const sym = r[idx.sym], price = r[idx.price];
+      if (!sym || !(price > 0)) continue;
+      KINDS.forEach((kind, ki) => {
+        const score = r[idx[kind]];
+        if (score === null || score === undefined) return;
+        const bucket = bucketOf(score);
+        if (do4) {
+          const l = (last[sym] ||= [0, 0, 0]);
+          if (tMs - l[ki] >= 4 * HOUR) {
+            l[ki] = tMs;
+            counts[kind].pending.overall += 1;
+            counts[kind].pending.buckets[bucket] += 1;
+          }
+        }
+        if (do24) {
+          const l = (last24[sym] ||= [0, 0, 0]);
+          if (tMs - l[ki] >= DAY) {
+            l[ki] = tMs;
+            counts[kind].pending24.overall += 1;
+            counts[kind].pending24.buckets[bucket] += 1;
+          }
+        }
+      });
+    }
+  }
+  return { counts, nextMatureAt, nextMature24At, pendingSnapshots };
 }
 
 /* ---------- formatting for the website ---------- */
@@ -440,9 +542,11 @@ function adjustment(agg) {
   const adj = ((winRate - 0.5) * 20 + clamp(avgRet, -2, 2) * 1.5) * conf;
   return round(clamp(adj, -10, 10), 1);
 }
-function formatAgg(agg) {
+function formatAgg(agg, pending, pending24) {
   return {
     n4: agg.n4,
+    pending: pending || 0,
+    pending24: pending24 || 0,
     winRate4: agg.n4 ? round(agg.wins4 / agg.n4, 4) : null,
     avgRet4: agg.n4 ? round(agg.ret4 / agg.n4, 4) : null,
     avgRet1: agg.n1 ? round(agg.ret1 / agg.n1, 4) : null,
@@ -454,12 +558,15 @@ function formatAgg(agg) {
     adjustment: adjustment(agg),
   };
 }
-function formatCalibration(aggs) {
+function formatCalibration(aggs, pending) {
   const out = { horizonH: 4, spacingH: 4, labelWindowH: 24, maxAdjustment: 10, minSamples: 10 };
   for (const kind of KINDS) {
+    const p = pending && pending.counts[kind];
     out[kind] = {
-      overall: formatAgg(aggs[kind].overall),
-      buckets: Object.fromEntries(BUCKETS.map((b) => [b, formatAgg(aggs[kind].buckets[b])])),
+      overall: formatAgg(aggs[kind].overall, p && p.pending.overall, p && p.pending24.overall),
+      buckets: Object.fromEntries(BUCKETS.map((b) => [
+        b, formatAgg(aggs[kind].buckets[b], p && p.pending.buckets[b], p && p.pending24.buckets[b]),
+      ])),
     };
   }
   return out;
@@ -481,7 +588,8 @@ async function main() {
     state.lastCounted = {};
     state.lastCounted24 = {};
     const names = await listRaw();
-    state.watermark = names.length ? Date.parse(names[0].slice(0, 10) + "T00:00:00Z") - 1 : now;
+    state.watermark = state.watermark4 = state.watermark24 =
+      names.length ? Date.parse(names[0].slice(0, 10) + "T00:00:00Z") - 1 : now - 60000;
     console.log("rebuild: recomputing calibration from raw files in tree");
   }
 
@@ -507,11 +615,20 @@ async function main() {
   }
 
   await gzipOldDays(dayKey(now));
-  let settled = 0;
-  // settle in chunks until caught up (bounded to keep runtime sane)
-  for (let i = 0; i < 8 && state.watermark < now - DAY; i++) {
-    settled += await settle(state, now);
+  // 4h labels settle as soon as the 4h point is observed; 24h labels
+  // wait for the full day. Chunked until caught up (bounded runtime).
+  let settled4 = 0, settled24 = 0;
+  for (let i = 0; i < 8 && state.watermark4 < now - 4 * HOUR; i++) {
+    const before = state.watermark4;
+    settled4 += await settle(state, now, 4);
+    if (state.watermark4 === before) break; // deferred, waiting for observation
   }
+  for (let i = 0; i < 8 && state.watermark24 < now - DAY; i++) {
+    const before = state.watermark24;
+    settled24 += await settle(state, now, 24);
+    if (state.watermark24 === before) break;
+  }
+  const pending = await pendingCounts(state, now);
 
   const coverage = await rawCoverage();
   const top = (key) => rows.filter((r) => r[key] !== null)
@@ -528,6 +645,11 @@ async function main() {
       coins: state.totals.lastCoins,
       scoredCoins: state.totals.lastScored,
       firstAt: state.totals.firstAt ? new Date(state.totals.firstAt).toISOString() : null,
+      firstSnapshotAt: state.totals.firstAt ? new Date(state.totals.firstAt).toISOString() : null,
+      nextMatureAt: pending.nextMatureAt ? new Date(pending.nextMatureAt).toISOString() : null,
+      nextMature24At: pending.nextMature24At ? new Date(pending.nextMature24At).toISOString() : null,
+      pendingSnapshots: pending.pendingSnapshots,
+      pendingSamples: pending.counts.long.pending.overall,
       lastAt: state.totals.lastAt ? new Date(state.totals.lastAt).toISOString() : null,
       rawBytes: coverage.bytes,
       rawFiles: coverage.files,
@@ -535,19 +657,23 @@ async function main() {
       rawLastDay: coverage.lastDay,
       retentionDays: RETENTION_DAYS,
       archivedMonths: coverage.archivedMonths,
-      settledThrough: new Date(state.watermark).toISOString(),
+      settledThrough: new Date(state.watermark24).toISOString(),
+      settled4Through: new Date(state.watermark4).toISOString(),
+      settled24Through: new Date(state.watermark24).toISOString(),
       missedSettlements: state.missedSettlements,
     },
     lastScan: {
       at: new Date(now).toISOString(), scanned, coins: rows.length, scored,
-      appended, settledSnapshots: settled,
+      appended, settledSnapshots: settled4 + settled24,
+      settled4Snapshots: settled4, settled24Snapshots: settled24,
       topLong: top("long"), topShort: top("short"), topGrid: top("grid").slice(0, 1)[0] || null,
     },
-    calibration: formatCalibration(state.aggs),
+    calibration: formatCalibration(state.aggs, pending),
     legacy: state.legacy,
     notes: [
       "全部幣種每15分鐘快照；GitHub Actions 排程可能延遲或漏跑，實際間隔以快照時間為準",
       "15分鐘觀測看不到盤中極值，MFE/MAE 為觀測點近似",
+      "4小時成績滿4小時就結算，24小時成績滿24小時結算；pending 為已記錄但還沒到結算時間的筆數",
       "校準樣本每幣每4小時最多計1筆（24h標籤每幣每天最多1筆），避免連續快照灌水",
       "原始檔保留90天，之後封存到 GitHub Release 並從 repo 工作樹移除；儲存不是無上限",
     ],
@@ -555,7 +681,8 @@ async function main() {
   await writeJsonAtomic(STATE_PATH, state);
   await writeJsonAtomic(LEARNING_PATH, learning);
   console.log(`scan ok: scanned=${scanned} coins=${rows.length} scored=${scored} appended=${appended} ` +
-    `settled=${settled} snapshots=${state.totals.scans} rows=${state.totals.rows} ` +
+    `settled4=${settled4} settled24=${settled24} pending=${pending.counts.long.pending.overall} ` +
+    `nextMature=${pending.nextMatureAt ? new Date(pending.nextMatureAt).toISOString() : "-"} snapshots=${state.totals.scans} rows=${state.totals.rows} ` +
     `rawBytes=${coverage.bytes} longN4=${state.aggs.long.overall.n4} status=${learning.status}`);
 }
 
