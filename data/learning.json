@@ -1,16 +1,16 @@
 {
  "schemaVersion": 2,
  "status": "accumulating",
- "updatedAt": "2026-12-14T08:04:57.948Z",
+ "updatedAt": "2026-12-14T08:15:10.736Z",
  "frequencyMin": 15,
  "coverage": {
-  "snapshots": 1,
-  "rows": 288,
+  "snapshots": 2,
+  "rows": 576,
   "coins": 288,
-  "scoredCoins": 277,
+  "scoredCoins": 288,
   "firstAt": "2026-12-14T08:04:07.157Z",
-  "lastAt": "2026-12-14T08:04:07.157Z",
-  "rawBytes": 22788,
+  "lastAt": "2026-12-14T08:15:10.736Z",
+  "rawBytes": 45611,
   "rawFiles": 1,
   "rawFirstDay": "2026-12-14",
   "rawLastDay": "2026-12-14",
@@ -20,50 +20,50 @@
   "missedSettlements": 0
  },
  "lastScan": {
-  "at": "2026-12-14T08:04:57.948Z",
+  "at": "2026-12-14T08:15:10.736Z",
   "scanned": 288,
   "coins": 288,
-  "scored": 268,
-  "appended": false,
+  "scored": 288,
+  "appended": true,
   "settledSnapshots": 0,
   "topLong": [
    {
     "sym": "BTW",
     "score": 100,
-    "price": 4.0886
+    "price": 3.9499
    },
    {
     "sym": "CFX",
     "score": 100,
-    "price": 0.028
+    "price": 0.02798
    },
    {
     "sym": "SAPIEN",
     "score": 100,
-    "price": 0.0477
+    "price": 0.04772
    }
   ],
   "topShort": [
    {
     "sym": "RIVER",
     "score": 100,
-    "price": 0.8859
+    "price": 0.8698
    },
    {
     "sym": "AT",
     "score": 100,
-    "price": 0.05754
+    "price": 0.05703
    },
    {
     "sym": "AKE",
-    "score": 89,
-    "price": 0.0005188
+    "score": 90,
+    "price": 0.0005171
    }
   ],
   "topGrid": {
    "sym": "ZEC",
-   "score": 96,
-   "price": 717.36
+   "score": 95,
+   "price": 715.79
   }
  },
  "calibration": {
