@@ -641,6 +641,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         .then(function () { if (--pending === 0) done(); });
     });
   }
+  function bgNum(v) { var n = Number(v); return isFinite(n) ? n : 0; }
   function fmtBytes(n) {
     if (!isFinite(n)) return "—";
     if (n >= 1048576) return (n / 1048576).toFixed(1) + " MB";
@@ -657,15 +658,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     var staleMin = c.lastAt ? Math.round((Date.now() - Date.parse(c.lastAt)) / 60000) : null;
     var stale = staleMin != null && staleMin > 45
       ? ' · <span class="down">已 ' + staleMin + ' 分鐘未更新（排程可能延遲/漏跑）</span>' : "";
-    return '<p class="sub">背景全幣種（GitHub Actions 每 15 分鐘）：快照 ' + (c.snapshots || 0) +
-      " 次 · " + (c.coins || 0) + " 幣 · 共 " + (c.rows || 0).toLocaleString() + " 筆 · 更新 " +
+    return '<p class="sub">背景全幣種（GitHub Actions 每 15 分鐘）：快照 ' + bgNum(c.snapshots) +
+      " 次 · " + bgNum(c.coins) + " 幣 · 共 " + bgNum(c.rows).toLocaleString() + " 筆 · 更新 " +
       fmtWhen(c.lastAt) + stale + "</p>";
   }
   function bgBucketRows(kind, label) {
     var cal = (bgData.calibration || {})[kind];
     if (!cal) return "";
     var rows = Object.keys(cal.buckets).map(function (b) {
-      var a = cal.buckets[b];
+      var a = cal.buckets[b]; a = { n4: bgNum(a.n4), n24: bgNum(a.n24), winRate4: bgNum(a.winRate4), avgRet4: bgNum(a.avgRet4), avgRet24: bgNum(a.avgRet24), avgMfe24: bgNum(a.avgMfe24), avgMae24: bgNum(a.avgMae24), adjustment: bgNum(a.adjustment) };
       var right = a.n4 >= 10
         ? "勝率 " + Math.round(a.winRate4 * 100) + "% · 4h均 " + fmtPct(a.avgRet4) +
           (a.n24 ? " · 24h均 " + fmtPct(a.avgRet24) + " · MFE " + fmtPct(a.avgMfe24) + " / MAE " + fmtPct(a.avgMae24) : "") +
@@ -673,7 +674,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         : "累積中（" + a.n4 + "/10）";
       return "<li><span>" + label + " " + esc(b) + ' <span class="muted">樣本 ' + a.n4 + '</span></span><span class="r">' + esc(right) + "</span></li>";
     }).join("");
-    var o = cal.overall;
+    var o = cal.overall; o = { n4: bgNum(o.n4), winRate4: bgNum(o.winRate4), avgRet4: bgNum(o.avgRet4) };
     return "<h3>" + label + "分桶校準（4h 標籤）</h3><ul class=\"rows\">" + rows +
       "<li><span>整體 <span class=\"muted\">樣本 " + o.n4 + "</span></span><span class=\"r\">" +
       (o.n4 >= 10 ? "勝率 " + Math.round(o.winRate4 * 100) + "% · 4h均 " + fmtPct(o.avgRet4) : "累積中") +
@@ -683,19 +684,19 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     if (!bgData) return '<h3>背景累積（GitHub Actions 每 15 分鐘 · 全部幣種）</h3><p class="sub">暫時無法取得 data/learning.json，稍後會自動重試；本機學習不受影響。</p>';
     var c = bgData.coverage || {};
     var archived = (c.archivedMonths || []).length
-      ? "已封存月份：" + c.archivedMonths.join("、") + "（GitHub Release）"
+      ? "已封存月份：" + c.archivedMonths.map(function (m) { return esc(String(m).slice(0, 20)); }).join("、") + "（GitHub Release）"
       : "尚無封存（原始檔未滿 90 天）";
     var legacy = bgData.legacy && bgData.legacy.overall
-      ? '<p class="sub">舊版（每小時前 3 名）樣本 ' + bgData.legacy.overall.total + " 筆已保留為歷史摘要，不與全幣種校準混合。</p>" : "";
+      ? '<p class="sub">舊版（每小時前 3 名）樣本 ' + bgNum(bgData.legacy.overall.total) + " 筆已保留為歷史摘要，不與全幣種校準混合。</p>" : "";
     return "<h3>背景累積（GitHub Actions 每 15 分鐘 · 全部幣種）</h3>" +
       '<div class="grid4">' +
-        statBox((c.snapshots || 0).toLocaleString(), "總快照次數") +
-        statBox(c.coins || 0, "涵蓋幣數") +
-        statBox(fmtBytes(c.rawBytes || 0), "原始資料量") +
+        statBox(bgNum(c.snapshots).toLocaleString(), "總快照次數") +
+        statBox(bgNum(c.coins), "涵蓋幣數") +
+        statBox(fmtBytes(bgNum(c.rawBytes)), "原始資料量") +
         statBox(fmtWhen(c.lastAt), "最後更新") +
       "</div>" +
-      '<p class="sub" style="margin-top:8px">累計 ' + (c.rows || 0).toLocaleString() + " 筆幣種紀錄 · 有評分 " +
-        (c.scoredCoins || 0) + " 幣 · 原始檔 " + (c.rawFiles || 0) + " 個（" + esc(c.rawFirstDay || "—") + " 起）· " +
+      '<p class="sub" style="margin-top:8px">累計 ' + bgNum(c.rows).toLocaleString() + " 筆幣種紀錄 · 有評分 " +
+        bgNum(c.scoredCoins) + " 幣 · 原始檔 " + bgNum(c.rawFiles) + " 個（" + esc(c.rawFirstDay || "—") + " 起）· " +
         archived + " · 結算至 " + fmtWhen(c.settledThrough) + "</p>" +
       bgBucketRows("long", "做多") + bgBucketRows("short", "做空") + bgBucketRows("grid", "網格") +
       legacy +
@@ -707,7 +708,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       "調整上限 ±10 分、未滿 10 筆不校準。與這台裝置的本機學習分開計算。</p>";
   }
   function panelHtml(cal) {
-    var o = cal.overall;
+    var o = cal.overall; o = { n4: bgNum(o.n4), winRate4: bgNum(o.winRate4), avgRet4: bgNum(o.avgRet4) };
     var calibrating = o.decisive >= 10;
     var kindRows = Object.keys(KIND_LABEL).map(function (k) {
       var st = cal.byKind[k], w = cal.weights[k];
