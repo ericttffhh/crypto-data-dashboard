@@ -708,7 +708,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       "調整上限 ±10 分、未滿 10 筆不校準。與這台裝置的本機學習分開計算。</p>";
   }
   function panelHtml(cal) {
-    var o = cal.overall; o = { n4: bgNum(o.n4), winRate4: bgNum(o.winRate4), avgRet4: bgNum(o.avgRet4) };
+    var o = cal.overall;
     var calibrating = o.decisive >= 10;
     var kindRows = Object.keys(KIND_LABEL).map(function (k) {
       var st = cal.byKind[k], w = cal.weights[k];
