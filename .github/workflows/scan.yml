@@ -1,21 +1,24 @@
-name: Hourly scan (accumulate learning data)
+name: Scan every 15 min (all-coin accumulation)
 
 on:
   schedule:
-    - cron: "7 * * * *"
+    # Odd minutes avoid the top-of-hour load peak where GitHub delays
+    # or drops scheduled runs (the previous hourly :07 schedule
+    # produced zero runs in its first 8 hours).
+    - cron: "3,18,33,48 * * * *"
   workflow_dispatch: {}
 
 permissions:
   contents: write
 
 concurrency:
-  group: hourly-scan
+  group: scan-accumulate
   cancel-in-progress: false
 
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -25,17 +28,22 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Run hourly scan
+      - name: Scan all coins and settle labels
         run: node scripts/scan.mjs
 
-      - name: Commit accumulated learning data
+      - name: Archive raw data older than 90 days to a Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/archive.sh
+
+      - name: Commit accumulated data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/learning.json
+          git add data
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "Hourly scan: accumulate learning data"
-            git push
+            git commit -m "Scan: accumulate all-coin learning data"
+            git push || (git pull --rebase && git push)
           fi
