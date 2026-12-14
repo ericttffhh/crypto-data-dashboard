@@ -1,21 +1,21 @@
 {
  "schemaVersion": 2,
  "status": "accumulating",
- "updatedAt": "2026-12-14T09:47:21.004Z",
+ "updatedAt": "2026-12-14T09:59:33.499Z",
  "frequencyMin": 15,
  "coverage": {
-  "snapshots": 4,
-  "rows": 1152,
+  "snapshots": 5,
+  "rows": 1440,
   "coins": 288,
-  "scoredCoins": 267,
+  "scoredCoins": 264,
   "firstAt": "2026-12-14T08:04:07.157Z",
   "firstSnapshotAt": "2026-12-14T08:04:07.157Z",
   "nextMatureAt": "2026-12-14T12:04:07.000Z",
   "nextMature24At": "2026-12-15T08:04:07.000Z",
-  "pendingSnapshots": 4,
+  "pendingSnapshots": 5,
   "pendingSamples": 288,
-  "lastAt": "2026-12-14T09:45:54.884Z",
-  "rawBytes": 91671,
+  "lastAt": "2026-12-14T09:59:33.499Z",
+  "rawBytes": 114719,
   "rawFiles": 1,
   "rawFirstDay": "2026-12-14",
   "rawLastDay": "2026-12-14",
@@ -27,11 +27,11 @@
   "missedSettlements": 0
  },
  "lastScan": {
-  "at": "2026-12-14T09:47:21.004Z",
+  "at": "2026-12-14T09:59:33.499Z",
   "scanned": 288,
   "coins": 288,
-  "scored": 263,
-  "appended": false,
+  "scored": 264,
+  "appended": true,
   "settledSnapshots": 0,
   "settled4Snapshots": 0,
   "settled24Snapshots": 0,
@@ -39,40 +39,40 @@
    {
     "sym": "BTW",
     "score": 100,
-    "price": 3.9281
+    "price": 3.9392
    },
    {
-    "sym": "INIT",
+    "sym": "TRUMP",
     "score": 100,
-    "price": 0.14446
+    "price": 0.8089
    },
    {
     "sym": "CFX",
     "score": 100,
-    "price": 0.02919
+    "price": 0.02888
    }
   ],
   "topShort": [
    {
     "sym": "RIVER",
     "score": 100,
-    "price": 0.8498
+    "price": 0.8538
    },
    {
     "sym": "AT",
     "score": 100,
-    "price": 0.05619
+    "price": 0.05699
    },
    {
     "sym": "TRUTH",
     "score": 100,
-    "price": 0.005676
+    "price": 0.00553
    }
   ],
   "topGrid": {
    "sym": "SOL",
-   "score": 98,
-   "price": 57.31
+   "score": 96,
+   "price": 57.19
   }
  },
  "calibration": {

@@ -1,12 +1,12 @@
 {
  "schemaVersion": 2,
  "totals": {
-  "scans": 4,
-  "rows": 1152,
+  "scans": 5,
+  "rows": 1440,
   "firstAt": 1797235447157,
-  "lastAt": 1797241554884,
+  "lastAt": 1797242373499,
   "lastCoins": 288,
-  "lastScored": 267
+  "lastScored": 264
  },
  "watermark": 1797235447157,
  "lastCounted": {},
