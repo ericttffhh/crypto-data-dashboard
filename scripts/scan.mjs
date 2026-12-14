@@ -239,6 +239,59 @@ async function scanMarket() {
   return { scanned: universe.length, rows: finalRows };
 }
 
+/* ---------- rubik stats (long/short, taker flow, OI history) ----------
+ * The OKX rubik endpoints send no CORS headers, so the website
+ * (GitHub Pages) cannot fetch them from the browser. This background
+ * scan fetches them server-side for every coin and publishes the
+ * latest values inside learning.json, which the site already reads
+ * from raw.githubusercontent.com. Per coin:
+ *   [longShortRatio, takerBuyPct6h, cvdUsd6h, oiChg24Pct]
+ * taker-volume rows are [ts, buyVolUsd, sellVolUsd]; CVD 6H is
+ * buy minus sell over the latest 6 hourly rows. OI 24H change uses
+ * oiUsd from open-interest-history vs the row ~24h earlier. */
+async function rubikCoin(sym) {
+  const [ls, tv, oi] = await Promise.all([
+    okx(`/rubik/stat/contracts/long-short-account-ratio?ccy=${sym}&period=1H`).catch(() => []),
+    okx(`/rubik/stat/taker-volume?ccy=${sym}&instType=CONTRACTS&period=1H`).catch(() => []),
+    okx(`/rubik/stat/contracts/open-interest-history?instId=${sym}-USDT-SWAP&period=1H`).catch(() => []),
+  ]);
+  const longShortRatio = ls.length && num(ls[0][1]) > 0 ? round(num(ls[0][1])) : null;
+  let takerBuyPct = null, cvdUsd6h = null;
+  if (tv.length) {
+    let buy = 0, sell = 0;
+    for (const h of tv.slice(0, 6)) { buy += num(h[1]); sell += num(h[2]); }
+    if (buy + sell > 0) {
+      takerBuyPct = round(buy / (buy + sell) * 100, 1);
+      cvdUsd6h = Math.round(buy - sell);
+    }
+  }
+  let oiChg24Pct = null;
+  if (oi.length > 4) {
+    const latestTs = num(oi[0][0]), latestOi = num(oi[0][3]);
+    const target = latestTs - DAY;
+    let past = null;
+    for (const h of oi) { if (num(h[0]) <= target) { past = num(h[3]); break; } }
+    if (past === null) past = num(oi[oi.length - 1][3]);
+    if (latestOi > 0 && past > 0) oiChg24Pct = round((latestOi / past - 1) * 100);
+  }
+  if (longShortRatio === null && takerBuyPct === null && oiChg24Pct === null) return null;
+  return [longShortRatio, takerBuyPct, cvdUsd6h, oiChg24Pct];
+}
+
+async function fetchRubik(rows, now) {
+  const vals = await mapThrottled(rows, 6, 55, (r) => rubikCoin(r.sym));
+  const coins = {};
+  let filled = 0;
+  rows.forEach((r, i) => { if (vals[i]) { coins[r.sym] = vals[i]; filled += 1; } });
+  return {
+    updatedAt: new Date(now).toISOString(),
+    source: "OKX rubik 統計（背景掃描代抓，瀏覽器因 CORS 無法直連）",
+    fields: ["longShortRatio", "takerBuyPct6h", "cvdUsd6h", "oiChg24Pct"],
+    filled,
+    coins,
+  };
+}
+
 /* ---------- raw snapshot files ---------- */
 async function listRaw() {
   try {
@@ -595,6 +648,15 @@ async function main() {
 
   const { scanned, rows } = await scanMarket();
   const scored = rows.filter((r) => r.long !== null).length;
+  // Rubik stats for the website detail views; on failure keep the
+  // previous run's values instead of blanking every detail field.
+  let rubik = await fetchRubik(rows, now).catch(() => null);
+  if (!rubik || rubik.filled === 0) {
+    try {
+      const old = JSON.parse(await readFile(LEARNING_PATH, "utf8"));
+      if (old && old.rubik && old.rubik.coins) rubik = old.rubik;
+    } catch { /* no previous rubik */ }
+  }
 
   // Append snapshot unless the previous one is <10 min old (manual +
   // scheduled overlap); settlement still runs either way.
@@ -669,6 +731,7 @@ async function main() {
       topLong: top("long"), topShort: top("short"), topGrid: top("grid").slice(0, 1)[0] || null,
     },
     calibration: formatCalibration(state.aggs, pending),
+    rubik,
     legacy: state.legacy,
     notes: [
       "全部幣種每15分鐘快照；GitHub Actions 排程可能延遲或漏跑，實際間隔以快照時間為準",
