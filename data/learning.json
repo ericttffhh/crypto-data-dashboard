@@ -1,55 +1,345 @@
 {
- "schemaVersion": 1,
+ "schemaVersion": 2,
  "status": "accumulating",
- "updatedAt": "2026-12-13T23:51:22.669Z",
+ "updatedAt": "2026-12-14T08:04:57.948Z",
+ "frequencyMin": 15,
+ "coverage": {
+  "snapshots": 1,
+  "rows": 288,
+  "coins": 288,
+  "scoredCoins": 277,
+  "firstAt": "2026-12-14T08:04:07.157Z",
+  "lastAt": "2026-12-14T08:04:07.157Z",
+  "rawBytes": 22788,
+  "rawFiles": 1,
+  "rawFirstDay": "2026-12-14",
+  "rawLastDay": "2026-12-14",
+  "retentionDays": 90,
+  "archivedMonths": [],
+  "settledThrough": "2026-12-14T08:04:07.157Z",
+  "missedSettlements": 0
+ },
  "lastScan": {
-  "at": "2026-12-13T23:51:22.669Z",
-  "scanned": 289,
-  "liquid": 125,
-  "detailed": 25,
-  "added": 1,
-  "resolved": 0,
+  "at": "2026-12-14T08:04:57.948Z",
+  "scanned": 288,
+  "coins": 288,
+  "scored": 268,
+  "appended": false,
+  "settledSnapshots": 0,
   "topLong": [
    {
-    "sym": "DATA",
-    "score": 100,
-    "price": 0.06635
-   },
-   {
     "sym": "BTW",
-    "score": 95,
-    "price": 4.3403
+    "score": 100,
+    "price": 4.0886
    },
    {
-    "sym": "EDEN",
-    "score": 94,
-    "price": 0.13401
+    "sym": "CFX",
+    "score": 100,
+    "price": 0.028
+   },
+   {
+    "sym": "SAPIEN",
+    "score": 100,
+    "price": 0.0477
    }
   ],
   "topShort": [
    {
-    "sym": "AT",
-    "score": 97,
-    "price": 0.0623
-   },
-   {
     "sym": "RIVER",
-    "score": 70,
-    "price": 1.0097
+    "score": 100,
+    "price": 0.8859
    },
    {
-    "sym": "INIT",
-    "score": 66,
-    "price": 0.16196
+    "sym": "AT",
+    "score": 100,
+    "price": 0.05754
+   },
+   {
+    "sym": "AKE",
+    "score": 89,
+    "price": 0.0005188
    }
   ],
   "topGrid": {
    "sym": "ZEC",
    "score": 96,
-   "price": 723.15
+   "price": 717.36
   }
  },
- "stats": {
+ "calibration": {
+  "horizonH": 4,
+  "spacingH": 4,
+  "labelWindowH": 24,
+  "maxAdjustment": 10,
+  "minSamples": 10,
+  "long": {
+   "overall": {
+    "n4": 0,
+    "winRate4": null,
+    "avgRet4": null,
+    "avgRet1": null,
+    "n24": 0,
+    "avgRet24": null,
+    "avgMfe24": null,
+    "avgMae24": null,
+    "breakoutRate24": null,
+    "adjustment": 0
+   },
+   "buckets": {
+    "90+": {
+     "n4": 0,
+     "winRate4": null,
+     "avgRet4": null,
+     "avgRet1": null,
+     "n24": 0,
+     "avgRet24": null,
+     "avgMfe24": null,
+     "avgMae24": null,
+     "breakoutRate24": null,
+     "adjustment": 0
+    },
+    "80–89": {
+     "n4": 0,
+     "winRate4": null,
+     "avgRet4": null,
+     "avgRet1": null,
+     "n24": 0,
+     "avgRet24": null,
+     "avgMfe24": null,
+     "avgMae24": null,
+     "breakoutRate24": null,
+     "adjustment": 0
+    },
+    "70–79": {
+     "n4": 0,
+     "winRate4": null,
+     "avgRet4": null,
+     "avgRet1": null,
+     "n24": 0,
+     "avgRet24": null,
+     "avgMfe24": null,
+     "avgMae24": null,
+     "breakoutRate24": null,
+     "adjustment": 0
+    },
+    "60–69": {
+     "n4": 0,
+     "winRate4": null,
+     "avgRet4": null,
+     "avgRet1": null,
+     "n24": 0,
+     "avgRet24": null,
+     "avgMfe24": null,
+     "avgMae24": null,
+     "breakoutRate24": null,
+     "adjustment": 0
+    },
+    "50–59": {
+     "n4": 0,
+     "winRate4": null,
+     "avgRet4": null,
+     "avgRet1": null,
+     "n24": 0,
+     "avgRet24": null,
+     "avgMfe24": null,
+     "avgMae24": null,
+     "breakoutRate24": null,
+     "adjustment": 0
+    },
+    "<50": {
+     "n4": 0,
+     "winRate4": null,
+     "avgRet4": null,
+     "avgRet1": null,
+     "n24": 0,
+     "avgRet24": null,
+     "avgMfe24": null,
+     "avgMae24": null,
+     "breakoutRate24": null,
+     "adjustment": 0
+    }
+   }
+  },
+  "short": {
+   "overall": {
+    "n4": 0,
+    "winRate4": null,
+    "avgRet4": null,
+    "avgRet1": null,
+    "n24": 0,
+    "avgRet24": null,
+    "avgMfe24": null,
+    "avgMae24": null,
+    "breakoutRate24": null,
+    "adjustment": 0
+   },
+   "buckets": {
+    "90+": {
+     "n4": 0,
+     "winRate4": null,
+     "avgRet4": null,
+     "avgRet1": null,
+     "n24": 0,
+     "avgRet24": null,
+     "avgMfe24": null,
+     "avgMae24": null,
+     "breakoutRate24": null,
+     "adjustment": 0
+    },
+    "80–89": {
+     "n4": 0,
+     "winRate4": null,
+     "avgRet4": null,
+     "avgRet1": null,
+     "n24": 0,
+     "avgRet24": null,
+     "avgMfe24": null,
+     "avgMae24": null,
+     "breakoutRate24": null,
+     "adjustment": 0
+    },
+    "70–79": {
+     "n4": 0,
+     "winRate4": null,
+     "avgRet4": null,
+     "avgRet1": null,
+     "n24": 0,
+     "avgRet24": null,
+     "avgMfe24": null,
+     "avgMae24": null,
+     "breakoutRate24": null,
+     "adjustment": 0
+    },
+    "60–69": {
+     "n4": 0,
+     "winRate4": null,
+     "avgRet4": null,
+     "avgRet1": null,
+     "n24": 0,
+     "avgRet24": null,
+     "avgMfe24": null,
+     "avgMae24": null,
+     "breakoutRate24": null,
+     "adjustment": 0
+    },
+    "50–59": {
+     "n4": 0,
+     "winRate4": null,
+     "avgRet4": null,
+     "avgRet1": null,
+     "n24": 0,
+     "avgRet24": null,
+     "avgMfe24": null,
+     "avgMae24": null,
+     "breakoutRate24": null,
+     "adjustment": 0
+    },
+    "<50": {
+     "n4": 0,
+     "winRate4": null,
+     "avgRet4": null,
+     "avgRet1": null,
+     "n24": 0,
+     "avgRet24": null,
+     "avgMfe24": null,
+     "avgMae24": null,
+     "breakoutRate24": null,
+     "adjustment": 0
+    }
+   }
+  },
+  "grid": {
+   "overall": {
+    "n4": 0,
+    "winRate4": null,
+    "avgRet4": null,
+    "avgRet1": null,
+    "n24": 0,
+    "avgRet24": null,
+    "avgMfe24": null,
+    "avgMae24": null,
+    "breakoutRate24": null,
+    "adjustment": 0
+   },
+   "buckets": {
+    "90+": {
+     "n4": 0,
+     "winRate4": null,
+     "avgRet4": null,
+     "avgRet1": null,
+     "n24": 0,
+     "avgRet24": null,
+     "avgMfe24": null,
+     "avgMae24": null,
+     "breakoutRate24": null,
+     "adjustment": 0
+    },
+    "80–89": {
+     "n4": 0,
+     "winRate4": null,
+     "avgRet4": null,
+     "avgRet1": null,
+     "n24": 0,
+     "avgRet24": null,
+     "avgMfe24": null,
+     "avgMae24": null,
+     "breakoutRate24": null,
+     "adjustment": 0
+    },
+    "70–79": {
+     "n4": 0,
+     "winRate4": null,
+     "avgRet4": null,
+     "avgRet1": null,
+     "n24": 0,
+     "avgRet24": null,
+     "avgMfe24": null,
+     "avgMae24": null,
+     "breakoutRate24": null,
+     "adjustment": 0
+    },
+    "60–69": {
+     "n4": 0,
+     "winRate4": null,
+     "avgRet4": null,
+     "avgRet1": null,
+     "n24": 0,
+     "avgRet24": null,
+     "avgMfe24": null,
+     "avgMae24": null,
+     "breakoutRate24": null,
+     "adjustment": 0
+    },
+    "50–59": {
+     "n4": 0,
+     "winRate4": null,
+     "avgRet4": null,
+     "avgRet1": null,
+     "n24": 0,
+     "avgRet24": null,
+     "avgMfe24": null,
+     "avgMae24": null,
+     "breakoutRate24": null,
+     "adjustment": 0
+    },
+    "<50": {
+     "n4": 0,
+     "winRate4": null,
+     "avgRet4": null,
+     "avgRet1": null,
+     "n24": 0,
+     "avgRet24": null,
+     "avgMfe24": null,
+     "avgMae24": null,
+     "breakoutRate24": null,
+     "adjustment": 0
+    }
+   }
+  }
+ },
+ "legacy": {
+  "note": "v1 每小時只存做多/做空前3+網格首選樣本；v2 起改為全部幣種每15分鐘快照",
+  "updatedAt": "2026-12-13T23:51:22.669Z",
   "overall": {
    "total": 8,
    "pending": 8,
@@ -105,481 +395,12 @@
     "winRate": null,
     "avgRet": null
    }
-  },
-  "byBucket": {
-   "90+": {
-    "total": 4,
-    "pending": 4,
-    "resolved": 0,
-    "decisive": 0,
-    "wins": 0,
-    "winRate": null,
-    "avgRet": null
-   },
-   "75–89": {
-    "total": 0,
-    "pending": 0,
-    "resolved": 0,
-    "decisive": 0,
-    "wins": 0,
-    "winRate": null,
-    "avgRet": null
-   },
-   "60–74": {
-    "total": 3,
-    "pending": 3,
-    "resolved": 0,
-    "decisive": 0,
-    "wins": 0,
-    "winRate": null,
-    "avgRet": null
-   },
-   "<60": {
-    "total": 0,
-    "pending": 0,
-    "resolved": 0,
-    "decisive": 0,
-    "wins": 0,
-    "winRate": null,
-    "avgRet": null
-   }
-  },
-  "byDir": {
-   "long": {
-    "total": 3,
-    "pending": 3,
-    "resolved": 0,
-    "decisive": 0,
-    "wins": 0,
-    "winRate": null,
-    "avgRet": null
-   },
-   "short": {
-    "total": 4,
-    "pending": 4,
-    "resolved": 0,
-    "decisive": 0,
-    "wins": 0,
-    "winRate": null,
-    "avgRet": null
-   },
-   "neutral": {
-    "total": 1,
-    "pending": 1,
-    "resolved": 0,
-    "decisive": 0,
-    "wins": 0,
-    "winRate": null,
-    "avgRet": null
-   }
-  },
-  "weights": {
-   "long-rec": 0,
-   "short-rec": 0,
-   "signal-long": 0,
-   "signal-short": 0,
-   "grid": 0
-  },
-  "bucketAdjustments": {
-   "90+": 0,
-   "75–89": 0,
-   "60–74": 0,
-   "<60": 0
-  },
-  "calibrating": false
- },
- "archive": {
-  "overall": {
-   "total": 0,
-   "resolved": 0,
-   "decisive": 0,
-   "wins": 0,
-   "retSum": 0,
-   "retCount": 0
-  },
-  "byKind": {
-   "long-rec": {
-    "total": 0,
-    "resolved": 0,
-    "decisive": 0,
-    "wins": 0,
-    "retSum": 0,
-    "retCount": 0
-   },
-   "short-rec": {
-    "total": 0,
-    "resolved": 0,
-    "decisive": 0,
-    "wins": 0,
-    "retSum": 0,
-    "retCount": 0
-   },
-   "signal-long": {
-    "total": 0,
-    "resolved": 0,
-    "decisive": 0,
-    "wins": 0,
-    "retSum": 0,
-    "retCount": 0
-   },
-   "signal-short": {
-    "total": 0,
-    "resolved": 0,
-    "decisive": 0,
-    "wins": 0,
-    "retSum": 0,
-    "retCount": 0
-   },
-   "grid": {
-    "total": 0,
-    "resolved": 0,
-    "decisive": 0,
-    "wins": 0,
-    "retSum": 0,
-    "retCount": 0
-   }
-  },
-  "byBucket": {
-   "90+": {
-    "total": 0,
-    "resolved": 0,
-    "decisive": 0,
-    "wins": 0,
-    "retSum": 0,
-    "retCount": 0
-   },
-   "75–89": {
-    "total": 0,
-    "resolved": 0,
-    "decisive": 0,
-    "wins": 0,
-    "retSum": 0,
-    "retCount": 0
-   },
-   "60–74": {
-    "total": 0,
-    "resolved": 0,
-    "decisive": 0,
-    "wins": 0,
-    "retSum": 0,
-    "retCount": 0
-   },
-   "<60": {
-    "total": 0,
-    "resolved": 0,
-    "decisive": 0,
-    "wins": 0,
-    "retSum": 0,
-    "retCount": 0
-   }
-  },
-  "byDir": {
-   "long": {
-    "total": 0,
-    "resolved": 0,
-    "decisive": 0,
-    "wins": 0,
-    "retSum": 0,
-    "retCount": 0
-   },
-   "short": {
-    "total": 0,
-    "resolved": 0,
-    "decisive": 0,
-    "wins": 0,
-    "retSum": 0,
-    "retCount": 0
-   },
-   "neutral": {
-    "total": 0,
-    "resolved": 0,
-    "decisive": 0,
-    "wins": 0,
-    "retSum": 0,
-    "retCount": 0
-   }
   }
  },
- "samples": [
-  {
-   "id": "rec-long-BTW-1797205516921",
-   "ts": 1797205516921,
-   "sym": "BTW",
-   "instId": "BTW-USDT-SWAP",
-   "kind": "long-rec",
-   "direction": "long",
-   "score": 100,
-   "price": 4.372,
-   "atrPct": 4.72,
-   "pos72": 75,
-   "rsi14": 54,
-   "fundingPct": -0.3629,
-   "chg24": 0.99,
-   "oiUsd": 13270390,
-   "gridLow": null,
-   "gridHigh": null,
-   "checkpoints": {
-    "h1": {
-     "due": 1797209116921
-    },
-    "h4": {
-     "due": 1797219916921
-    },
-    "h24": {
-     "due": 1797291916921
-    }
-   },
-   "maxFavPct": 0,
-   "maxAdvPct": 0.7251,
-   "lastPrice": 4.3403,
-   "outcome": "pending",
-   "resolvedAt": null,
-   "finalRetPct": null
-  },
-  {
-   "id": "rec-long-DATA-1797205516921",
-   "ts": 1797205516921,
-   "sym": "DATA",
-   "instId": "DATA-USDT-SWAP",
-   "kind": "long-rec",
-   "direction": "long",
-   "score": 100,
-   "price": 0.06619,
-   "atrPct": 3.35,
-   "pos72": 76,
-   "rsi14": 73,
-   "fundingPct": -0.0903,
-   "chg24": 24.14,
-   "oiUsd": 1079636,
-   "gridLow": null,
-   "gridHigh": null,
-   "checkpoints": {
-    "h1": {
-     "due": 1797209116921
-    },
-    "h4": {
-     "due": 1797219916921
-    },
-    "h24": {
-     "due": 1797291916921
-    }
-   },
-   "maxFavPct": 0.2417,
-   "maxAdvPct": 0.1511,
-   "lastPrice": 0.06635,
-   "outcome": "pending",
-   "resolvedAt": null,
-   "finalRetPct": null
-  },
-  {
-   "id": "rec-long-EDEN-1797205516921",
-   "ts": 1797205516921,
-   "sym": "EDEN",
-   "instId": "EDEN-USDT-SWAP",
-   "kind": "long-rec",
-   "direction": "long",
-   "score": 94,
-   "price": 0.1339,
-   "atrPct": 7.11,
-   "pos72": 92,
-   "rsi14": 76,
-   "fundingPct": 0.005,
-   "chg24": 48.53,
-   "oiUsd": 7380805,
-   "gridLow": null,
-   "gridHigh": null,
-   "checkpoints": {
-    "h1": {
-     "due": 1797209116921
-    },
-    "h4": {
-     "due": 1797219916921
-    },
-    "h24": {
-     "due": 1797291916921
-    }
-   },
-   "maxFavPct": 0.0971,
-   "maxAdvPct": 0,
-   "lastPrice": 0.13401,
-   "outcome": "pending",
-   "resolvedAt": null,
-   "finalRetPct": null
-  },
-  {
-   "id": "rec-short-AT-1797205516921",
-   "ts": 1797205516921,
-   "sym": "AT",
-   "instId": "AT-USDT-SWAP",
-   "kind": "short-rec",
-   "direction": "short",
-   "score": 95,
-   "price": 0.06277,
-   "atrPct": 6.43,
-   "pos72": 17,
-   "rsi14": 27,
-   "fundingPct": -0.0059,
-   "chg24": -57.81,
-   "oiUsd": 1004904,
-   "gridLow": null,
-   "gridHigh": null,
-   "checkpoints": {
-    "h1": {
-     "due": 1797209116921
-    },
-    "h4": {
-     "due": 1797219916921
-    },
-    "h24": {
-     "due": 1797291916921
-    }
-   },
-   "maxFavPct": 0.7488,
-   "maxAdvPct": 0.0159,
-   "lastPrice": 0.0623,
-   "outcome": "pending",
-   "resolvedAt": null,
-   "finalRetPct": null
-  },
-  {
-   "id": "rec-short-RIVER-1797205516921",
-   "ts": 1797205516921,
-   "sym": "RIVER",
-   "instId": "RIVER-USDT-SWAP",
-   "kind": "short-rec",
-   "direction": "short",
-   "score": 69,
-   "price": 1.0118,
-   "atrPct": 6,
-   "pos72": 57,
-   "rsi14": 35,
-   "fundingPct": 0.0189,
-   "chg24": -6.53,
-   "oiUsd": 5109574,
-   "gridLow": null,
-   "gridHigh": null,
-   "checkpoints": {
-    "h1": {
-     "due": 1797209116921
-    },
-    "h4": {
-     "due": 1797219916921
-    },
-    "h24": {
-     "due": 1797291916921
-    }
-   },
-   "maxFavPct": 0.2076,
-   "maxAdvPct": 0,
-   "lastPrice": 1.0097,
-   "outcome": "pending",
-   "resolvedAt": null,
-   "finalRetPct": null
-  },
-  {
-   "id": "rec-short-MON-1797205516921",
-   "ts": 1797205516921,
-   "sym": "MON",
-   "instId": "MON-USDT-SWAP",
-   "kind": "short-rec",
-   "direction": "short",
-   "score": 68,
-   "price": 0.006744,
-   "atrPct": 1.93,
-   "pos72": 41,
-   "rsi14": 51,
-   "fundingPct": 0.0001,
-   "chg24": -7.34,
-   "oiUsd": 2285356,
-   "gridLow": null,
-   "gridHigh": null,
-   "checkpoints": {
-    "h1": {
-     "due": 1797209116921
-    },
-    "h4": {
-     "due": 1797219916921
-    },
-    "h24": {
-     "due": 1797291916921
-    }
-   },
-   "maxFavPct": 0,
-   "maxAdvPct": 0.2817,
-   "lastPrice": 0.006763,
-   "outcome": "pending",
-   "resolvedAt": null,
-   "finalRetPct": null
-  },
-  {
-   "id": "grid-ZEC-1797205516921",
-   "ts": 1797205516921,
-   "sym": "ZEC",
-   "instId": "ZEC-USDT-SWAP",
-   "kind": "grid",
-   "direction": "neutral",
-   "score": 94,
-   "price": 720.91,
-   "atrPct": 1.17,
-   "pos72": 45,
-   "rsi14": null,
-   "fundingPct": 0.0085,
-   "chg24": 0.82,
-   "oiUsd": 119277328,
-   "gridLow": 678.737,
-   "gridHigh": 763.083,
-   "checkpoints": {
-    "h1": {
-     "due": 1797209116921
-    },
-    "h4": {
-     "due": 1797219916921
-    },
-    "h24": {
-     "due": 1797291916921
-    }
-   },
-   "maxFavPct": 0,
-   "maxAdvPct": 0,
-   "lastPrice": 723.15,
-   "outcome": "pending",
-   "resolvedAt": null,
-   "finalRetPct": null
-  },
-  {
-   "id": "rec-short-INIT-1797205882669",
-   "ts": 1797205882669,
-   "sym": "INIT",
-   "instId": "INIT-USDT-SWAP",
-   "kind": "short-rec",
-   "direction": "short",
-   "score": 66,
-   "price": 0.16196,
-   "atrPct": 13.32,
-   "pos72": 30,
-   "rsi14": 53,
-   "fundingPct": -0.0553,
-   "chg24": 9.06,
-   "oiUsd": 2096249,
-   "gridLow": null,
-   "gridHigh": null,
-   "checkpoints": {
-    "h1": {
-     "due": 1797209482669
-    },
-    "h4": {
-     "due": 1797220282669
-    },
-    "h24": {
-     "due": 1797292282669
-    }
-   },
-   "maxFavPct": 0,
-   "maxAdvPct": 0,
-   "lastPrice": 0.16196,
-   "outcome": "pending",
-   "resolvedAt": null,
-   "finalRetPct": null
-  }
+ "notes": [
+  "全部幣種每15分鐘快照；GitHub Actions 排程可能延遲或漏跑，實際間隔以快照時間為準",
+  "15分鐘觀測看不到盤中極值，MFE/MAE 為觀測點近似",
+  "校準樣本每幣每4小時最多計1筆（24h標籤每幣每天最多1筆），避免連續快照灌水",
+  "原始檔保留90天，之後封存到 GitHub Release 並從 repo 工作樹移除；儲存不是無上限"
  ]
 }

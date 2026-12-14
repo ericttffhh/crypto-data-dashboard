@@ -307,7 +307,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function hideHint() { hintEl.classList.remove("show"); }
 
   /* ---------- learning store (IndexedDB, localStorage fallback) ---------- */
-  var CAP = 2000;
+  var CAP = 12000; /* IndexedDB quota is large but not unlimited; oldest resolved samples roll off */
   var state = { samples: [], behavior: {}, weightsLog: [], meta: { lastSnapshotAt: null, clearedAt: 0, lastWeights: {} }, ready: false, idb: false };
   var dbPromise = null;
   function openDb() {
@@ -607,72 +607,104 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   var panelEl = null, panelSig = "", panelExpanded = false;
   function statBox(v, label) { return '<div class="stat"><b>' + esc(v) + '</b><span>' + esc(label) + '</span></div>'; }
   function winTxt(st) { return st.winRate == null ? "—" : Math.round(st.winRate * 100) + "%"; }
-  /* Background learning data accumulated hourly by GitHub Actions
-     (data/learning.json in the same repo). Display-only: it never alters
-     this device's IndexedDB samples or calibration. */
-  var bgLearn = { status: "loading", data: null };
-  function fetchBgLearn() {
-    /* Commits pushed by GitHub Actions with GITHUB_TOKEN do not trigger a
-       GitHub Pages rebuild, so the copy served next to this page can lag
-       behind the repo. Fetch both the relative file and the raw repo file
-       and use whichever is newer. */
-    var bust = "?t=" + Math.floor(Date.now() / HOUR);
+
+  /* ---------- background all-coin accumulation (GitHub Actions) ----------
+     data/learning.json is committed by the scheduled workflow every
+     15 minutes (all ~288 coins). Bot commits do not trigger a Pages
+     rebuild, so fetch both the copy next to the page and the raw repo
+     URL and display whichever is newer. Separate from local learning. */
+  var bgData = null, bgFetchedAt = 0, bgLoading = false, bgFailedAt = 0;
+  function fetchBg() {
+    if (bgLoading || Date.now() - bgFetchedAt < 5 * 60000) return;
+    bgLoading = true;
     var urls = [
-      "data/learning.json" + bust,
-      "https://raw.githubusercontent.com/ericttffhh/crypto-data-dashboard/main/data/learning.json" + bust
+      "https://raw.githubusercontent.com/ericttffhh/crypto-data-dashboard/main/data/learning.json",
+      "data/learning.json"
     ];
-    var attempt = function (url) {
-      return fetch(url, { cache: "no-cache" }).then(function (res) {
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        return res.json();
-      }).then(function (data) {
-        if (!data || !data.stats || !data.stats.overall) throw new Error("bad format");
-        return data;
-      }).catch(function () { return null; });
+    var results = [];
+    var done = function () {
+      bgLoading = false; bgFetchedAt = Date.now();
+      results.sort(function (a, b) { return Date.parse(b.updatedAt || 0) - Date.parse(a.updatedAt || 0); });
+      if (results.length) {
+        bgFailedAt = 0;
+        if (JSON.stringify(results[0]) !== JSON.stringify(bgData)) {
+          bgData = results[0]; panelSig = ""; renderPanel();
+        }
+      } else if (!bgData) { bgFailedAt = Date.now(); panelSig = ""; renderPanel(); }
     };
-    Promise.all(urls.map(attempt)).then(function (results) {
-      var best = null;
-      results.forEach(function (data) {
-        if (!data) return;
-        if (!best || String(data.updatedAt || "") > String(best.updatedAt || "")) best = data;
-      });
-      bgLearn = best ? { status: "ok", data: best } : { status: "missing", data: null };
-      panelSig = ""; renderPanel();
+    var pending = urls.length;
+    urls.forEach(function (u) {
+      fetch(u + "?t=" + Date.now(), { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) { if (j && j.coverage) results.push(j); })
+        .catch(function () {})
+        .then(function () { if (--pending === 0) done(); });
     });
   }
-  function bgLearnHtml() {
-    var head = "<h3>背景累積（GitHub Actions 每小時）</h3>";
-    if (bgLearn.status === "loading") {
-      return head + '<p class="sub">背景數據載入中…</p>';
-    }
-    if (bgLearn.status !== "ok" || !bgLearn.data) {
-      return head + '<p class="sub">背景數據尚未產生（每小時自動掃描累積中，之後會顯示在這裡）。</p>';
-    }
-    var d = bgLearn.data, o = d.stats.overall;
-    var updated = d.updatedAt
-      ? new Date(d.updatedAt).toLocaleString("zh-TW", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false })
-      : "—";
-    var statusTxt = d.stats.calibrating ? "校準中（上限 ±10 分）" : "累積中，尚未校準";
-    var html = head +
-      '<p class="sub">樣本 ' + o.total + " · 追蹤中 " + o.pending + " · 勝率 " + winTxt(o) +
-      " · 平均報酬 " + fmtPct(o.avgRet) + " · " + statusTxt + " · 最後更新 " + esc(updated) + "</p>";
-    if (panelExpanded) {
-      var kindRows = Object.keys(KIND_LABEL).map(function (k) {
-        var st = d.stats.byKind[k] || { total: 0, pending: 0, decisive: 0, winRate: null, avgRet: null };
-        var w = (d.stats.weights || {})[k] || 0;
-        var right = st.decisive >= 10
-          ? "勝率 " + winTxt(st) + " · 平均 " + fmtPct(st.avgRet) + " · 校準 " + (w > 0 ? "+" : "") + w
-          : "累積中（已判定 " + st.decisive + "/10）";
-        return "<li><span>" + KIND_LABEL[k] + ' <span class="muted">樣本 ' + st.total + " · 追蹤中 " + st.pending + '</span></span><span class="r">' + esc(right) + "</span></li>";
-      }).join("");
-      html += '<div class="grid4">' +
-        statBox(o.total, "背景樣本") + statBox(o.pending, "追蹤中") +
-        statBox(winTxt(o), "背景勝率") + statBox(fmtPct(o.avgRet), "平均報酬") +
-        "</div>" +
-        '<ul class="rows">' + kindRows + "</ul>" +
-        '<p class="note">背景數據由 GitHub Actions 每小時掃描 OKX 累積（與本頁相同評分口徑），存在 repo 的 data/learning.json，網站關閉也會持續累積；與這台裝置的本機學習分開計算。</p>';
-    }
-    return html;
+  function fmtBytes(n) {
+    if (!isFinite(n)) return "—";
+    if (n >= 1048576) return (n / 1048576).toFixed(1) + " MB";
+    if (n >= 1024) return Math.round(n / 1024) + " KB";
+    return n + " B";
+  }
+  function fmtWhen(iso) {
+    if (!iso) return "—";
+    return new Date(iso).toLocaleString("zh-TW", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false });
+  }
+  function bgSummaryLine() {
+    if (!bgData) return '<p class="sub">背景全幣種累積：' + (bgFailedAt ? "暫時無法取得（" + fmtWhen(new Date(bgFailedAt).toISOString()) + " 嘗試失敗，稍後自動重試）" : "載入中…") + "</p>";
+    var c = bgData.coverage || {};
+    var staleMin = c.lastAt ? Math.round((Date.now() - Date.parse(c.lastAt)) / 60000) : null;
+    var stale = staleMin != null && staleMin > 45
+      ? ' · <span class="down">已 ' + staleMin + ' 分鐘未更新（排程可能延遲/漏跑）</span>' : "";
+    return '<p class="sub">背景全幣種（GitHub Actions 每 15 分鐘）：快照 ' + (c.snapshots || 0) +
+      " 次 · " + (c.coins || 0) + " 幣 · 共 " + (c.rows || 0).toLocaleString() + " 筆 · 更新 " +
+      fmtWhen(c.lastAt) + stale + "</p>";
+  }
+  function bgBucketRows(kind, label) {
+    var cal = (bgData.calibration || {})[kind];
+    if (!cal) return "";
+    var rows = Object.keys(cal.buckets).map(function (b) {
+      var a = cal.buckets[b];
+      var right = a.n4 >= 10
+        ? "勝率 " + Math.round(a.winRate4 * 100) + "% · 4h均 " + fmtPct(a.avgRet4) +
+          (a.n24 ? " · 24h均 " + fmtPct(a.avgRet24) + " · MFE " + fmtPct(a.avgMfe24) + " / MAE " + fmtPct(a.avgMae24) : "") +
+          " · 校準 " + (a.adjustment > 0 ? "+" : "") + a.adjustment
+        : "累積中（" + a.n4 + "/10）";
+      return "<li><span>" + label + " " + esc(b) + ' <span class="muted">樣本 ' + a.n4 + '</span></span><span class="r">' + esc(right) + "</span></li>";
+    }).join("");
+    var o = cal.overall;
+    return "<h3>" + label + "分桶校準（4h 標籤）</h3><ul class=\"rows\">" + rows +
+      "<li><span>整體 <span class=\"muted\">樣本 " + o.n4 + "</span></span><span class=\"r\">" +
+      (o.n4 >= 10 ? "勝率 " + Math.round(o.winRate4 * 100) + "% · 4h均 " + fmtPct(o.avgRet4) : "累積中") +
+      "</span></li></ul>";
+  }
+  function bgExpandedHtml() {
+    if (!bgData) return '<h3>背景累積（GitHub Actions 每 15 分鐘 · 全部幣種）</h3><p class="sub">暫時無法取得 data/learning.json，稍後會自動重試；本機學習不受影響。</p>';
+    var c = bgData.coverage || {};
+    var archived = (c.archivedMonths || []).length
+      ? "已封存月份：" + c.archivedMonths.join("、") + "（GitHub Release）"
+      : "尚無封存（原始檔未滿 90 天）";
+    var legacy = bgData.legacy && bgData.legacy.overall
+      ? '<p class="sub">舊版（每小時前 3 名）樣本 ' + bgData.legacy.overall.total + " 筆已保留為歷史摘要，不與全幣種校準混合。</p>" : "";
+    return "<h3>背景累積（GitHub Actions 每 15 分鐘 · 全部幣種）</h3>" +
+      '<div class="grid4">' +
+        statBox((c.snapshots || 0).toLocaleString(), "總快照次數") +
+        statBox(c.coins || 0, "涵蓋幣數") +
+        statBox(fmtBytes(c.rawBytes || 0), "原始資料量") +
+        statBox(fmtWhen(c.lastAt), "最後更新") +
+      "</div>" +
+      '<p class="sub" style="margin-top:8px">累計 ' + (c.rows || 0).toLocaleString() + " 筆幣種紀錄 · 有評分 " +
+        (c.scoredCoins || 0) + " 幣 · 原始檔 " + (c.rawFiles || 0) + " 個（" + esc(c.rawFirstDay || "—") + " 起）· " +
+        archived + " · 結算至 " + fmtWhen(c.settledThrough) + "</p>" +
+      bgBucketRows("long", "做多") + bgBucketRows("short", "做空") + bgBucketRows("grid", "網格") +
+      legacy +
+      '<p class="note">背景資料由 GitHub Actions 每 15 分鐘掃描全部幣種累積（與本頁相同評分公式），' +
+      "原始快照按日分檔存 repo 的 data/raw/，保留 90 天後封存到 GitHub Release 並從工作樹移除——" +
+      "儲存不是無上限（約 2.2 MB/天原始、壓縮後約 0.9 MB/天）。排程可能被 GitHub 延遲或漏跑，" +
+      "實際間隔以快照時間為準；15 分鐘觀測看不到盤中極值，MFE/MAE 為觀測點近似。" +
+      "校準樣本每幣每 4 小時最多計 1 筆（24h 標籤每幣每天最多 1 筆），避免連續快照灌水；" +
+      "調整上限 ±10 分、未滿 10 筆不校準。與這台裝置的本機學習分開計算。</p>";
   }
   function panelHtml(cal) {
     var o = cal.overall;
@@ -706,8 +738,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }).join("");
     return '<div style="display:flex;align-items:center;gap:8px"><h2 style="flex:1">自我學習 · 累積數據</h2>' +
       '<button type="button" data-dash-act="toggle" aria-expanded="' + panelExpanded + '" style="min-height:0;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#e8ecf4;font-size:12px;font-weight:600;cursor:pointer">' + (panelExpanded ? "收合" : "展開") + "</button></div>" +
-      '<p class="sub">本機樣本 ' + o.total + " · 追蹤中 " + o.pending + " · 整體勝率 " + winTxt(o) + " · 平均報酬 " + fmtPct(o.avgRet) + " · " + (calibrating ? "校準中（上限 ±10 分）" : "累積中，尚未校準") + "</p>" +
-      bgLearnHtml() +
+      '<p class="sub">本機樣本 ' + o.total + " · 追蹤中 " + o.pending + " · 整體勝率 " + winTxt(o) + " · 平均報酬 " + fmtPct(o.avgRet) + " · " + (calibrating ? "校準中（上限 ±10 分）" : "累積中，尚未校準") + "</p>" + bgSummaryLine() +
       "<h3>為你優先（依常看 / 自選 / 搜尋，不影響客觀推薦）</h3><div class=\"chips\">" + chips + "</div>" +
       (panelExpanded ? '<p class="sub" style="margin-top:10px">' + (calibrating
         ? "已依本機累積樣本校準推薦指數（調整上限 ±10 分，樣本越多影響越大）。推薦卡上的「校準」徽章就是調整後分數。"
@@ -720,13 +751,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       "<h3>各類型勝率與目前權重</h3><ul class=\"rows\">" + kindRows + "</ul>" +
       "<h3>評分區間表現</h3><ul class=\"rows\">" + bucketRows + "</ul>" +
       (log ? "<h3>權重變化紀錄</h3><div class=\"log\">" + log + "</div>" : "") +
+      bgExpandedHtml() +
       '<div class="actions">' +
         '<button type="button" data-dash-act="export-json">匯出 JSON</button>' +
         '<button type="button" data-dash-act="export-csv">匯出 CSV</button>' +
         '<label>匯入還原<input type="file" accept="application/json,.json" data-dash-import hidden></label>' +
         '<button type="button" class="danger" data-dash-act="clear">清除學習數據</button>' +
       "</div>" +
-      '<p class="note">資料存在這台裝置的 ' + (state.idb ? "IndexedDB" : "localStorage") + "，上限 " + CAP + " 筆樣本，超過自動淘汰最舊的已判定紀錄。自我學習是依本機累積樣本的統計校準，不是保證獲利；歷史勝率不代表未來。手勢：左右滑切分頁、下拉刷新、幣種列右滑加/移自選、左滑看詳情、長按快捷選單、K 線雙指縮放。</p>" : "");
+      '<p class="note">資料存在這台裝置的 ' + (state.idb ? "IndexedDB" : "localStorage") + "，上限 " + CAP.toLocaleString() + " 筆樣本（瀏覽器配額有限、不是無上限），超過自動淘汰最舊的已判定紀錄。自我學習是依本機累積樣本的統計校準，不是保證獲利；歷史勝率不代表未來。手勢：左右滑切分頁、下拉刷新、幣種列右滑加/移自選、左滑看詳情、長按快捷選單、K 線雙指縮放。</p>" : "");
   }
   function ensurePanel() {
     var main = $("main"); if (!main) return null;
@@ -749,6 +781,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return panelEl;
   }
   function renderPanel() {
+    fetchBg();
     if (!state.ready) return;
     var el = ensurePanel(); if (!el) return;
     if (el.contains(document.activeElement) && document.activeElement.tagName === "INPUT") return;
@@ -1228,6 +1261,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   }
   function init() {
     mountChrome();
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
     loadState().then(function () {
       processSnapshot();
       queueRefresh();
@@ -1236,8 +1270,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["aria-pressed"] });
     window.addEventListener("resize", updateNavIndicator);
     setInterval(function () { processSnapshot(); queueRefresh(); }, 30000);
-    fetchBgLearn();
-    setInterval(fetchBgLearn, 10 * 60000);
     queueRefresh();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

@@ -1,87 +1,120 @@
 #!/usr/bin/env node
 /*
- * Hourly background scan for the crypto data dashboard.
+ * Background accumulation for the crypto data dashboard (GitHub Actions,
+ * every 15 minutes; see .github/workflows/scan.yml).
  *
- * Runs on GitHub Actions (see .github/workflows/scan.yml) and accumulates
- * self-learning samples into data/learning.json, so learning data keeps
- * growing 24h even when nobody has the website open. The site reads that
- * file and shows it next to the visitor's own in-browser (IndexedDB) data.
+ * What it does each run:
+ *   1. Fetches ALL live OKX USDT perpetual swaps (crypto, instCategory "1",
+ *      ~288 coins): tickers + instruments + open interest in bulk, then
+ *      1H candles (73) and funding rate per coin, rate-limited.
+ *   2. Scores every coin with the same long/short/grid formulas as the
+ *      website (index.html) and appends one compact snapshot line to
+ *      data/raw/YYYY-MM-DD.ndjson (UTC day partition):
+ *        {"t":<epochSec>,"f":[field names],"r":[[sym,price,...],...]}
+ *      Fields: sym, price, chg24, volK (24h USD volume / 1000),
+ *      oiK (OI USD / 1000), fund (funding %), atr (ATR14 %), pos72
+ *      (72h range position %), rsi (RSI14), chg1h, chg4h, chg72,
+ *      volSpike, long, short, grid (scores). Null = not available that
+ *      run (e.g. too little candle history); the row is still recorded.
+ *   3. Settles labels for older snapshots from the raw series itself
+ *      (no look-ahead: a snapshot is only settled once its full 24h
+ *      label window has been observed): 1h/4h/24h returns and 24h
+ *      MFE/MAE approximated from the 15-minute observations (intra-
+ *      interval extremes are NOT seen). Calibration aggregates are
+ *      kept per kind (long/short/grid) and score bucket.
+ *   4. Anti-inflation: a coin contributes a calibration sample at most
+ *      once per 4h (the 4h-horizon label window), and 24h labels at
+ *      most once per 24h per coin, so consecutive correlated snapshots
+ *      do not inflate the sample count. Adjustment is bounded to
+ *      +/-10 points, zero until 10 decisive samples, and shrunk by
+ *      n/(n+100) because cross-coin samples are still correlated
+ *      through the market factor.
+ *   5. Writes data/learning.json (summary + calibration only; this is
+ *      what the website reads) and data/state.json (watermarks and
+ *      aggregates). Raw day files older than today are gzipped in
+ *      place; files older than 90 days are archived to a GitHub
+ *      Release by scripts/archive.sh and removed from the tree.
  *
- * Scoring parity with the website (index.html):
- *   The candidate selection, per-coin metrics and the long/short/grid score
- *   formulas below are a faithful port of the site's scan code:
- *     - universe: live OKX USDT perpetual swaps with instCategory "1"
- *       (crypto), price > 0; "liquid" = 24h USD volume >= 1,000,000.
- *     - detailed set: top 34 by 24h volume + watchlist/majors
- *       (HYPE, ENA, PIEVERSE, ZEC, BTC, ETH, SOL, XRP, DOGE, LINK)
- *       + top 6 |24h change| among coins with volume >= 8,000,000.
- *     - per coin: 1H candles (73) + 15m candles (9) + funding rate;
- *       ATR(14) %, 72h range position %, volume spike, RSI(14),
- *       15m/30m/1h/4h/72h changes — same definitions as the site.
- *     - gridScore / longScore / shortScore: identical formulas and weights.
- *   Sample creation mirrors the site's learning layer: top 3 long-rec,
- *   top 3 short-rec, top 1 grid (only when gridScore >= 58), with the same
- *   2-hour near-duplicate suppression.
- *   Outcome tracking mirrors the site: take_profit at +1.5*ATR, invalid at
- *   -1*ATR, breakeven after +0.8*ATR then back to <= 0 (after 15 min),
- *   expired at 24h; grid samples resolve as breakout / in_range.
- *   Stats & calibration mirror the site: win = take_profit or in_range,
- *   decisive = win/invalid/breakout, bounded sample-shrunk adjustment
- *   (0 until 10 decisive samples, kind weight cap ±8, bucket cap ±5).
+ * Storage reality (not unlimited): one snapshot is ~288 rows x ~80 B
+ * ~= 23 KB; 96 runs/day ~= 2.2 MB/day of NDJSON, ~0.8 MB/day gzipped.
+ * 90 days in the tree ~= 70 MB gzipped; a year of raw data ~= 290 MB
+ * gzipped (kept in Releases after 90 days). Git history also retains
+ * every version, so the repository itself grows over time.
  *
- * Known difference: the site observes prices every few seconds while open,
- * this script only observes once per hour, so intra-hour excursions past
- * TP/SL can be missed and maxFav/maxAdv are hourly-sampled. Checkpoints
- * (1h/4h/24h) are filled with the first hourly observation at/after due.
+ * Failure behaviour: if OKX is unreachable or existing state is
+ * corrupt, the script exits non-zero and leaves data files untouched.
+ * Writes go through a temp file + rename.
  *
- * No external dependencies; Node >= 20 (global fetch).
+ * Usage: node scripts/scan.mjs [--rebuild]
+ *   --rebuild recomputes calibration aggregates from the raw files
+ *   still in the tree (last 90 days) instead of incrementally.
  */
-import { readFile, writeFile, rename, mkdir } from "node:fs/promises";
-import { dirname, resolve } from "node:path";
+import { readFile, writeFile, rename, mkdir, readdir, stat, appendFile, unlink } from "node:fs/promises";
+import { dirname, resolve, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { gzipSync, gunzipSync } from "node:zlib";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const DATA_PATH = resolve(ROOT, "data", "learning.json");
+const DATA_DIR = join(ROOT, "data");
+const RAW_DIR = join(DATA_DIR, "raw");
+const LEARNING_PATH = join(DATA_DIR, "learning.json");
+const STATE_PATH = join(DATA_DIR, "state.json");
+const ARCHIVE_INDEX = join(DATA_DIR, "archive-index.ndjson");
 const OKX = "https://www.okx.com/api/v5";
 const HOUR = 3600000, DAY = 24 * HOUR;
-const CAP = 2000;                 // retained samples (same cap as the site)
-const WATCH = ["HYPE", "ENA", "PIEVERSE", "ZEC"];
-const MAJORS = ["BTC", "ETH", "SOL", "XRP", "DOGE", "HYPE", "ENA", "PIEVERSE", "ZEC", "LINK"];
-const KINDS = ["long-rec", "short-rec", "signal-long", "signal-short", "grid"];
-const BUCKETS = ["90+", "75–89", "60–74", "<60"];
+const RETENTION_DAYS = 90;
+const FIELDS = ["sym", "price", "chg24", "volK", "oiK", "fund", "atr", "pos72", "rsi", "chg1h", "chg4h", "chg72", "volSpike", "long", "short", "grid"];
+const BUCKETS = ["90+", "80–89", "70–79", "60–69", "50–59", "<50"];
+const KINDS = ["long", "short", "grid"];
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const num = (v) => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
 const round = (v, d = 2) => { const p = 10 ** d; return Math.round(v * p) / p; };
+const dayKey = (ts) => new Date(ts).toISOString().slice(0, 10);
 
-async function okx(path, { optional = false } = {}) {
-  const res = await fetch(OKX + path, {
-    signal: AbortSignal.timeout(20000),
-    headers: { accept: "application/json", "user-agent": "crypto-data-dashboard-scan/1.0" },
-  });
-  if (!res.ok) throw new Error(`OKX ${path} HTTP ${res.status}`);
-  const json = await res.json();
-  if (json.code !== "0" || !Array.isArray(json.data)) {
-    throw new Error(`OKX ${path} code=${json.code} msg=${json.msg || ""}`);
+/* ---------- OKX fetch with rate limiting ---------- */
+async function okx(path) {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const res = await fetch(OKX + path, {
+        signal: AbortSignal.timeout(20000),
+        headers: { accept: "application/json", "user-agent": "crypto-data-dashboard-scan/2.0" },
+      });
+      if (res.status === 429) { await sleep(1500 * (attempt + 1)); continue; }
+      if (!res.ok) throw new Error(`OKX ${path} HTTP ${res.status}`);
+      const json = await res.json();
+      if (json.code !== "0" || !Array.isArray(json.data)) {
+        throw new Error(`OKX ${path} code=${json.code} msg=${json.msg || ""}`);
+      }
+      return json.data;
+    } catch (err) {
+      if (attempt === 2) throw err;
+      await sleep(800 * (attempt + 1));
+    }
   }
-  return json.data;
+  throw new Error(`OKX ${path} unreachable`);
 }
-const okxOptional = (path) => okx(path, { optional: true }).catch(() => []);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function mapLimit(items, limit, fn) {
+/* Run fn over items with bounded concurrency and a minimum start
+ * interval, to stay under OKX public rate limits (candles/funding). */
+async function mapThrottled(items, concurrency, minIntervalMs, fn) {
   const out = new Array(items.length);
-  let next = 0;
+  let next = 0, lastStart = 0;
   async function worker() {
     while (next < items.length) {
       const i = next++;
+      const wait = lastStart + minIntervalMs - Date.now();
+      if (wait > 0) await sleep(wait);
+      lastStart = Date.now();
       out[i] = await fn(items[i]).catch(() => null);
     }
   }
-  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
+  await Promise.all(Array.from({ length: Math.min(concurrency, items.length) }, worker));
   return out;
 }
 
-/* ---------- per-coin metrics & scores (ported from index.html) ---------- */
+/* ---------- per-coin metrics & scores (same formulas as the site) ---------- */
 function rsi(closes, period = 14) {
   if (closes.length <= period) return 50;
   let gain = 0, loss = 0;
@@ -93,47 +126,48 @@ function rsi(closes, period = 14) {
   return 100 - 100 / (1 + gain / loss);
 }
 
-function scoreCoin(e, maxLever) {
-  const atr = Math.max(e.atrPct, 0.05);
-  // grid score components (identical weights to the site)
+function scoreCoin(e) {
+  const atr = Math.max(e.atr, 0.05);
   const atrScore = 100 * Math.exp(-((Math.log(atr / 1.1) ** 2) / 0.605));
   const posScore = clamp(100 - Math.abs(e.pos72 - 50) * 1.6, 0, 100);
   const volScore = clamp((Math.log10(Math.max(e.volUsd24, 1)) - 6) / 2.5 * 100, 0, 100);
-  const fundScore = e.fundingPct === null ? 50 : clamp(100 - Math.abs(e.fundingPct) / 0.1 * 100, 0, 100);
+  const fundScore = e.fund === null ? 50 : clamp(100 - Math.abs(e.fund) / 0.1 * 100, 0, 100);
   const calmScore = clamp(100 - (Math.abs(e.chg72) * 3 + Math.abs(e.chg4h) * 6), 0, 100);
-  const gridScore = round(atrScore * 0.32 + posScore * 0.24 + volScore * 0.18 + fundScore * 0.10 + calmScore * 0.16, 0);
-  const halfRangePct = clamp(5 * atr, 3.5, 15); // site grid range half-width
-  // long / short strength (identical formula to the site)
-  const v = e.fundingPct ?? 0;
+  const grid = Math.round(atrScore * 0.32 + posScore * 0.24 + volScore * 0.18 + fundScore * 0.10 + calmScore * 0.16);
+  const v = e.fund ?? 0;
   const b = clamp(e.chg4h * 4, -30, 30);
   const n = clamp(e.chg24 * 1.2, -18, 18);
-  let longScore = 50 + b + n + (e.pos72 - 50) * 0.25 - v * 150;
-  let shortScore = 50 - b - n - (e.pos72 - 50) * 0.25 + v * 150;
-  if (v < 0 && e.chg4h > 0) longScore += Math.min(12, -v * 200);
-  if (e.pos72 >= 85 && e.chg1h < 0) shortScore += 8;
-  if (e.pos72 <= 15 && e.chg1h > 0) longScore += 8;
+  let long = 50 + b + n + (e.pos72 - 50) * 0.25 - v * 150;
+  let short = 50 - b - n - (e.pos72 - 50) * 0.25 + v * 150;
+  if (v < 0 && e.chg4h > 0) long += Math.min(12, -v * 200);
+  if (e.pos72 >= 85 && e.chg1h < 0) short += 8;
+  if (e.pos72 <= 15 && e.chg1h > 0) long += 8;
   return {
-    gridScore,
-    gridLow: Number((e.price * (1 - halfRangePct / 100)).toPrecision(6)),
-    gridHigh: Number((e.price * (1 + halfRangePct / 100)).toPrecision(6)),
-    longScore: round(clamp(longScore, 0, 100), 0),
-    shortScore: round(clamp(shortScore, 0, 100), 0),
-    maxLever,
+    long: Math.round(clamp(long, 0, 100)),
+    short: Math.round(clamp(short, 0, 100)),
+    grid,
   };
 }
 
 async function detailCoin(base, oiUsd) {
-  const [candles1h, candles15m, funding] = await Promise.all([
+  const [candles, funding] = await Promise.all([
     okx(`/market/candles?instId=${base.instId}&bar=1H&limit=73`),
-    okxOptional(`/market/candles?instId=${base.instId}&bar=15m&limit=9`),
-    okxOptional(`/public/funding-rate?instId=${base.instId}`),
+    okx(`/public/funding-rate?instId=${base.instId}`).catch(() => []),
   ]);
-  const bars = candles1h
+  const bars = candles
     .filter((q) => q[8] === "1")
     .map((q) => ({ high: num(q[2]), low: num(q[3]), close: num(q[4]), quoteVol: num(q[7]) }))
     .filter((q) => q.close > 0);
-  if (bars.length < 24) throw new Error(`${base.sym} K 線不足`);
-  const closes15 = candles15m.filter((q) => q[8] === "1").map((q) => num(q[4])).filter((q) => q > 0);
+  const fund = funding[0] ? round(num(funding[0].fundingRate) * 100, 4) : null;
+  const row = {
+    sym: base.sym, price: base.price, chg24: round(base.chg24),
+    volK: Math.round(base.volUsd24 / 1000),
+    oiK: oiUsd === null ? null : Math.round(oiUsd / 1000),
+    fund, atr: null, pos72: null, rsi: null,
+    chg1h: null, chg4h: null, chg72: null, volSpike: null,
+    long: null, short: null, grid: null,
+  };
+  if (bars.length < 24) return row; // recorded, but not scoreable yet
   const price = base.price;
   const closeAgo = (h) => bars[Math.min(h - 1, bars.length - 1)]?.close ?? price;
   const chg = (h) => (price / closeAgo(h) - 1) * 100;
@@ -143,7 +177,7 @@ async function detailCoin(base, oiUsd) {
     const cur = bars[i], prev = bars[i + 1];
     trSum += Math.max(cur.high - cur.low, Math.abs(cur.high - prev.close), Math.abs(cur.low - prev.close));
   }
-  const atrPct = y > 0 ? (trSum / y / price) * 100 : 0;
+  const atr = y > 0 ? (trSum / y / price) * 100 : 0;
   const window72 = bars.slice(0, 72);
   const hi = Math.max(...window72.map((q) => q.high));
   const lo = Math.min(...window72.map((q) => q.low));
@@ -152,308 +186,380 @@ async function detailCoin(base, oiUsd) {
   const prevVols = bars.slice(1, 25).map((q) => q.quoteVol);
   const avgVol = prevVols.length ? prevVols.reduce((a, b) => a + b, 0) / prevVols.length : 0;
   const closes = [...bars].reverse().map((q) => q.close);
-  const coin = {
-    sym: base.sym, instId: base.instId, price,
-    chg15m: round(closes15[0] ? (price / closes15[0] - 1) * 100 : chg(1) / 4),
-    chg1h: round(chg(1)), chg4h: round(chg(4)),
-    chg24: round(base.chg24), chg72: round(chg(72)),
-    atrPct: round(atrPct), pos72: round(pos72, 0),
-    volUsd24: Math.round(base.volUsd24),
-    fundingPct: funding[0] ? round(num(funding[0].fundingRate) * 100, 4) : null,
-    oiUsd: oiUsd === null ? null : Math.round(oiUsd),
+  Object.assign(row, {
+    atr: round(atr), pos72: Math.round(pos72), rsi: Math.round(rsi(closes, 14)),
+    chg1h: round(chg(1)), chg4h: round(chg(4)), chg72: round(chg(72)),
     volSpike: round(avgVol > 0 ? lastVol / avgVol : 1),
-    rsi14: round(rsi(closes, 14), 0),
-  };
-  return { ...coin, ...scoreCoin(coin, base.maxLever) };
+  });
+  Object.assign(row, scoreCoin({ ...row, volUsd24: base.volUsd24 }));
+  return row;
 }
 
 async function scanMarket() {
   const [tickers, instruments, openInterest] = await Promise.all([
     okx("/market/tickers?instType=SWAP"),
     okx("/public/instruments?instType=SWAP"),
-    okxOptional("/public/open-interest?instType=SWAP"),
+    okx("/public/open-interest?instType=SWAP").catch(() => []),
   ]);
-  const instMap = new Map();
+  const instSet = new Set();
   for (const f of instruments) {
-    if (f.instCategory === "1" && f.state === "live") instMap.set(f.instId, f);
+    if (f.instCategory === "1" && f.state === "live") instSet.add(f.instId);
   }
   const oiMap = new Map();
   for (const f of openInterest) if (f.instId.endsWith("-USDT-SWAP")) oiMap.set(f.instId, num(f.oiUsd));
-
   const universe = [];
   for (const t of tickers) {
-    const inst = instMap.get(t.instId);
-    if (!inst || !t.instId.endsWith("-USDT-SWAP")) continue;
+    if (!instSet.has(t.instId) || !t.instId.endsWith("-USDT-SWAP")) continue;
     const price = num(t.last), open24h = num(t.open24h);
     if (price <= 0 || open24h <= 0) continue;
     universe.push({
       sym: t.instId.replace("-USDT-SWAP", ""), instId: t.instId, price,
       chg24: (price / open24h - 1) * 100,
       volUsd24: num(t.volCcy24h) * price,
-      maxLever: num(inst.lever) || 20,
     });
   }
   if (universe.length === 0) throw new Error("OKX 未回傳任何加密貨幣永續合約行情");
-
-  const liquid = universe.filter((f) => f.volUsd24 >= 1e6);
-  const picked = new Map();
-  for (const f of [...universe].sort((a, b) => b.volUsd24 - a.volUsd24).slice(0, 34)) picked.set(f.sym, f);
-  for (const sym of [...WATCH, ...MAJORS]) {
-    const f = universe.find((b) => b.sym === sym);
-    if (f) picked.set(sym, f);
-  }
-  for (const f of liquid.filter((x) => x.volUsd24 >= 8e6)
-    .sort((a, b) => Math.abs(b.chg24) - Math.abs(a.chg24)).slice(0, 6)) picked.set(f.sym, f);
-
-  const coins = (await mapLimit([...picked.values()], 8,
-    (f) => detailCoin(f, oiMap.get(f.instId) ?? null))).filter(Boolean);
-  if (coins.length === 0) throw new Error("OKX K 線數據抓取失敗");
-
-  const prices = {};
-  for (const t of tickers) {
-    if (t.instId.endsWith("-USDT-SWAP")) {
-      const p = num(t.last);
-      if (p > 0) prices[t.instId.replace("-USDT-SWAP", "")] = p;
-    }
-  }
-  return { scanned: universe.length, liquid: liquid.length, coins, prices };
+  // ~288 coins x 2 requests; 55ms start interval ~= 18 req/s overall.
+  const rows = await mapThrottled(universe, 10, 55,
+    (f) => detailCoin(f, oiMap.get(f.instId) ?? null));
+  const finalRows = rows.map((r, i) => r || {
+    sym: universe[i].sym, price: universe[i].price, chg24: round(universe[i].chg24),
+    volK: Math.round(universe[i].volUsd24 / 1000),
+    oiK: oiMap.has(universe[i].instId) ? Math.round(oiMap.get(universe[i].instId) / 1000) : null,
+    fund: null, atr: null, pos72: null, rsi: null, chg1h: null, chg4h: null,
+    chg72: null, volSpike: null, long: null, short: null, grid: null,
+  });
+  finalRows.sort((a, b) => b.volK - a.volK);
+  return { scanned: universe.length, rows: finalRows };
 }
 
-/* ---------- learning store ---------- */
-function emptyAgg() { return { total: 0, resolved: 0, decisive: 0, wins: 0, retSum: 0, retCount: 0 }; }
-function emptyArchive() {
-  const byKind = {}, byBucket = {}, byDir = {};
-  for (const k of KINDS) byKind[k] = emptyAgg();
-  for (const b of BUCKETS) byBucket[b] = emptyAgg();
-  for (const d of ["long", "short", "neutral"]) byDir[d] = emptyAgg();
-  return { overall: emptyAgg(), byKind, byBucket, byDir };
+/* ---------- raw snapshot files ---------- */
+async function listRaw() {
+  try {
+    const names = await readdir(RAW_DIR);
+    return names.filter((n) => /^\d{4}-\d{2}-\d{2}\.ndjson(\.gz)?$/.test(n)).sort();
+  } catch { return []; }
 }
-function initialData() {
+async function readRawDay(name) {
+  const buf = await readFile(join(RAW_DIR, name));
+  const text = name.endsWith(".gz") ? gunzipSync(buf).toString("utf8") : buf.toString("utf8");
+  const snaps = [];
+  for (const line of text.split("\n")) {
+    if (!line.trim()) continue;
+    try { snaps.push(JSON.parse(line)); } catch { /* skip torn line */ }
+  }
+  return snaps;
+}
+async function gzipOldDays(today) {
+  for (const name of await listRaw()) {
+    if (name.endsWith(".gz")) continue;
+    if (name.slice(0, 10) >= today) continue;
+    const raw = await readFile(join(RAW_DIR, name));
+    await writeFile(join(RAW_DIR, name + ".gz"), gzipSync(raw, { level: 9 }));
+    await unlink(join(RAW_DIR, name));
+  }
+}
+async function rawCoverage() {
+  let bytes = 0, files = 0, firstDay = null, lastDay = null;
+  for (const name of await listRaw()) {
+    const st = await stat(join(RAW_DIR, name));
+    bytes += st.size; files += 1;
+    const d = name.slice(0, 10);
+    if (!firstDay || d < firstDay) firstDay = d;
+    if (!lastDay || d > lastDay) lastDay = d;
+  }
+  let archived = [];
+  try {
+    const text = await readFile(ARCHIVE_INDEX, "utf8");
+    archived = text.split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
+  } catch { /* none yet */ }
+  return { bytes, files, firstDay, lastDay, archivedMonths: archived.map((a) => a.month) };
+}
+
+/* ---------- state & aggregates ---------- */
+function emptyAgg() {
+  return { n4: 0, wins4: 0, ret4: 0, n1: 0, ret1: 0, n24: 0, ret24: 0, mfe: 0, mae: 0, breakouts24: 0 };
+}
+function emptyAggs() {
+  const out = {};
+  for (const k of KINDS) {
+    out[k] = { overall: emptyAgg(), buckets: {} };
+    for (const b of BUCKETS) out[k].buckets[b] = emptyAgg();
+  }
+  return out;
+}
+function initialState(now) {
   return {
-    schemaVersion: 1,
-    status: "accumulating",
-    updatedAt: null,
-    lastScan: null,
-    stats: null,
-    archive: emptyArchive(),
-    samples: [],
+    schemaVersion: 2,
+    totals: { scans: 0, rows: 0, firstAt: null, lastAt: null, lastCoins: 0, lastScored: 0 },
+    // snapshots with t <= watermark have been settled (labels computed)
+    watermark: now,
+    lastCounted: {},   // sym -> [longTs, shortTs, gridTs] last counted sample
+    lastCounted24: {}, // sym -> [longTs, shortTs, gridTs] for 24h labels
+    aggs: emptyAggs(),
+    legacy: null,      // pre-v2 top-pick samples summary, preserved as-is
+    missedSettlements: 0,
   };
 }
-async function loadData() {
+async function loadState(now) {
   try {
-    const raw = await readFile(DATA_PATH, "utf8");
-    const data = JSON.parse(raw);
-    if (!data || !Array.isArray(data.samples)) throw new Error("learning.json 結構不正確");
-    data.archive = data.archive && data.archive.overall ? data.archive : emptyArchive();
+    const data = JSON.parse(await readFile(STATE_PATH, "utf8"));
+    if (!data || data.schemaVersion !== 2 || !data.aggs) throw new Error("state.json 結構不正確");
     return data;
   } catch (err) {
-    if (err.code === "ENOENT") return initialData();
-    throw err; // corrupt existing file: fail loudly, never overwrite blindly
+    if (err.code !== "ENOENT") throw err;
+    // First v2 run: preserve the old learning.json summary as legacy.
+    const state = initialState(now);
+    try {
+      const old = JSON.parse(await readFile(LEARNING_PATH, "utf8"));
+      if (old && old.stats) {
+        state.legacy = {
+          note: "v1 每小時只存做多/做空前3+網格首選樣本；v2 起改為全部幣種每15分鐘快照",
+          updatedAt: old.updatedAt || null,
+          overall: old.stats.overall || null,
+          byKind: old.stats.byKind || null,
+        };
+      }
+    } catch { /* no legacy file */ }
+    return state;
   }
 }
+const bucketOf = (score) =>
+  score >= 90 ? "90+" : score >= 80 ? "80–89" : score >= 70 ? "70–79" :
+  score >= 60 ? "60–69" : score >= 50 ? "50–59" : "<50";
 
-const isResolved = (s) => s.outcome && s.outcome !== "pending";
-const isWin = (s) => s.outcome === "take_profit" || s.outcome === "in_range";
-function sampleRet(s) {
-  if (s.finalRetPct != null) return s.finalRetPct;
-  const c = s.checkpoints || {};
-  return c.h24?.retPct ?? c.h4?.retPct ?? c.h1?.retPct ?? null;
-}
-function bucketOf(score) { return score >= 90 ? "90+" : score >= 75 ? "75–89" : score >= 60 ? "60–74" : "<60"; }
-
-function addToAgg(agg, s) {
-  agg.total += 1;
-  if (isResolved(s)) {
-    agg.resolved += 1;
-    if (isWin(s) || s.outcome === "invalid" || s.outcome === "breakout") {
-      agg.decisive += 1;
-      if (isWin(s)) agg.wins += 1;
+/* Settle every snapshot in (watermark, now-24h] using raw price series.
+ * Loads only the day files covering that range (plus the 24h label
+ * window), at most 14 days of snapshots per run. */
+async function settle(state, now) {
+  const settleUntil = now - DAY;
+  if (state.watermark >= settleUntil) return 0;
+  const from = state.watermark;
+  const to = Math.min(settleUntil, from + 14 * DAY);
+  // day files from `from` through `to + 24h`
+  const names = (await listRaw()).filter((n) => {
+    const d = n.slice(0, 10);
+    return d >= dayKey(from - DAY) && d <= dayKey(to + DAY);
+  });
+  const snaps = [];
+  for (const name of names) snaps.push(...await readRawDay(name));
+  snaps.sort((a, b) => a.t - b.t);
+  if (!snaps.length) {
+    // No raw data in range (e.g. archived before settling): skip ahead.
+    state.missedSettlements += 1;
+    state.watermark = to;
+    return 0;
+  }
+  // per-coin price series: sym -> [[tSec, price], ...]
+  const series = new Map();
+  for (const snap of snaps) {
+    const idx = Object.fromEntries(snap.f.map((f, i) => [f, i]));
+    for (const r of snap.r) {
+      const sym = r[idx.sym], price = r[idx.price];
+      if (!sym || !(price > 0)) continue;
+      if (!series.has(sym)) series.set(sym, []);
+      series.get(sym).push([snap.t, price]);
     }
-    const r = sampleRet(s);
-    if (r != null && Number.isFinite(r)) { agg.retSum += r; agg.retCount += 1; }
   }
+  const priceAt = (pts, targetSec, tolSec) => {
+    // first observation at/after target, within tolerance
+    let lo = 0, hi = pts.length - 1, ans = null;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      if (pts[mid][0] >= targetSec) { ans = pts[mid]; hi = mid - 1; } else lo = mid + 1;
+    }
+    return ans && ans[0] - targetSec <= tolSec ? ans[1] : null;
+  };
+  let settledSnaps = 0;
+  for (const snap of snaps) {
+    const tMs = snap.t * 1000;
+    if (tMs <= from || tMs > to) continue;
+    settledSnaps += 1;
+    const idx = Object.fromEntries(snap.f.map((f, i) => [f, i]));
+    for (const r of snap.r) {
+      const sym = r[idx.sym], price = r[idx.price];
+      if (!sym || !(price > 0)) continue;
+      const pts = series.get(sym) || [];
+      const p1 = priceAt(pts, snap.t + 3600, 1800);
+      const p4 = priceAt(pts, snap.t + 4 * 3600, 1800);
+      const p24 = priceAt(pts, snap.t + 24 * 3600, 3600);
+      // MFE/MAE from 15-min observations inside (t, t+24h]
+      let hiP = price, loP = price;
+      for (const [pt, pp] of pts) {
+        if (pt <= snap.t) continue;
+        if (pt > snap.t + 24 * 3600) break;
+        if (pp > hiP) hiP = pp;
+        if (pp < loP) loP = pp;
+      }
+      const upPct = (hiP / price - 1) * 100;
+      const dnPct = (1 - loP / price) * 100;
+      KINDS.forEach((kind, ki) => {
+        const score = r[idx[kind]];
+        if (score === null || score === undefined) return;
+        const dir = kind === "long" ? 1 : kind === "short" ? -1 : 0;
+        const ret = (p) => p === null ? null : dir === 0 ? Math.abs(p / price - 1) * 100 : dir * (p / price - 1) * 100;
+        const targets = [state.aggs[kind].overall, state.aggs[kind].buckets[bucketOf(score)]];
+        const last = (state.lastCounted[sym] ||= [0, 0, 0]);
+        if (p4 !== null && tMs - last[ki] >= 4 * HOUR) {
+          last[ki] = tMs;
+          const r4 = ret(p4);
+          const win = kind === "grid"
+            ? Math.abs(p4 / price - 1) * 100 < clamp(5 * Math.max(r[idx.atr] || 0.8, 0.15), 3.5, 15)
+            : r4 > 0;
+          for (const agg of targets) {
+            agg.n4 += 1; agg.wins4 += win ? 1 : 0; agg.ret4 += r4;
+            const r1 = ret(p1);
+            if (r1 !== null) { agg.n1 += 1; agg.ret1 += r1; }
+          }
+        }
+        const last24 = (state.lastCounted24[sym] ||= [0, 0, 0]);
+        if (p24 !== null && tMs - last24[ki] >= DAY) {
+          last24[ki] = tMs;
+          const mfe = dir === -1 ? dnPct : upPct;
+          const mae = dir === -1 ? upPct : dnPct;
+          const half = clamp(5 * Math.max(r[idx.atr] || 0.8, 0.15), 3.5, 15);
+          for (const agg of targets) {
+            agg.n24 += 1; agg.ret24 += ret(p24);
+            agg.mfe += mfe; agg.mae += mae;
+            if (Math.max(upPct, dnPct) >= half) agg.breakouts24 += 1;
+          }
+        }
+      });
+    }
+  }
+  state.watermark = to;
+  return settledSnaps;
 }
-function aggFor(data, s) {
-  // groups a sample belongs to (bucket excludes grid, same as the site)
-  const groups = [data.archive.overall];
-  if (data.archive.byKind[s.kind]) groups.push(data.archive.byKind[s.kind]);
-  if (s.score != null && s.kind !== "grid" && data.archive.byBucket[bucketOf(s.score)]) {
-    groups.push(data.archive.byBucket[bucketOf(s.score)]);
-  }
-  if (data.archive.byDir[s.direction]) groups.push(data.archive.byDir[s.direction]);
-  return groups;
+
+/* ---------- formatting for the website ---------- */
+function adjustment(agg) {
+  if (!agg || agg.n4 < 10) return 0;
+  const winRate = agg.wins4 / agg.n4;
+  const avgRet = agg.ret4 / agg.n4;
+  const conf = agg.n4 / (agg.n4 + 100); // cross-coin correlation shrink
+  const adj = ((winRate - 0.5) * 20 + clamp(avgRet, -2, 2) * 1.5) * conf;
+  return round(clamp(adj, -10, 10), 1);
 }
 function formatAgg(agg) {
   return {
-    total: agg.total,
-    pending: agg.total - agg.resolved,
-    resolved: agg.resolved,
-    decisive: agg.decisive,
-    wins: agg.wins,
-    winRate: agg.decisive ? round(agg.wins / agg.decisive, 4) : null,
-    avgRet: agg.retCount ? round(agg.retSum / agg.retCount, 4) : null,
+    n4: agg.n4,
+    winRate4: agg.n4 ? round(agg.wins4 / agg.n4, 4) : null,
+    avgRet4: agg.n4 ? round(agg.ret4 / agg.n4, 4) : null,
+    avgRet1: agg.n1 ? round(agg.ret1 / agg.n1, 4) : null,
+    n24: agg.n24,
+    avgRet24: agg.n24 ? round(agg.ret24 / agg.n24, 4) : null,
+    avgMfe24: agg.n24 ? round(agg.mfe / agg.n24, 4) : null,
+    avgMae24: agg.n24 ? round(agg.mae / agg.n24, 4) : null,
+    breakoutRate24: agg.n24 ? round(agg.breakouts24 / agg.n24, 4) : null,
+    adjustment: adjustment(agg),
   };
 }
-/* Bounded, sample-size-shrunk adjustment: 0 until 10 decisive samples. */
-function adjustment(stats, maxAdj) {
-  if (!stats || stats.decisive < 10 || stats.winRate == null) return 0;
-  const conf = stats.decisive / (stats.decisive + 20);
-  let adj = (stats.winRate - 0.5) * 2 * maxAdj * conf;
-  if (stats.avgRet != null) adj += clamp(stats.avgRet, -2, 2) * 0.8 * conf;
-  return Math.round(clamp(adj, -maxAdj, maxAdj));
-}
-function computeStats(data) {
-  const overall = { ...data.archive.overall };
-  const byKind = {}, byBucket = {}, byDir = {};
-  for (const k of KINDS) byKind[k] = { ...data.archive.byKind[k] };
-  for (const b of BUCKETS) byBucket[b] = { ...data.archive.byBucket[b] };
-  for (const d of ["long", "short", "neutral"]) byDir[d] = { ...data.archive.byDir[d] };
-  const view = { archive: { overall, byKind, byBucket, byDir } };
-  for (const s of data.samples) for (const g of aggFor(view, s)) addToAgg(g, s);
-  const stats = {
-    overall: formatAgg(overall),
-    byKind: Object.fromEntries(KINDS.map((k) => [k, formatAgg(byKind[k])])),
-    byBucket: Object.fromEntries(BUCKETS.map((b) => [b, formatAgg(byBucket[b])])),
-    byDir: Object.fromEntries(["long", "short", "neutral"].map((d) => [d, formatAgg(byDir[d])])),
-  };
-  stats.weights = Object.fromEntries(KINDS.map((k) => [k, adjustment(stats.byKind[k], 8)]));
-  stats.bucketAdjustments = Object.fromEntries(BUCKETS.map((b) => [b, adjustment(stats.byBucket[b], 5)]));
-  stats.calibrating = stats.overall.decisive >= 10;
-  return stats;
-}
-
-function makeSample(o) {
-  const atr = Math.max(o.atrPct || 0.8, 0.15);
-  return {
-    id: o.id, ts: o.ts, sym: o.sym, instId: o.instId, kind: o.kind, direction: o.direction,
-    score: o.score, price: o.price, atrPct: round(atr),
-    pos72: o.pos72 ?? null, rsi14: o.rsi14 ?? null,
-    fundingPct: o.fundingPct ?? null, chg24: o.chg24 ?? null, oiUsd: o.oiUsd ?? null,
-    gridLow: o.gridLow ?? null, gridHigh: o.gridHigh ?? null,
-    checkpoints: { h1: { due: o.ts + HOUR }, h4: { due: o.ts + 4 * HOUR }, h24: { due: o.ts + DAY } },
-    maxFavPct: 0, maxAdvPct: 0, lastPrice: o.price,
-    outcome: "pending", resolvedAt: null, finalRetPct: null,
-  };
-}
-function recentDuplicate(samples, sym, kind, score, now) {
-  return samples.some((s) => s.sym === sym && s.kind === kind &&
-    now - s.ts < 2 * HOUR && Math.abs((s.score || 0) - score) < 10);
-}
-function addNewSamples(data, coins, now) {
-  let added = 0;
-  const push = (s) => {
-    if (!data.samples.some((x) => x.id === s.id)) { data.samples.push(s); added += 1; }
-  };
-  const byLong = [...coins].sort((a, b) => b.longScore - a.longScore).slice(0, 3);
-  const byShort = [...coins].sort((a, b) => b.shortScore - a.shortScore).slice(0, 3);
-  for (const c of byLong) {
-    if (!recentDuplicate(data.samples, c.sym, "long-rec", c.longScore, now)) {
-      push(makeSample({ id: `rec-long-${c.sym}-${now}`, ts: now, sym: c.sym, instId: c.instId,
-        kind: "long-rec", direction: "long", score: c.longScore, price: c.price,
-        atrPct: c.atrPct, pos72: c.pos72, rsi14: c.rsi14, fundingPct: c.fundingPct,
-        chg24: c.chg24, oiUsd: c.oiUsd }));
-    }
-  }
-  for (const c of byShort) {
-    if (!recentDuplicate(data.samples, c.sym, "short-rec", c.shortScore, now)) {
-      push(makeSample({ id: `rec-short-${c.sym}-${now}`, ts: now, sym: c.sym, instId: c.instId,
-        kind: "short-rec", direction: "short", score: c.shortScore, price: c.price,
-        atrPct: c.atrPct, pos72: c.pos72, rsi14: c.rsi14, fundingPct: c.fundingPct,
-        chg24: c.chg24, oiUsd: c.oiUsd }));
-    }
-  }
-  const topGrid = [...coins].sort((a, b) => b.gridScore - a.gridScore)[0];
-  if (topGrid && topGrid.gridScore >= 58 &&
-      !recentDuplicate(data.samples, topGrid.sym, "grid", topGrid.gridScore, now)) {
-    push(makeSample({ id: `grid-${topGrid.sym}-${now}`, ts: now, sym: topGrid.sym,
-      instId: topGrid.instId, kind: "grid", direction: "neutral", score: topGrid.gridScore,
-      price: topGrid.price, atrPct: topGrid.atrPct, pos72: topGrid.pos72,
-      fundingPct: topGrid.fundingPct, chg24: topGrid.chg24, oiUsd: topGrid.oiUsd,
-      gridLow: topGrid.gridLow, gridHigh: topGrid.gridHigh }));
-  }
-  return added;
-}
-
-/* Same outcome rules as the site, evaluated on hourly observations. */
-function updateOutcomes(data, prices, now) {
-  let resolved = 0;
-  for (const s of data.samples) {
-    if (s.outcome !== "pending") continue;
-    const p = prices[s.sym];
-    if (!p || !Number.isFinite(p) || !s.price) continue;
-    s.lastPrice = p;
-    const rawPct = (p / s.price - 1) * 100;
-    const fav = s.direction === "short" ? -rawPct : rawPct;
-    if (s.direction !== "neutral") {
-      if (fav > s.maxFavPct) s.maxFavPct = round(fav, 4);
-      if (-fav > s.maxAdvPct) s.maxAdvPct = round(-fav, 4);
-    }
-    for (const k of ["h1", "h4", "h24"]) {
-      const c = s.checkpoints[k];
-      if (c && !c.done && now >= c.due) {
-        c.done = true; c.price = p;
-        c.retPct = round(s.direction === "neutral" ? rawPct : fav, 4);
-        c.at = now;
-      }
-    }
-    const resolve = (outcome, ret) => {
-      s.outcome = outcome; s.resolvedAt = now; s.finalRetPct = round(ret, 4); resolved += 1;
+function formatCalibration(aggs) {
+  const out = { horizonH: 4, spacingH: 4, labelWindowH: 24, maxAdjustment: 10, minSamples: 10 };
+  for (const kind of KINDS) {
+    out[kind] = {
+      overall: formatAgg(aggs[kind].overall),
+      buckets: Object.fromEntries(BUCKETS.map((b) => [b, formatAgg(aggs[kind].buckets[b])])),
     };
-    if (s.direction === "neutral") {
-      if ((s.gridLow && p < s.gridLow) || (s.gridHigh && p > s.gridHigh)) resolve("breakout", rawPct);
-      else if (s.checkpoints.h24.done) resolve("in_range", rawPct);
-    } else if (s.maxFavPct >= 1.5 * s.atrPct) resolve("take_profit", 1.5 * s.atrPct);
-    else if (s.maxAdvPct >= s.atrPct) resolve("invalid", -s.atrPct);
-    else if (s.maxFavPct >= 0.8 * s.atrPct && fav <= 0 && now - s.ts > 15 * 60000) resolve("breakeven", 0);
-    else if (s.checkpoints.h24.done) resolve("expired", fav);
   }
-  return resolved;
+  return out;
 }
 
-/* Cap retained samples; evicted ones are folded into archive aggregates so
- * lifetime statistics are preserved even though raw samples roll off. */
-function evict(data, now) {
-  data.samples.sort((a, b) => a.ts - b.ts);
-  while (data.samples.length > CAP) {
-    let idx = data.samples.findIndex((x) => x.outcome !== "pending" || now - x.ts > 7 * DAY);
-    if (idx < 0) idx = 0;
-    const [old] = data.samples.splice(idx, 1);
-    for (const g of aggFor(data, old)) addToAgg(g, old);
-  }
+async function writeJsonAtomic(path, obj) {
+  const tmp = path + ".tmp";
+  await writeFile(tmp, JSON.stringify(obj, null, 1) + "\n", "utf8");
+  await rename(tmp, path);
 }
 
 async function main() {
+  const rebuild = process.argv.includes("--rebuild");
   const now = Date.now();
-  const data = await loadData();
-  const { scanned, liquid, coins, prices } = await scanMarket();
-  const resolved = updateOutcomes(data, prices, now);
-  const added = addNewSamples(data, coins, now);
-  evict(data, now);
-  data.stats = computeStats(data);
-  data.status = data.stats.calibrating ? "calibrating" : "accumulating";
-  data.updatedAt = new Date(now).toISOString();
-  data.lastScan = {
-    at: data.updatedAt, scanned, liquid, detailed: coins.length,
-    added, resolved,
-    topLong: [...coins].sort((a, b) => b.longScore - a.longScore).slice(0, 3)
-      .map((c) => ({ sym: c.sym, score: c.longScore, price: c.price })),
-    topShort: [...coins].sort((a, b) => b.shortScore - a.shortScore).slice(0, 3)
-      .map((c) => ({ sym: c.sym, score: c.shortScore, price: c.price })),
-    topGrid: [...coins].sort((a, b) => b.gridScore - a.gridScore).slice(0, 1)
-      .map((c) => ({ sym: c.sym, score: c.gridScore, price: c.price }))[0] || null,
+  await mkdir(RAW_DIR, { recursive: true });
+  const state = await loadState(now);
+  if (rebuild) {
+    state.aggs = emptyAggs();
+    state.lastCounted = {};
+    state.lastCounted24 = {};
+    const names = await listRaw();
+    state.watermark = names.length ? Date.parse(names[0].slice(0, 10) + "T00:00:00Z") - 1 : now;
+    console.log("rebuild: recomputing calibration from raw files in tree");
+  }
+
+  const { scanned, rows } = await scanMarket();
+  const scored = rows.filter((r) => r.long !== null).length;
+
+  // Append snapshot unless the previous one is <10 min old (manual +
+  // scheduled overlap); settlement still runs either way.
+  let appended = false;
+  if (!state.totals.lastAt || now - state.totals.lastAt >= 10 * 60000) {
+    const line = JSON.stringify({
+      t: Math.floor(now / 1000), f: FIELDS,
+      r: rows.map((r) => FIELDS.map((f) => f === "price" ? Number(r.price.toPrecision(8)) : r[f])),
+    }) + "\n";
+    await appendFile(join(RAW_DIR, dayKey(now) + ".ndjson"), line, "utf8");
+    appended = true;
+    state.totals.scans += 1;
+    state.totals.rows += rows.length;
+    if (!state.totals.firstAt) state.totals.firstAt = now;
+    state.totals.lastAt = now;
+    state.totals.lastCoins = rows.length;
+    state.totals.lastScored = scored;
+  }
+
+  await gzipOldDays(dayKey(now));
+  let settled = 0;
+  // settle in chunks until caught up (bounded to keep runtime sane)
+  for (let i = 0; i < 8 && state.watermark < now - DAY; i++) {
+    settled += await settle(state, now);
+  }
+
+  const coverage = await rawCoverage();
+  const top = (key) => rows.filter((r) => r[key] !== null)
+    .sort((a, b) => b[key] - a[key]).slice(0, 3)
+    .map((r) => ({ sym: r.sym, score: r[key], price: r.price }));
+  const learning = {
+    schemaVersion: 2,
+    status: state.aggs.long.overall.n4 >= 10 ? "calibrating" : "accumulating",
+    updatedAt: new Date(now).toISOString(),
+    frequencyMin: 15,
+    coverage: {
+      snapshots: state.totals.scans,
+      rows: state.totals.rows,
+      coins: state.totals.lastCoins,
+      scoredCoins: state.totals.lastScored,
+      firstAt: state.totals.firstAt ? new Date(state.totals.firstAt).toISOString() : null,
+      lastAt: state.totals.lastAt ? new Date(state.totals.lastAt).toISOString() : null,
+      rawBytes: coverage.bytes,
+      rawFiles: coverage.files,
+      rawFirstDay: coverage.firstDay,
+      rawLastDay: coverage.lastDay,
+      retentionDays: RETENTION_DAYS,
+      archivedMonths: coverage.archivedMonths,
+      settledThrough: new Date(state.watermark).toISOString(),
+      missedSettlements: state.missedSettlements,
+    },
+    lastScan: {
+      at: new Date(now).toISOString(), scanned, coins: rows.length, scored,
+      appended, settledSnapshots: settled,
+      topLong: top("long"), topShort: top("short"), topGrid: top("grid").slice(0, 1)[0] || null,
+    },
+    calibration: formatCalibration(state.aggs),
+    legacy: state.legacy,
+    notes: [
+      "全部幣種每15分鐘快照；GitHub Actions 排程可能延遲或漏跑，實際間隔以快照時間為準",
+      "15分鐘觀測看不到盤中極值，MFE/MAE 為觀測點近似",
+      "校準樣本每幣每4小時最多計1筆（24h標籤每幣每天最多1筆），避免連續快照灌水",
+      "原始檔保留90天，之後封存到 GitHub Release 並從 repo 工作樹移除；儲存不是無上限",
+    ],
   };
-  await mkdir(dirname(DATA_PATH), { recursive: true });
-  const tmp = DATA_PATH + ".tmp";
-  await writeFile(tmp, JSON.stringify(data, null, 1) + "\n", "utf8");
-  await rename(tmp, DATA_PATH);
-  const o = data.stats.overall;
-  console.log(`scan ok: scanned=${scanned} liquid=${liquid} detailed=${coins.length} ` +
-    `added=${added} resolved=${resolved} samples=${data.samples.length} ` +
-    `total=${o.total} pending=${o.pending} decisive=${o.decisive} ` +
-    `winRate=${o.winRate} avgRet=${o.avgRet} status=${data.status}`);
+  await writeJsonAtomic(STATE_PATH, state);
+  await writeJsonAtomic(LEARNING_PATH, learning);
+  console.log(`scan ok: scanned=${scanned} coins=${rows.length} scored=${scored} appended=${appended} ` +
+    `settled=${settled} snapshots=${state.totals.scans} rows=${state.totals.rows} ` +
+    `rawBytes=${coverage.bytes} longN4=${state.aggs.long.overall.n4} status=${learning.status}`);
 }
 
 main().catch((err) => {
-  console.error("scan failed, learning.json left untouched:", err.message);
+  console.error("scan failed, data files left untouched where possible:", err.message);
   process.exit(1);
 });

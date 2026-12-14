@@ -1,0 +1,341 @@
+{
+ "schemaVersion": 2,
+ "totals": {
+  "scans": 1,
+  "rows": 288,
+  "firstAt": 1797235447157,
+  "lastAt": 1797235447157,
+  "lastCoins": 288,
+  "lastScored": 277
+ },
+ "watermark": 1797235447157,
+ "lastCounted": {},
+ "lastCounted24": {},
+ "aggs": {
+  "long": {
+   "overall": {
+    "n4": 0,
+    "wins4": 0,
+    "ret4": 0,
+    "n1": 0,
+    "ret1": 0,
+    "n24": 0,
+    "ret24": 0,
+    "mfe": 0,
+    "mae": 0,
+    "breakouts24": 0
+   },
+   "buckets": {
+    "90+": {
+     "n4": 0,
+     "wins4": 0,
+     "ret4": 0,
+     "n1": 0,
+     "ret1": 0,
+     "n24": 0,
+     "ret24": 0,
+     "mfe": 0,
+     "mae": 0,
+     "breakouts24": 0
+    },
+    "80–89": {
+     "n4": 0,
+     "wins4": 0,
+     "ret4": 0,
+     "n1": 0,
+     "ret1": 0,
+     "n24": 0,
+     "ret24": 0,
+     "mfe": 0,
+     "mae": 0,
+     "breakouts24": 0
+    },
+    "70–79": {
+     "n4": 0,
+     "wins4": 0,
+     "ret4": 0,
+     "n1": 0,
+     "ret1": 0,
+     "n24": 0,
+     "ret24": 0,
+     "mfe": 0,
+     "mae": 0,
+     "breakouts24": 0
+    },
+    "60–69": {
+     "n4": 0,
+     "wins4": 0,
+     "ret4": 0,
+     "n1": 0,
+     "ret1": 0,
+     "n24": 0,
+     "ret24": 0,
+     "mfe": 0,
+     "mae": 0,
+     "breakouts24": 0
+    },
+    "50–59": {
+     "n4": 0,
+     "wins4": 0,
+     "ret4": 0,
+     "n1": 0,
+     "ret1": 0,
+     "n24": 0,
+     "ret24": 0,
+     "mfe": 0,
+     "mae": 0,
+     "breakouts24": 0
+    },
+    "<50": {
+     "n4": 0,
+     "wins4": 0,
+     "ret4": 0,
+     "n1": 0,
+     "ret1": 0,
+     "n24": 0,
+     "ret24": 0,
+     "mfe": 0,
+     "mae": 0,
+     "breakouts24": 0
+    }
+   }
+  },
+  "short": {
+   "overall": {
+    "n4": 0,
+    "wins4": 0,
+    "ret4": 0,
+    "n1": 0,
+    "ret1": 0,
+    "n24": 0,
+    "ret24": 0,
+    "mfe": 0,
+    "mae": 0,
+    "breakouts24": 0
+   },
+   "buckets": {
+    "90+": {
+     "n4": 0,
+     "wins4": 0,
+     "ret4": 0,
+     "n1": 0,
+     "ret1": 0,
+     "n24": 0,
+     "ret24": 0,
+     "mfe": 0,
+     "mae": 0,
+     "breakouts24": 0
+    },
+    "80–89": {
+     "n4": 0,
+     "wins4": 0,
+     "ret4": 0,
+     "n1": 0,
+     "ret1": 0,
+     "n24": 0,
+     "ret24": 0,
+     "mfe": 0,
+     "mae": 0,
+     "breakouts24": 0
+    },
+    "70–79": {
+     "n4": 0,
+     "wins4": 0,
+     "ret4": 0,
+     "n1": 0,
+     "ret1": 0,
+     "n24": 0,
+     "ret24": 0,
+     "mfe": 0,
+     "mae": 0,
+     "breakouts24": 0
+    },
+    "60–69": {
+     "n4": 0,
+     "wins4": 0,
+     "ret4": 0,
+     "n1": 0,
+     "ret1": 0,
+     "n24": 0,
+     "ret24": 0,
+     "mfe": 0,
+     "mae": 0,
+     "breakouts24": 0
+    },
+    "50–59": {
+     "n4": 0,
+     "wins4": 0,
+     "ret4": 0,
+     "n1": 0,
+     "ret1": 0,
+     "n24": 0,
+     "ret24": 0,
+     "mfe": 0,
+     "mae": 0,
+     "breakouts24": 0
+    },
+    "<50": {
+     "n4": 0,
+     "wins4": 0,
+     "ret4": 0,
+     "n1": 0,
+     "ret1": 0,
+     "n24": 0,
+     "ret24": 0,
+     "mfe": 0,
+     "mae": 0,
+     "breakouts24": 0
+    }
+   }
+  },
+  "grid": {
+   "overall": {
+    "n4": 0,
+    "wins4": 0,
+    "ret4": 0,
+    "n1": 0,
+    "ret1": 0,
+    "n24": 0,
+    "ret24": 0,
+    "mfe": 0,
+    "mae": 0,
+    "breakouts24": 0
+   },
+   "buckets": {
+    "90+": {
+     "n4": 0,
+     "wins4": 0,
+     "ret4": 0,
+     "n1": 0,
+     "ret1": 0,
+     "n24": 0,
+     "ret24": 0,
+     "mfe": 0,
+     "mae": 0,
+     "breakouts24": 0
+    },
+    "80–89": {
+     "n4": 0,
+     "wins4": 0,
+     "ret4": 0,
+     "n1": 0,
+     "ret1": 0,
+     "n24": 0,
+     "ret24": 0,
+     "mfe": 0,
+     "mae": 0,
+     "breakouts24": 0
+    },
+    "70–79": {
+     "n4": 0,
+     "wins4": 0,
+     "ret4": 0,
+     "n1": 0,
+     "ret1": 0,
+     "n24": 0,
+     "ret24": 0,
+     "mfe": 0,
+     "mae": 0,
+     "breakouts24": 0
+    },
+    "60–69": {
+     "n4": 0,
+     "wins4": 0,
+     "ret4": 0,
+     "n1": 0,
+     "ret1": 0,
+     "n24": 0,
+     "ret24": 0,
+     "mfe": 0,
+     "mae": 0,
+     "breakouts24": 0
+    },
+    "50–59": {
+     "n4": 0,
+     "wins4": 0,
+     "ret4": 0,
+     "n1": 0,
+     "ret1": 0,
+     "n24": 0,
+     "ret24": 0,
+     "mfe": 0,
+     "mae": 0,
+     "breakouts24": 0
+    },
+    "<50": {
+     "n4": 0,
+     "wins4": 0,
+     "ret4": 0,
+     "n1": 0,
+     "ret1": 0,
+     "n24": 0,
+     "ret24": 0,
+     "mfe": 0,
+     "mae": 0,
+     "breakouts24": 0
+    }
+   }
+  }
+ },
+ "legacy": {
+  "note": "v1 每小時只存做多/做空前3+網格首選樣本；v2 起改為全部幣種每15分鐘快照",
+  "updatedAt": "2026-12-13T23:51:22.669Z",
+  "overall": {
+   "total": 8,
+   "pending": 8,
+   "resolved": 0,
+   "decisive": 0,
+   "wins": 0,
+   "winRate": null,
+   "avgRet": null
+  },
+  "byKind": {
+   "long-rec": {
+    "total": 3,
+    "pending": 3,
+    "resolved": 0,
+    "decisive": 0,
+    "wins": 0,
+    "winRate": null,
+    "avgRet": null
+   },
+   "short-rec": {
+    "total": 4,
+    "pending": 4,
+    "resolved": 0,
+    "decisive": 0,
+    "wins": 0,
+    "winRate": null,
+    "avgRet": null
+   },
+   "signal-long": {
+    "total": 0,
+    "pending": 0,
+    "resolved": 0,
+    "decisive": 0,
+    "wins": 0,
+    "winRate": null,
+    "avgRet": null
+   },
+   "signal-short": {
+    "total": 0,
+    "pending": 0,
+    "resolved": 0,
+    "decisive": 0,
+    "wins": 0,
+    "winRate": null,
+    "avgRet": null
+   },
+   "grid": {
+    "total": 1,
+    "pending": 1,
+    "resolved": 0,
+    "decisive": 0,
+    "wins": 0,
+    "winRate": null,
+    "avgRet": null
+   }
+  }
+ },
+ "missedSettlements": 0
+}
