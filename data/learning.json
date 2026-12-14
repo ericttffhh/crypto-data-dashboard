@@ -1,21 +1,21 @@
 {
  "schemaVersion": 2,
  "status": "accumulating",
- "updatedAt": "2026-12-14T10:59:45.559Z",
+ "updatedAt": "2026-12-14T11:14:23.584Z",
  "frequencyMin": 15,
  "coverage": {
-  "snapshots": 9,
-  "rows": 2592,
+  "snapshots": 10,
+  "rows": 2880,
   "coins": 288,
-  "scoredCoins": 261,
+  "scoredCoins": 269,
   "firstAt": "2026-12-14T08:04:07.157Z",
   "firstSnapshotAt": "2026-12-14T08:04:07.157Z",
   "nextMatureAt": "2026-12-14T12:04:07.000Z",
   "nextMature24At": "2026-12-15T08:04:07.000Z",
-  "pendingSnapshots": 9,
+  "pendingSnapshots": 10,
   "pendingSamples": 288,
-  "lastAt": "2026-12-14T10:59:45.559Z",
-  "rawBytes": 207040,
+  "lastAt": "2026-12-14T11:14:23.584Z",
+  "rawBytes": 230018,
   "rawFiles": 1,
   "rawFirstDay": "2026-12-14",
   "rawLastDay": "2026-12-14",
@@ -27,52 +27,52 @@
   "missedSettlements": 0
  },
  "lastScan": {
-  "at": "2026-12-14T10:59:45.559Z",
+  "at": "2026-12-14T11:14:23.584Z",
   "scanned": 288,
   "coins": 288,
-  "scored": 261,
+  "scored": 269,
   "appended": true,
   "settledSnapshots": 0,
   "settled4Snapshots": 0,
   "settled24Snapshots": 0,
   "topLong": [
    {
+    "sym": "EDEN",
+    "score": 100,
+    "price": 0.13766
+   },
+   {
+    "sym": "INIT",
+    "score": 100,
+    "price": 0.15456
+   },
+   {
     "sym": "TRUMP",
     "score": 100,
-    "price": 0.8511
-   },
-   {
-    "sym": "NES",
-    "score": 100,
-    "price": 0.105
-   },
-   {
-    "sym": "WOO",
-    "score": 100,
-    "price": 0.013059
+    "price": 0.8247
    }
   ],
   "topShort": [
    {
-    "sym": "AT",
-    "score": 100,
-    "price": 0.05692
-   },
-   {
     "sym": "TRUTH",
     "score": 100,
-    "price": 0.005273
+    "price": 0.005671
    },
    {
     "sym": "SENT",
-    "score": 96,
-    "price": 0.02394
+    "score": 98,
+    "price": 0.02369
+   },
+   {
+    "sym": "KITE",
+    "score": 89,
+    "price": 0.06872
    }
   ],
   "topGrid": {
-   "sym": "SOL",
-   "score": 98,
-   "price": 57.29
+   "sym": "ETH",
+   "score": 96,
+   "price": 1453.04
   }
  },
  "calibration": {
