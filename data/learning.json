@@ -1,69 +1,78 @@
 {
  "schemaVersion": 2,
  "status": "accumulating",
- "updatedAt": "2026-12-14T08:15:10.736Z",
+ "updatedAt": "2026-12-14T09:25:43.980Z",
  "frequencyMin": 15,
  "coverage": {
-  "snapshots": 2,
-  "rows": 576,
+  "snapshots": 3,
+  "rows": 864,
   "coins": 288,
   "scoredCoins": 288,
   "firstAt": "2026-12-14T08:04:07.157Z",
-  "lastAt": "2026-12-14T08:15:10.736Z",
-  "rawBytes": 45611,
+  "firstSnapshotAt": "2026-12-14T08:04:07.157Z",
+  "nextMatureAt": "2026-12-14T12:04:07.000Z",
+  "nextMature24At": "2026-12-15T08:04:07.000Z",
+  "pendingSnapshots": 3,
+  "pendingSamples": 288,
+  "lastAt": "2026-12-14T09:25:43.980Z",
+  "rawBytes": 68657,
   "rawFiles": 1,
   "rawFirstDay": "2026-12-14",
   "rawLastDay": "2026-12-14",
   "retentionDays": 90,
   "archivedMonths": [],
-  "settledThrough": "2026-12-14T08:04:07.157Z",
+  "settledThrough": "2026-12-14T08:04:06.157Z",
+  "settled4Through": "2026-12-14T08:04:06.157Z",
+  "settled24Through": "2026-12-14T08:04:06.157Z",
   "missedSettlements": 0
  },
  "lastScan": {
-  "at": "2026-12-14T08:15:10.736Z",
+  "at": "2026-12-14T09:25:43.980Z",
   "scanned": 288,
   "coins": 288,
   "scored": 288,
   "appended": true,
   "settledSnapshots": 0,
+  "settled4Snapshots": 0,
+  "settled24Snapshots": 0,
   "topLong": [
-   {
-    "sym": "BTW",
-    "score": 100,
-    "price": 3.9499
-   },
    {
     "sym": "CFX",
     "score": 100,
-    "price": 0.02798
+    "price": 0.02877
    },
    {
     "sym": "SAPIEN",
     "score": 100,
-    "price": 0.04772
+    "price": 0.04579
+   },
+   {
+    "sym": "WOO",
+    "score": 100,
+    "price": 0.014084
    }
   ],
   "topShort": [
    {
     "sym": "RIVER",
     "score": 100,
-    "price": 0.8698
+    "price": 0.8539
    },
    {
     "sym": "AT",
     "score": 100,
-    "price": 0.05703
+    "price": 0.056
    },
    {
-    "sym": "AKE",
-    "score": 90,
-    "price": 0.0005171
+    "sym": "TRUTH",
+    "score": 100,
+    "price": 0.005604
    }
   ],
   "topGrid": {
-   "sym": "ZEC",
-   "score": 95,
-   "price": 715.79
+   "sym": "SOL",
+   "score": 98,
+   "price": 57.31
   }
  },
  "calibration": {
@@ -75,6 +84,8 @@
   "long": {
    "overall": {
     "n4": 0,
+    "pending": 288,
+    "pending24": 288,
     "winRate4": null,
     "avgRet4": null,
     "avgRet1": null,
@@ -88,6 +99,8 @@
    "buckets": {
     "90+": {
      "n4": 0,
+     "pending": 7,
+     "pending24": 7,
      "winRate4": null,
      "avgRet4": null,
      "avgRet1": null,
@@ -100,6 +113,8 @@
     },
     "80–89": {
      "n4": 0,
+     "pending": 3,
+     "pending24": 3,
      "winRate4": null,
      "avgRet4": null,
      "avgRet1": null,
@@ -112,6 +127,8 @@
     },
     "70–79": {
      "n4": 0,
+     "pending": 13,
+     "pending24": 13,
      "winRate4": null,
      "avgRet4": null,
      "avgRet1": null,
@@ -124,6 +141,8 @@
     },
     "60–69": {
      "n4": 0,
+     "pending": 33,
+     "pending24": 33,
      "winRate4": null,
      "avgRet4": null,
      "avgRet1": null,
@@ -136,6 +155,8 @@
     },
     "50–59": {
      "n4": 0,
+     "pending": 99,
+     "pending24": 99,
      "winRate4": null,
      "avgRet4": null,
      "avgRet1": null,
@@ -148,6 +169,8 @@
     },
     "<50": {
      "n4": 0,
+     "pending": 133,
+     "pending24": 133,
      "winRate4": null,
      "avgRet4": null,
      "avgRet1": null,
@@ -163,6 +186,8 @@
   "short": {
    "overall": {
     "n4": 0,
+    "pending": 288,
+    "pending24": 288,
     "winRate4": null,
     "avgRet4": null,
     "avgRet1": null,
@@ -176,6 +201,8 @@
    "buckets": {
     "90+": {
      "n4": 0,
+     "pending": 2,
+     "pending24": 2,
      "winRate4": null,
      "avgRet4": null,
      "avgRet1": null,
@@ -188,6 +215,8 @@
     },
     "80–89": {
      "n4": 0,
+     "pending": 2,
+     "pending24": 2,
      "winRate4": null,
      "avgRet4": null,
      "avgRet1": null,
@@ -200,6 +229,8 @@
     },
     "70–79": {
      "n4": 0,
+     "pending": 14,
+     "pending24": 14,
      "winRate4": null,
      "avgRet4": null,
      "avgRet1": null,
@@ -212,6 +243,8 @@
     },
     "60–69": {
      "n4": 0,
+     "pending": 41,
+     "pending24": 41,
      "winRate4": null,
      "avgRet4": null,
      "avgRet1": null,
@@ -224,6 +257,8 @@
     },
     "50–59": {
      "n4": 0,
+     "pending": 97,
+     "pending24": 97,
      "winRate4": null,
      "avgRet4": null,
      "avgRet1": null,
@@ -236,6 +271,8 @@
     },
     "<50": {
      "n4": 0,
+     "pending": 132,
+     "pending24": 132,
      "winRate4": null,
      "avgRet4": null,
      "avgRet1": null,
@@ -251,6 +288,8 @@
   "grid": {
    "overall": {
     "n4": 0,
+    "pending": 288,
+    "pending24": 288,
     "winRate4": null,
     "avgRet4": null,
     "avgRet1": null,
@@ -264,6 +303,8 @@
    "buckets": {
     "90+": {
      "n4": 0,
+     "pending": 2,
+     "pending24": 2,
      "winRate4": null,
      "avgRet4": null,
      "avgRet1": null,
@@ -276,6 +317,8 @@
     },
     "80–89": {
      "n4": 0,
+     "pending": 14,
+     "pending24": 14,
      "winRate4": null,
      "avgRet4": null,
      "avgRet1": null,
@@ -288,6 +331,8 @@
     },
     "70–79": {
      "n4": 0,
+     "pending": 113,
+     "pending24": 113,
      "winRate4": null,
      "avgRet4": null,
      "avgRet1": null,
@@ -300,6 +345,8 @@
     },
     "60–69": {
      "n4": 0,
+     "pending": 92,
+     "pending24": 92,
      "winRate4": null,
      "avgRet4": null,
      "avgRet1": null,
@@ -312,6 +359,8 @@
     },
     "50–59": {
      "n4": 0,
+     "pending": 35,
+     "pending24": 35,
      "winRate4": null,
      "avgRet4": null,
      "avgRet1": null,
@@ -324,6 +373,8 @@
     },
     "<50": {
      "n4": 0,
+     "pending": 32,
+     "pending24": 32,
      "winRate4": null,
      "avgRet4": null,
      "avgRet1": null,
@@ -400,6 +451,7 @@
  "notes": [
   "全部幣種每15分鐘快照；GitHub Actions 排程可能延遲或漏跑，實際間隔以快照時間為準",
   "15分鐘觀測看不到盤中極值，MFE/MAE 為觀測點近似",
+  "4小時成績滿4小時就結算，24小時成績滿24小時結算；pending 為已記錄但還沒到結算時間的筆數",
   "校準樣本每幣每4小時最多計1筆（24h標籤每幣每天最多1筆），避免連續快照灌水",
   "原始檔保留90天，之後封存到 GitHub Release 並從 repo 工作樹移除；儲存不是無上限"
  ]

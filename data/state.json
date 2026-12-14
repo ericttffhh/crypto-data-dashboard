@@ -1,10 +1,10 @@
 {
  "schemaVersion": 2,
  "totals": {
-  "scans": 2,
-  "rows": 576,
+  "scans": 3,
+  "rows": 864,
   "firstAt": 1797235447157,
-  "lastAt": 1797236110736,
+  "lastAt": 1797240343980,
   "lastCoins": 288,
   "lastScored": 288
  },
@@ -337,5 +337,7 @@
    }
   }
  },
- "missedSettlements": 0
+ "missedSettlements": 0,
+ "watermark4": 1797235446157,
+ "watermark24": 1797235446157
 }
