@@ -121,7 +121,12 @@ nav[aria-label="主要導覽"] button{transition:color .2s,background-color .25s
 .dash-learn .rows{margin-top:6px;font-size:12.5px;line-height:1.5}
 .dash-learn .rows li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.06)}
 .dash-learn .rows li:last-child{border-bottom:0}
-.dash-learn .rows .r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dash-learn .rows .r{text-align:right;font-variant-numeric:tabular-nums;min-width:0;overflow-wrap:break-word}
+.dash-learn .rows li>span:first-child{flex:0 0 auto;white-space:nowrap}
+.dash-learn .rows li.bk{flex-direction:column;gap:2px}
+.dash-learn .bk-top{display:flex;justify-content:space-between;gap:10px;width:100%}
+.dash-learn .bk-top>span:first-child{flex:0 0 auto;white-space:nowrap}
+.dash-learn .bk-sub{font-size:11.5px;font-variant-numeric:tabular-nums;overflow-wrap:break-word}
 .dash-learn .muted{color:var(--dim,#9aa6bb)}
 .dash-learn .up{color:var(--up,#2ebd85)} .dash-learn .down{color:var(--down,#f0455a)}
 .dash-learn .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
@@ -907,12 +912,14 @@ async function e4(e,t,n){let[a,r,i,lt]=await Promise.all([nt(`/market/candles?in
     if (!cal) return "";
     var rows = Object.keys(cal.buckets).map(function (b) {
       var a = cal.buckets[b]; a = { n4: bgNum(a.n4), n24: bgNum(a.n24), winRate4: bgNum(a.winRate4), avgRet4: bgNum(a.avgRet4), avgRet24: bgNum(a.avgRet24), avgMfe24: bgNum(a.avgMfe24), avgMae24: bgNum(a.avgMae24), adjustment: (kind === "grid" ? (bgData.calibration || {}).gridAdjustmentActive === true : bgGateOpen()) ? bgNum(a.adjustment) : 0 };
-      var right = a.n4 >= 10
-        ? "勝率 " + Math.round(a.winRate4 * 100) + "% · 4h均 " + fmtPct(a.avgRet4) +
-          (a.n24 ? " · 24h均 " + fmtPct(a.avgRet24) + " · MFE " + fmtPct(a.avgMfe24) + " / MAE " + fmtPct(a.avgMae24) : "") +
-          " · 校準 " + (a.adjustment > 0 ? "+" : "") + a.adjustment
+      var top = a.n4 >= 10
+        ? "勝率 " + Math.round(a.winRate4 * 100) + "% · 校準 " + (a.adjustment > 0 ? "+" : "") + a.adjustment
         : "累積中（" + a.n4 + "/10）";
-      return "<li><span>" + label + " " + esc(b) + ' <span class="muted">樣本 ' + a.n4 + '</span></span><span class="r">' + esc(right) + "</span></li>";
+      var sub = a.n4 >= 10
+        ? '<div class="bk-sub muted">4h均 ' + fmtPct(a.avgRet4) +
+          (a.n24 ? " · 24h均 " + fmtPct(a.avgRet24) + " · MFE " + fmtPct(a.avgMfe24) + " / MAE " + fmtPct(a.avgMae24) : "") + "</div>"
+        : "";
+      return '<li class="bk"><div class="bk-top"><span>' + label + " " + esc(b) + ' <span class="muted">樣本 ' + a.n4 + '</span></span><span class="r">' + esc(top) + "</span></div>" + sub + "</li>";
     }).join("");
     var o = cal.overall; o = { n4: bgNum(o.n4), winRate4: bgNum(o.winRate4), avgRet4: bgNum(o.avgRet4) };
     return "<h3>" + label + "分桶校準（4h 標籤）</h3><ul class=\"rows\">" + rows +
