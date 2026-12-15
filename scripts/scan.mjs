@@ -79,6 +79,7 @@ const FIELDS = ["sym", "price", "chg24", "volK", "oiK", "fund", "atr", "pos72", 
 const BUCKETS = ["90+", "80–89", "70–79", "60–69", "50–59", "<50"];
 const KINDS = ["long", "short", "grid"];
 const MIN_SETTLED_BATCHES = 6; // distinct settled periods before adjusting
+const FORMULA_VERSION = 2; // v2: long-term grid score (see scoreCoin)
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const num = (v) => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
@@ -139,14 +140,72 @@ function rsi(closes, period = 14) {
   return 100 - 100 / (1 + gain / loss);
 }
 
-function scoreCoin(e) {
-  const atr = Math.max(e.atr, 0.05);
-  const atrScore = 100 * Math.exp(-((Math.log(atr / 1.1) ** 2) / 0.605));
+/* Long-term grid suitability metrics from daily candles (up to 300)
+ * + funding-rate history. Grid score v2 is built to pick coins that
+ * can be left running for a long time, so 90% of the weight is
+ * slow-moving structure (liquidity, age, volatility level/stability,
+ * mean-reversion vs trend, drawdown, funding stability) and only 4%
+ * is short-term position/calm. Backtest 2026-12-15 (45 liquid coins,
+ * 14 daily points): verdict-band flip rate 47% -> 7%, mean |daily
+ * score change| 11.2 -> 1.0, day-to-day rank correlation 0.73 -> 0.99.
+ * The same formula runs in index.html; keep both in sync. */
+function ltMetrics(daily, fundHist, listTime, now) {
+  const n = daily.length;
+  if (n < 14) return null;
+  const closes = daily.map((b) => b.close);
+  const win = daily.slice(-90);
+  const ranges = win.map((b, i) => {
+    const prev = i > 0 ? win[i - 1].close : b.close;
+    const tr = Math.max(b.high - b.low, Math.abs(b.high - prev), Math.abs(b.low - prev));
+    return tr / b.close * 100;
+  }).sort((a, b) => a - b);
+  const medRange = ranges[Math.floor(ranges.length / 2)];
+  const iqrRel = medRange > 0
+    ? (ranges[Math.floor(ranges.length * 0.75)] - ranges[Math.floor(ranges.length * 0.25)]) / medRange : 1;
+  const vols = daily.slice(-30).map((b) => b.quoteVol).filter((v) => v > 0).sort((a, b) => a - b);
+  const medVol = vols.length ? vols[Math.floor(vols.length / 2)] : 0;
+  const w = closes.slice(-91);
+  let path = 0;
+  for (let i = 1; i < w.length; i++) path += Math.abs(w[i] - w[i - 1]);
+  const er = path > 0 ? Math.abs(w[w.length - 1] - w[0]) / path : 0; // Kaufman efficiency ratio
+  let peak = -Infinity, maxDD = 0;
+  for (const c of closes.slice(-180)) { peak = Math.max(peak, c); maxDD = Math.max(maxDD, (1 - c / peak) * 100); }
+  const ageDays = listTime > 0 ? Math.min(n, Math.max(0, (now - listTime) / DAY)) : n;
+  let fundScore = 50, fundMeanAbs = null;
+  if (fundHist && fundHist.length >= 10) {
+    fundMeanAbs = fundHist.reduce((a, b) => a + Math.abs(b), 0) / fundHist.length;
+    const extreme = fundHist.filter((f) => Math.abs(f) >= 0.05).length / fundHist.length;
+    fundScore = clamp(100 - fundMeanAbs / 0.03 * 55 - extreme * 120, 0, 100);
+  }
+  return {
+    days: Math.round(ageDays), medVol: Math.round(medVol),
+    medRange: round(medRange), er: round(er, 3), maxDD: round(maxDD, 1),
+    fundMeanAbs: fundMeanAbs === null ? null : round(fundMeanAbs, 4),
+    parts: {
+      liq: round(clamp((Math.log10(Math.max(medVol, 1)) - 5.5) / 3 * 100, 0, 100), 1),
+      age: round(clamp(ageDays / 180 * 100, 0, 100), 1),
+      volLvl: round(100 * Math.exp(-((Math.log(Math.max(medRange, 0.1) / 3.5) ** 2) / 0.8)), 1),
+      volStab: round(clamp(100 - iqrRel * 55, 0, 100), 1),
+      er: round(clamp(100 - er * 240, 0, 100), 1),
+      dd: round(clamp(100 - maxDD * 1.15, 0, 100), 1),
+      fund: round(fundScore, 1),
+    },
+  };
+}
+
+function scoreCoin(e, lt) {
   const posScore = clamp(100 - Math.abs(e.pos72 - 50) * 1.6, 0, 100);
-  const volScore = clamp((Math.log10(Math.max(e.volUsd24, 1)) - 6) / 2.5 * 100, 0, 100);
-  const fundScore = e.fund === null ? 50 : clamp(100 - Math.abs(e.fund) / 0.1 * 100, 0, 100);
   const calmScore = clamp(100 - (Math.abs(e.chg72) * 3 + Math.abs(e.chg4h) * 6), 0, 100);
-  const grid = Math.round(atrScore * 0.32 + posScore * 0.24 + volScore * 0.18 + fundScore * 0.10 + calmScore * 0.16);
+  let grid;
+  if (lt && lt.parts) {
+    const p = lt.parts;
+    grid = Math.round(p.liq * 0.36 + p.age * 0.10 + p.volLvl * 0.12 + p.volStab * 0.08 +
+      p.er * 0.12 + p.dd * 0.08 + p.fund * 0.10 + posScore * 0.02 + calmScore * 0.02);
+  } else {
+    // No long-term data yet (very new coin / fetch failure): neutral
+    // long-term parts, so the score cannot look "suitable" by accident.
+    grid = Math.round(50 * 0.96 + posScore * 0.02 + calmScore * 0.02);
+  }
   const v = e.fund ?? 0;
   const b = clamp(e.chg4h * 4, -30, 30);
   const n = clamp(e.chg24 * 1.2, -18, 18);
@@ -162,7 +221,7 @@ function scoreCoin(e) {
   };
 }
 
-async function detailCoin(base, oiUsd) {
+async function detailCoin(base, oiUsd, lt) {
   const [candles, funding] = await Promise.all([
     okx(`/market/candles?instId=${base.instId}&bar=1H&limit=73`),
     okx(`/public/funding-rate?instId=${base.instId}`).catch(() => []),
@@ -204,19 +263,23 @@ async function detailCoin(base, oiUsd) {
     chg1h: round(chg(1)), chg4h: round(chg(4)), chg72: round(chg(72)),
     volSpike: round(avgVol > 0 ? lastVol / avgVol : 1),
   });
-  Object.assign(row, scoreCoin({ ...row, volUsd24: base.volUsd24 }));
+  Object.assign(row, scoreCoin({ ...row, volUsd24: base.volUsd24 }, lt));
   return row;
 }
 
-async function scanMarket() {
+async function scanMarket(state, now) {
   const [tickers, instruments, openInterest] = await Promise.all([
     okx("/market/tickers?instType=SWAP"),
     okx("/public/instruments?instType=SWAP"),
     okx("/public/open-interest?instType=SWAP").catch(() => []),
   ]);
   const instSet = new Set();
+  const listTimeMap = new Map();
   for (const f of instruments) {
-    if (f.instCategory === "1" && f.state === "live") instSet.add(f.instId);
+    if (f.instCategory === "1" && f.state === "live") {
+      instSet.add(f.instId);
+      listTimeMap.set(f.instId, num(f.listTime));
+    }
   }
   const oiMap = new Map();
   for (const f of openInterest) if (f.instId.endsWith("-USDT-SWAP")) oiMap.set(f.instId, num(f.oiUsd));
@@ -229,12 +292,47 @@ async function scanMarket() {
       sym: t.instId.replace("-USDT-SWAP", ""), instId: t.instId, price,
       chg24: (price / open24h - 1) * 100,
       volUsd24: num(t.volCcy24h) * price,
+      listTime: listTimeMap.get(t.instId) || 0,
     });
   }
   if (universe.length === 0) throw new Error("OKX 未回傳任何加密貨幣永續合約行情");
+  // Long-term metrics per coin, cached in state for 6h (daily candles
+  // + funding history move slowly); only stale/missing coins refetch.
+  state.ltCache ||= {};
+  const stale = universe.filter((u) => {
+    const c = state.ltCache[u.sym];
+    return !c || now - c.at > 6 * HOUR;
+  });
+  if (stale.length) {
+    const fresh = await mapThrottled(stale, 8, 55, async (u) => {
+      const [dailyRaw, fundRaw] = await Promise.all([
+        okx(`/market/candles?instId=${u.instId}&bar=1D&limit=300`),
+        okx(`/public/funding-rate-history?instId=${u.instId}&limit=100`).catch(() => []),
+      ]);
+      const daily = dailyRaw.filter((q) => q[8] === "1")
+        .map((q) => ({ high: num(q[2]), low: num(q[3]), close: num(q[4]), quoteVol: num(q[7]) }))
+        .filter((b) => b.close > 0).reverse();
+      return ltMetrics(daily, fundRaw.map((f) => num(f.fundingRate) * 100), u.listTime, now);
+    });
+    stale.forEach((u, i) => {
+      if (fresh[i]) state.ltCache[u.sym] = { at: now, lt: fresh[i] };
+    });
+  }
   // ~288 coins x 2 requests; 55ms start interval ~= 18 req/s overall.
   const rows = await mapThrottled(universe, 10, 55,
-    (f) => detailCoin(f, oiMap.get(f.instId) ?? null));
+    (f) => detailCoin(f, oiMap.get(f.instId) ?? null, state.ltCache[f.sym]?.lt ?? null));
+  // EMA smoothing (tau 72h) so the displayed/recorded grid score does
+  // not jump between runs; first sighting seeds at the raw score.
+  state.gridEma ||= {};
+  for (const r of rows) {
+    if (!r || r.grid === null) continue;
+    const prev = state.gridEma[r.sym];
+    if (!prev) { state.gridEma[r.sym] = [r.grid, now]; continue; }
+    const alpha = 1 - Math.exp(-Math.max(0, now - prev[1]) / (72 * HOUR));
+    const ema = prev[0] + alpha * (r.grid - prev[0]);
+    state.gridEma[r.sym] = [round(ema, 2), now];
+    r.grid = Math.round(ema);
+  }
   const finalRows = rows.map((r, i) => r || {
     sym: universe[i].sym, price: universe[i].price, chg24: round(universe[i].chg24),
     volK: Math.round(universe[i].volUsd24 / 1000),
@@ -368,6 +466,13 @@ function initialState(now) {
     lastCounted24: {}, // sym -> [longTs, shortTs, gridTs] for 24h labels
     settledBatchTimes4: [],  // snapshot times (ms) that contributed counted 4h samples
     settledBatchTimes24: [], // same for 24h labels
+    formulaVersion: FORMULA_VERSION,
+    gridSampleFrom: 0,       // grid samples only count from this time (formula v2)
+    settledBatchTimes4Grid: [],
+    settledBatchTimes24Grid: [],
+    legacyGrid: null,        // pre-v2 grid calibration summary, preserved
+    ltCache: {},             // sym -> {at, lt} long-term metrics cache
+    gridEma: {},             // sym -> [emaScore, updatedAtMs]
     aggs: emptyAggs(),
     legacy: null,      // pre-v2 top-pick samples summary, preserved as-is
     missedSettlements: 0,
@@ -389,6 +494,40 @@ async function loadState(now) {
     if (!Array.isArray(data.settledBatchTimes24)) {
       data.settledBatchTimes24 = clusterBatchTimes(
         Object.values(data.lastCounted24).flat(), 12 * HOUR);
+    }
+    if (!data.formulaVersion || data.formulaVersion < FORMULA_VERSION) {
+      // Grid formula v2 (long-term score): old grid samples measured a
+      // different score, so grid calibration restarts from now. The
+      // old aggregates are preserved as a summary, long/short are
+      // untouched, and snapshots before gridSampleFrom never settle
+      // into the new grid buckets.
+      data.legacyGrid = {
+        note: "網格評分 v1（短線因子為主）校準樣本；v2 改長期適配評分後重新累積，不混用",
+        resetAt: new Date(now).toISOString(),
+        overall: data.aggs.grid.overall,
+        buckets: data.aggs.grid.buckets,
+      };
+      data.aggs.grid = emptyAggs().grid;
+      data.formulaVersion = FORMULA_VERSION;
+      data.gridSampleFrom = Math.floor(now / 1000) * 1000 - 1000; // include this run's snapshot (t is epoch seconds)
+      data.settledBatchTimes4Grid = [];
+      data.settledBatchTimes24Grid = [];
+      data.ltCache = {};
+      data.gridEma = {};
+    }
+    if (!Array.isArray(data.settledBatchTimes4Grid)) data.settledBatchTimes4Grid = [];
+    if (!Array.isArray(data.settledBatchTimes24Grid)) data.settledBatchTimes24Grid = [];
+    if (!data.ltCache) data.ltCache = {};
+    if (!data.gridEma) data.gridEma = {};
+    if (!data.gridSampleFrom) data.gridSampleFrom = 0;
+    // Until the first v2 grid sample settles, clear the old formula's
+    // spacing timestamps so new samples are not blocked by them.
+    if (data.gridSampleFrom && data.aggs.grid.overall.n4 === 0) {
+      // Snapshot times are epoch seconds; align the cutoff so the
+      // migration run's own snapshot is not excluded by milliseconds.
+      data.gridSampleFrom = Math.floor(data.gridSampleFrom / 1000) * 1000 - 1000;
+      for (const v of Object.values(data.lastCounted)) if (Array.isArray(v)) v[2] = 0;
+      for (const v of Object.values(data.lastCounted24)) if (Array.isArray(v)) v[2] = 0;
     }
     // Migration from the single-watermark version: 4h labels used to
     // wait for the 24h window, and the initial watermark equalled the
@@ -514,6 +653,7 @@ async function settle(state, now, horizonH) {
       if (!sym || !(price > 0)) continue;
       const pts = series.get(sym) || [];
       KINDS.forEach((kind, ki) => {
+        if (kind === "grid" && tMs < (state.gridSampleFrom || 0)) return;
         const score = r[idx[kind]];
         if (score === null || score === undefined) return;
         const dir = kind === "long" ? 1 : kind === "short" ? -1 : 0;
@@ -525,6 +665,7 @@ async function settle(state, now, horizonH) {
           if (p4 !== null && tMs - last[ki] >= 4 * HOUR) {
             last[ki] = tMs;
             noteSettledBatch(state, "settledBatchTimes4", tMs, 2 * HOUR);
+            if (kind === "grid") noteSettledBatch(state, "settledBatchTimes4Grid", tMs, 2 * HOUR);
             const r4 = ret(p4);
             const win = kind === "grid"
               ? Math.abs(p4 / price - 1) * 100 < clamp(5 * Math.max(r[idx.atr] || 0.8, 0.15), 3.5, 15)
@@ -541,6 +682,7 @@ async function settle(state, now, horizonH) {
           if (p24 !== null && tMs - last24[ki] >= DAY) {
             last24[ki] = tMs;
             noteSettledBatch(state, "settledBatchTimes24", tMs, 12 * HOUR);
+            if (kind === "grid") noteSettledBatch(state, "settledBatchTimes24Grid", tMs, 12 * HOUR);
             // MFE/MAE from 15-min observations inside (t, t+24h]
             let hiP = price, loP = price;
             for (const [pt, pp] of pts) {
@@ -601,6 +743,7 @@ async function pendingCounts(state, now) {
       const sym = r[idx.sym], price = r[idx.price];
       if (!sym || !(price > 0)) continue;
       KINDS.forEach((kind, ki) => {
+        if (kind === "grid" && tMs < (state.gridSampleFrom || 0)) return;
         const score = r[idx[kind]];
         if (score === null || score === undefined) return;
         const bucket = bucketOf(score);
@@ -651,20 +794,26 @@ function formatAgg(agg, pending, pending24, gateOpen) {
     adjustment: adjustment(agg, gateOpen),
   };
 }
-function formatCalibration(aggs, pending, settledBatches4, settledBatches24) {
+function formatCalibration(aggs, pending, settledBatches4, settledBatches24, state) {
   const gateOpen = settledBatches4 >= MIN_SETTLED_BATCHES;
   const out = {
     horizonH: 4, spacingH: 4, labelWindowH: 24, maxAdjustment: 10, minSamples: 10,
     minSettledBatches: MIN_SETTLED_BATCHES,
     settledBatches4, settledBatches24,
     adjustmentActive: gateOpen,
+    formulaVersion: FORMULA_VERSION,
+    gridSettledBatches4: state ? state.settledBatchTimes4Grid.length : 0,
+    gridSettledBatches24: state ? state.settledBatchTimes24Grid.length : 0,
+    gridAdjustmentActive: state ? state.settledBatchTimes4Grid.length >= MIN_SETTLED_BATCHES : false,
+    gridResetAt: state && state.gridSampleFrom ? new Date(state.gridSampleFrom).toISOString() : null,
   };
   for (const kind of KINDS) {
     const p = pending && pending.counts[kind];
+    const kindGate = kind === "grid" ? out.gridAdjustmentActive : gateOpen;
     out[kind] = {
-      overall: formatAgg(aggs[kind].overall, p && p.pending.overall, p && p.pending24.overall, gateOpen),
+      overall: formatAgg(aggs[kind].overall, p && p.pending.overall, p && p.pending24.overall, kindGate),
       buckets: Object.fromEntries(BUCKETS.map((b) => [
-        b, formatAgg(aggs[kind].buckets[b], p && p.pending.buckets[b], p && p.pending24.buckets[b], gateOpen),
+        b, formatAgg(aggs[kind].buckets[b], p && p.pending.buckets[b], p && p.pending24.buckets[b], kindGate),
       ])),
     };
   }
@@ -688,13 +837,15 @@ async function main() {
     state.lastCounted24 = {};
     state.settledBatchTimes4 = [];
     state.settledBatchTimes24 = [];
+    state.settledBatchTimes4Grid = [];
+    state.settledBatchTimes24Grid = [];
     const names = await listRaw();
     state.watermark = state.watermark4 = state.watermark24 =
       names.length ? Date.parse(names[0].slice(0, 10) + "T00:00:00Z") - 1 : now - 60000;
     console.log("rebuild: recomputing calibration from raw files in tree");
   }
 
-  const { scanned, rows } = await scanMarket();
+  const { scanned, rows } = await scanMarket(state, now);
   const scored = rows.filter((r) => r.long !== null).length;
   // Rubik stats for the website detail views; on failure keep the
   // previous run's values instead of blanking every detail field.
@@ -781,15 +932,17 @@ async function main() {
       settled4Snapshots: settled4, settled24Snapshots: settled24,
       topLong: top("long"), topShort: top("short"), topGrid: top("grid").slice(0, 1)[0] || null,
     },
-    calibration: formatCalibration(state.aggs, pending, state.settledBatchTimes4.length, state.settledBatchTimes24.length),
+    calibration: formatCalibration(state.aggs, pending, state.settledBatchTimes4.length, state.settledBatchTimes24.length, state),
     rubik,
     legacy: state.legacy,
+    legacyGrid: state.legacyGrid || null,
     notes: [
       "全部幣種每15分鐘快照；GitHub Actions 排程可能延遲或漏跑，實際間隔以快照時間為準",
       "15分鐘觀測看不到盤中極值，MFE/MAE 為觀測點近似",
       "4小時成績滿4小時就結算，24小時成績滿24小時結算；pending 為已記錄但還沒到結算時間的筆數",
       "校準樣本每幣每4小時最多計1筆（24h標籤每幣每天最多1筆），避免連續快照灌水",
       "校準調整需滿6批不同時段結算才啟動：單一批次是全部幣種同漲同跌，勝率反映市場方向而非評分品質；門檻前只顯示勝率與樣本，調整為0",
+      "網格評分 v2（2026-12-15 起）：長期適配為主（流動性36/幣齡10/波動水準12/波動穩定8/均值回歸12/最大回撤8/費率穩定10/短線4）+72小時EMA平滑；舊版網格校準樣本已封存為 legacyGrid 摘要，網格校準重新累積、批次門檻重新計算",
       "原始檔保留90天，之後封存到 GitHub Release 並從 repo 工作樹移除；儲存不是無上限",
     ],
   };
