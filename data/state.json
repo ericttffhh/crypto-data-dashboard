@@ -1,14 +1,14 @@
 {
  "schemaVersion": 2,
  "totals": {
-  "scans": 225,
-  "rows": 64800,
+  "scans": 226,
+  "rows": 65088,
   "firstAt": 1797235447157,
-  "lastAt": 1797441250985,
+  "lastAt": 1797442149477,
   "lastCoins": 288,
-  "lastScored": 253
+  "lastScored": 262
  },
- "watermark": 1797354850985,
+ "watermark": 1797355749477,
  "lastCounted": {
   "BTC": [
    1797415148000,
@@ -3220,8 +3220,8 @@
   }
  },
  "missedSettlements": 0,
- "watermark4": 1797426850985,
- "watermark24": 1797354850985,
+ "watermark4": 1797427749477,
+ "watermark24": 1797355749477,
  "settledBatchTimes4": [
   1797235447000,
   1797250456000,
@@ -3348,32 +3348,32 @@
  ],
  "ltCache": {
   "PI": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 4162070,
+    "medVol": 4346291,
     "medRange": 5.24,
-    "er": 0.182,
+    "er": 0.187,
     "maxDD": 65.9,
-    "fundMeanAbs": 0.0069,
+    "fundMeanAbs": 0.0071,
     "parts": {
-     "liq": 37.3,
+     "liq": 37.9,
      "age": 100,
      "volLvl": 81.6,
      "volStab": 46.7,
-     "er": 56.2,
+     "er": 55,
      "dd": 24.2,
-     "fund": 86.2
+     "fund": 85.9
     }
    }
   },
   "EDGE": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 259,
     "medVol": 1168873,
     "medRange": 8.74,
-    "er": 0.307,
+    "er": 0.3,
     "maxDD": 77.8,
     "fundMeanAbs": 0.0068,
     "parts": {
@@ -3381,219 +3381,219 @@
      "age": 100,
      "volLvl": 35.1,
      "volStab": 66.4,
-     "er": 26.3,
+     "er": 27.9,
      "dd": 10.5,
      "fund": 87.5
     }
    }
   },
   "XLM": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 9311785,
     "medRange": 5.53,
-    "er": 0.131,
+    "er": 0.178,
     "maxDD": 53.4,
-    "fundMeanAbs": 0.0102,
+    "fundMeanAbs": 0.0104,
     "parts": {
      "liq": 49,
      "age": 100,
      "volLvl": 77,
-     "volStab": 66.2,
-     "er": 68.6,
+     "volStab": 67.1,
+     "er": 57.2,
      "dd": 38.6,
-     "fund": 81.2
+     "fund": 81
     }
    }
   },
   "ACU": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 154294,
-    "medRange": 7.24,
-    "er": 0.071,
+    "medRange": 7.28,
+    "er": 0.077,
     "maxDD": 47.3,
     "fundMeanAbs": 0.005,
     "parts": {
      "liq": 0,
      "age": 100,
-     "volLvl": 51.7,
-     "volStab": 67.1,
-     "er": 83,
+     "volLvl": 51.1,
+     "volStab": 67.5,
+     "er": 81.4,
      "dd": 45.6,
      "fund": 90.8
     }
    }
   },
   "UNI": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 57425718,
-    "medRange": 7.12,
-    "er": 0.107,
+    "medVol": 55192252,
+    "medRange": 7.08,
+    "er": 0.16,
     "maxDD": 63.4,
     "fundMeanAbs": 0.0056,
     "parts": {
-     "liq": 75.3,
+     "liq": 74.7,
      "age": 100,
-     "volLvl": 53.2,
-     "volStab": 61.7,
-     "er": 74.4,
+     "volLvl": 53.7,
+     "volStab": 62.3,
+     "er": 61.6,
      "dd": 27.1,
      "fund": 89.8
     }
    }
   },
   "NEIRO": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 372527,
-    "medRange": 7.06,
-    "er": 0.175,
+    "medVol": 346532,
+    "medRange": 6.77,
+    "er": 0.208,
     "maxDD": 69,
-    "fundMeanAbs": 0.0102,
+    "fundMeanAbs": 0.01,
     "parts": {
-     "liq": 2.4,
+     "liq": 1.3,
      "age": 100,
-     "volLvl": 54.1,
-     "volStab": 58.7,
-     "er": 57.9,
+     "volLvl": 58.1,
+     "volStab": 57,
+     "er": 50.1,
      "dd": 20.7,
-     "fund": 79
+     "fund": 79.3
     }
    }
   },
   "ZKP": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 235549,
     "medRange": 6.48,
-    "er": 0.164,
+    "er": 0.185,
     "maxDD": 69,
-    "fundMeanAbs": 0.0106,
+    "fundMeanAbs": 0.0107,
     "parts": {
      "liq": 0,
      "age": 100,
      "volLvl": 62.3,
-     "volStab": 67,
-     "er": 60.7,
+     "volStab": 66.9,
+     "er": 55.6,
      "dd": 20.6,
-     "fund": 75.8
+     "fund": 75.5
     }
    }
   },
   "APE": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 1928799,
+    "medVol": 2053378,
     "medRange": 6.94,
-    "er": 0.177,
+    "er": 0.195,
     "maxDD": 80.3,
-    "fundMeanAbs": 0.0547,
+    "fundMeanAbs": 0.0556,
     "parts": {
-     "liq": 26.2,
+     "liq": 27.1,
      "age": 100,
      "volLvl": 55.7,
      "volStab": 57.3,
-     "er": 57.6,
+     "er": 53.1,
      "dd": 7.7,
      "fund": 0
     }
    }
   },
   "RAY": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 2094785,
-    "medRange": 8.19,
-    "er": 0.045,
+    "medVol": 2034602,
+    "medRange": 7.98,
+    "er": 0.062,
     "maxDD": 59.2,
     "fundMeanAbs": 0.0174,
     "parts": {
-     "liq": 27.4,
+     "liq": 26.9,
      "age": 100,
-     "volLvl": 40.5,
-     "volStab": 56.9,
-     "er": 89.2,
+     "volLvl": 42.8,
+     "volStab": 55.7,
+     "er": 85.1,
      "dd": 31.9,
      "fund": 59.7
     }
    }
   },
   "OL": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 821622,
+    "medVol": 785109,
     "medRange": 10.82,
-    "er": 0.161,
+    "er": 0.179,
     "maxDD": 82.5,
     "fundMeanAbs": 0.0056,
     "parts": {
-     "liq": 13.8,
+     "liq": 13.2,
      "age": 100,
      "volLvl": 20.3,
      "volStab": 71.6,
-     "er": 61.4,
+     "er": 57,
      "dd": 5.1,
      "fund": 89.8
     }
    }
   },
   "H": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 3767711,
+    "medVol": 3530905,
     "medRange": 10.96,
-    "er": 0.453,
-    "maxDD": 98.2,
-    "fundMeanAbs": 0.0074,
+    "er": 0.467,
+    "maxDD": 98.1,
+    "fundMeanAbs": 0.0077,
     "parts": {
-     "liq": 35.9,
+     "liq": 34.9,
      "age": 100,
      "volLvl": 19.6,
-     "volStab": 39.9,
+     "volStab": 40.1,
      "er": 0,
      "dd": 0,
-     "fund": 85.2
+     "fund": 84.6
     }
    }
   },
   "APT": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 5629497,
-    "medRange": 7.33,
-    "er": 0.083,
+    "medRange": 7.3,
+    "er": 0.113,
     "maxDD": 68.2,
-    "fundMeanAbs": 0.0078,
+    "fundMeanAbs": 0.0077,
     "parts": {
      "liq": 41.7,
      "age": 100,
-     "volLvl": 50.5,
-     "volStab": 61.9,
-     "er": 80.1,
+     "volLvl": 50.8,
+     "volStab": 63.2,
+     "er": 72.8,
      "dd": 21.6,
      "fund": 85.8
     }
    }
   },
   "NEO": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 263287,
+    "medVol": 263126,
     "medRange": 5.86,
-    "er": 0.133,
+    "er": 0.15,
     "maxDD": 56.5,
     "fundMeanAbs": 0.009,
     "parts": {
@@ -3601,19 +3601,19 @@
      "age": 100,
      "volLvl": 71.7,
      "volStab": 63,
-     "er": 68.1,
+     "er": 63.9,
      "dd": 35,
      "fund": 83.5
     }
    }
   },
   "SNX": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 665716,
     "medRange": 6.54,
-    "er": 0.144,
+    "er": 0.17,
     "maxDD": 62,
     "fundMeanAbs": 0.0141,
     "parts": {
@@ -3621,109 +3621,109 @@
      "age": 100,
      "volLvl": 61.3,
      "volStab": 64,
-     "er": 65.3,
+     "er": 59.1,
      "dd": 28.7,
      "fund": 69.3
     }
    }
   },
   "W": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 1745465,
-    "medRange": 8.58,
-    "er": 0.036,
-    "maxDD": 72.9,
-    "fundMeanAbs": 0.0048,
+    "medRange": 8.45,
+    "er": 0.051,
+    "maxDD": 73.5,
+    "fundMeanAbs": 0.005,
     "parts": {
      "liq": 24.7,
      "age": 100,
-     "volLvl": 36.6,
-     "volStab": 59.3,
-     "er": 91.4,
-     "dd": 16.1,
-     "fund": 91.2
+     "volLvl": 37.9,
+     "volStab": 58.7,
+     "er": 87.9,
+     "dd": 15.5,
+     "fund": 90.9
     }
    }
   },
   "LIT": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 28235305,
-    "medRange": 10.68,
-    "er": 0.141,
+    "medRange": 10.61,
+    "er": 0.178,
     "maxDD": 65.1,
-    "fundMeanAbs": 0.0043,
+    "fundMeanAbs": 0.0042,
     "parts": {
      "liq": 65,
      "age": 100,
-     "volLvl": 21.1,
+     "volLvl": 21.5,
      "volStab": 74.9,
-     "er": 66.2,
+     "er": 57.3,
      "dd": 25.1,
      "fund": 92.2
     }
    }
   },
   "SYRUP": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 947968,
-    "medRange": 8.5,
-    "er": 0.216,
+    "medVol": 887896,
+    "medRange": 8.43,
+    "er": 0.232,
     "maxDD": 77.9,
     "fundMeanAbs": 0.0051,
     "parts": {
-     "liq": 15.9,
+     "liq": 14.9,
      "age": 100,
-     "volLvl": 37.4,
-     "volStab": 64.4,
-     "er": 48.2,
+     "volLvl": 38.1,
+     "volStab": 64.1,
+     "er": 44.3,
      "dd": 10.4,
      "fund": 90.7
     }
    }
   },
   "LPT": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 745347,
-    "medRange": 6.51,
-    "er": 0.126,
-    "maxDD": 59.4,
-    "fundMeanAbs": 0.01,
+    "medRange": 6.85,
+    "er": 0.144,
+    "maxDD": 60.3,
+    "fundMeanAbs": 0.0101,
     "parts": {
      "liq": 12.4,
      "age": 100,
-     "volLvl": 61.8,
-     "volStab": 58.8,
-     "er": 69.7,
-     "dd": 31.7,
-     "fund": 78.1
+     "volLvl": 56.9,
+     "volStab": 60.9,
+     "er": 65.6,
+     "dd": 30.6,
+     "fund": 77.9
     }
    }
   },
   "FLOKI": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 566648,
+    "medVol": 612721,
     "medRange": 5.82,
-    "er": 0.14,
+    "er": 0.155,
     "maxDD": 56.6,
-    "fundMeanAbs": 0.0072,
+    "fundMeanAbs": 0.0073,
     "parts": {
-     "liq": 8.4,
+     "liq": 9.6,
      "age": 100,
      "volLvl": 72.3,
      "volStab": 63.6,
-     "er": 66.3,
+     "er": 62.8,
      "dd": 34.9,
-     "fund": 86.7
+     "fund": 86.6
     }
    }
   },
@@ -3748,12 +3748,12 @@
    }
   },
   "DOGE": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 179120815,
     "medRange": 4.91,
-    "er": 0.176,
+    "er": 0.201,
     "maxDD": 57.8,
     "fundMeanAbs": 0.0042,
     "parts": {
@@ -3761,109 +3761,109 @@
      "age": 100,
      "volLvl": 86.7,
      "volStab": 57.7,
-     "er": 57.8,
+     "er": 51.6,
      "dd": 33.6,
      "fund": 92.2
     }
    }
   },
   "KGEN": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 176632,
-    "medRange": 8.41,
-    "er": 0.226,
+    "medRange": 8.29,
+    "er": 0.257,
     "maxDD": 73.6,
     "fundMeanAbs": 0.0054,
     "parts": {
      "liq": 0,
      "age": 100,
-     "volLvl": 38.3,
-     "volStab": 55.7,
-     "er": 45.7,
+     "volLvl": 39.4,
+     "volStab": 55.1,
+     "er": 38.4,
      "dd": 15.3,
-     "fund": 90.1
+     "fund": 90
     }
    }
   },
   "BTW": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 55,
-    "medVol": 73092527,
-    "medRange": 23.21,
-    "er": 0.178,
+    "medVol": 77224989,
+    "medRange": 23.9,
+    "er": 0.173,
     "maxDD": 76.3,
-    "fundMeanAbs": 0.1438,
+    "fundMeanAbs": 0.149,
     "parts": {
-     "liq": 78.8,
-     "age": 30.6,
-     "volLvl": 1.1,
-     "volStab": 56.4,
-     "er": 57.2,
+     "liq": 79.6,
+     "age": 30.8,
+     "volLvl": 1,
+     "volStab": 57.7,
+     "er": 58.5,
      "dd": 12.3,
      "fund": 0
     }
    }
   },
   "WAL": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 745277,
+    "medVol": 590623,
     "medRange": 7.23,
-    "er": 0.066,
-    "maxDD": 67,
-    "fundMeanAbs": 0.0073,
+    "er": 0.078,
+    "maxDD": 67.5,
+    "fundMeanAbs": 0.0074,
     "parts": {
-     "liq": 12.4,
+     "liq": 9,
      "age": 100,
      "volLvl": 51.8,
      "volStab": 65,
-     "er": 84.1,
-     "dd": 23,
-     "fund": 86.6
+     "er": 81.3,
+     "dd": 22.4,
+     "fund": 86.5
     }
    }
   },
   "ETH": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 5932026736,
     "medRange": 4.46,
-    "er": 0.23,
+    "er": 0.265,
     "maxDD": 53.3,
     "fundMeanAbs": 0.0033,
     "parts": {
      "liq": 100,
      "age": 100,
      "volLvl": 93,
-     "volStab": 61.4,
-     "er": 44.7,
+     "volStab": 58.9,
+     "er": 36.5,
      "dd": 38.7,
-     "fund": 93.9
+     "fund": 94
     }
    }
   },
   "LAYER": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 327756,
-    "medRange": 5.72,
-    "er": 0.202,
+    "medRange": 5.93,
+    "er": 0.226,
     "maxDD": 67.2,
-    "fundMeanAbs": 0.0084,
+    "fundMeanAbs": 0.0082,
     "parts": {
      "liq": 0.5,
      "age": 100,
-     "volLvl": 74,
-     "volStab": 73.2,
-     "er": 51.4,
+     "volLvl": 70.6,
+     "volStab": 74.2,
+     "er": 45.6,
      "dd": 22.7,
-     "fund": 83.3
+     "fund": 83.7
     }
    }
   },
@@ -3908,41 +3908,41 @@
    }
   },
   "ZBT": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 447110,
     "medRange": 5.71,
-    "er": 0.131,
+    "er": 0.153,
     "maxDD": 75.8,
     "fundMeanAbs": 0.005,
     "parts": {
      "liq": 5,
      "age": 100,
      "volLvl": 74.2,
-     "volStab": 69.9,
-     "er": 68.6,
+     "volStab": 69.7,
+     "er": 63.3,
      "dd": 12.8,
      "fund": 90.8
     }
    }
   },
   "KITE": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
-    "days": 251,
+    "days": 252,
     "medVol": 976020,
     "medRange": 7.57,
-    "er": 0.091,
-    "maxDD": 66,
+    "er": 0.109,
+    "maxDD": 65.3,
     "fundMeanAbs": 0.0083,
     "parts": {
      "liq": 16.3,
      "age": 100,
      "volLvl": 47.6,
      "volStab": 67,
-     "er": 78,
-     "dd": 24.1,
+     "er": 74,
+     "dd": 24.9,
      "fund": 83.6
     }
    }
@@ -4028,40 +4028,40 @@
    }
   },
   "PEPE": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 152376859,
-    "medRange": 8.1,
-    "er": 0.009,
+    "medVol": 143737251,
+    "medRange": 8.05,
+    "er": 0.005,
     "maxDD": 49.4,
     "fundMeanAbs": 0.0182,
     "parts": {
-     "liq": 89.4,
+     "liq": 88.6,
      "age": 100,
-     "volLvl": 41.5,
-     "volStab": 65,
-     "er": 97.9,
+     "volLvl": 42,
+     "volStab": 64.9,
+     "er": 98.8,
      "dd": 43.1,
-     "fund": 59.4
+     "fund": 59.5
     }
    }
   },
   "DOS": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 128,
     "medVol": 1146100,
-    "medRange": 9.75,
-    "er": 0.148,
+    "medRange": 9.74,
+    "er": 0.162,
     "maxDD": 89.5,
     "fundMeanAbs": null,
     "parts": {
      "liq": 18.6,
-     "age": 71.1,
+     "age": 71.2,
      "volLvl": 27,
-     "volStab": 56.4,
-     "er": 64.4,
+     "volStab": 57.2,
+     "er": 61.1,
      "dd": 0,
      "fund": 50
     }
@@ -4088,61 +4088,61 @@
    }
   },
   "GLM": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 151742,
-    "medRange": 5.38,
-    "er": 0.12,
+    "medVol": 156632,
+    "medRange": 5.34,
+    "er": 0.137,
     "maxDD": 48.7,
-    "fundMeanAbs": 0.0183,
+    "fundMeanAbs": 0.0185,
     "parts": {
      "liq": 0,
      "age": 100,
-     "volLvl": 79.4,
-     "volStab": 69.3,
-     "er": 71.3,
+     "volLvl": 80,
+     "volStab": 69.1,
+     "er": 67.2,
      "dd": 44,
-     "fund": 54.5
+     "fund": 54.1
     }
    }
   },
   "ACH": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 136004,
+    "medVol": 130909,
     "medRange": 5.79,
-    "er": 0.155,
-    "maxDD": 56.2,
-    "fundMeanAbs": 0.0073,
+    "er": 0.172,
+    "maxDD": 56.5,
+    "fundMeanAbs": 0.0075,
     "parts": {
      "liq": 0,
      "age": 100,
      "volLvl": 72.8,
-     "volStab": 58.1,
-     "er": 62.7,
-     "dd": 35.3,
-     "fund": 86.6
+     "volStab": 57.7,
+     "er": 58.8,
+     "dd": 35.1,
+     "fund": 86.2
     }
    }
   },
   "PLUME": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 658848,
-    "medRange": 8.33,
-    "er": 0.077,
-    "maxDD": 63.5,
+    "medVol": 656730,
+    "medRange": 8.06,
+    "er": 0.096,
+    "maxDD": 64.7,
     "fundMeanAbs": 0.0052,
     "parts": {
      "liq": 10.6,
      "age": 100,
-     "volLvl": 39.1,
-     "volStab": 66.8,
-     "er": 81.6,
-     "dd": 27,
+     "volLvl": 41.9,
+     "volStab": 65.7,
+     "er": 76.9,
+     "dd": 25.6,
      "fund": 90.4
     }
    }
@@ -4188,102 +4188,102 @@
    }
   },
   "BLUR": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 2922400,
     "medRange": 8.34,
-    "er": 0.265,
-    "maxDD": 87.5,
-    "fundMeanAbs": 0.0456,
+    "er": 0.286,
+    "maxDD": 87.9,
+    "fundMeanAbs": null,
     "parts": {
      "liq": 32.2,
      "age": 100,
      "volLvl": 39,
-     "volStab": 63.3,
-     "er": 36.5,
+     "volStab": 63.4,
+     "er": 31.4,
      "dd": 0,
-     "fund": 0
+     "fund": 50
     }
    }
   },
   "SENT": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 2028176,
-    "medRange": 8.95,
-    "er": 0.076,
+    "medRange": 8.98,
+    "er": 0.082,
     "maxDD": 37.5,
     "fundMeanAbs": 0.0047,
     "parts": {
      "liq": 26.9,
      "age": 100,
-     "volLvl": 33.2,
-     "volStab": 68.7,
-     "er": 81.6,
+     "volLvl": 32.9,
+     "volStab": 68.9,
+     "er": 80.3,
      "dd": 56.8,
      "fund": 91.4
     }
    }
   },
   "ALLO": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 3612980,
     "medRange": 7.86,
-    "er": 0.083,
+    "er": 0.089,
     "maxDD": 82.5,
-    "fundMeanAbs": 0.0095,
+    "fundMeanAbs": 0.0098,
     "parts": {
      "liq": 35.3,
      "age": 100,
      "volLvl": 44.1,
      "volStab": 64.6,
-     "er": 80.2,
+     "er": 78.6,
      "dd": 5.1,
-     "fund": 81.4
+     "fund": 80.9
     }
    }
   },
   "YGG": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 661550,
-    "medRange": 6.68,
-    "er": 0.048,
+    "medRange": 6.57,
+    "er": 0.079,
     "maxDD": 42.7,
     "fundMeanAbs": 0.0066,
     "parts": {
      "liq": 10.7,
      "age": 100,
-     "volLvl": 59.3,
-     "volStab": 69.2,
-     "er": 88.5,
+     "volLvl": 60.8,
+     "volStab": 70.7,
+     "er": 81.1,
      "dd": 50.9,
-     "fund": 87.8
+     "fund": 87.9
     }
    }
   },
   "METIS": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 197169,
-    "medRange": 7.58,
-    "er": 0.111,
-    "maxDD": 61.7,
-    "fundMeanAbs": 0.0125,
+    "medVol": 197638,
+    "medRange": 7.38,
+    "er": 0.144,
+    "maxDD": 63.7,
+    "fundMeanAbs": 0.0127,
     "parts": {
      "liq": 0,
      "age": 100,
-     "volLvl": 47.4,
-     "volStab": 65.3,
-     "er": 73.3,
-     "dd": 29.1,
-     "fund": 69.9
+     "volLvl": 49.9,
+     "volStab": 64.4,
+     "er": 65.6,
+     "dd": 26.7,
+     "fund": 69.6
     }
    }
   },
@@ -4328,20 +4328,20 @@
    }
   },
   "AVNT": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 361411,
-    "medRange": 7.29,
-    "er": 0.12,
+    "medRange": 7.19,
+    "er": 0.14,
     "maxDD": 68.8,
     "fundMeanAbs": 0.0061,
     "parts": {
      "liq": 1.9,
      "age": 100,
-     "volLvl": 51,
-     "volStab": 70.3,
-     "er": 71.2,
+     "volLvl": 52.3,
+     "volStab": 69.9,
+     "er": 66.4,
      "dd": 20.9,
      "fund": 88.8
     }
@@ -4368,12 +4368,12 @@
    }
   },
   "AGLD": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 408969,
     "medRange": 6.13,
-    "er": 0.152,
+    "er": 0.163,
     "maxDD": 59.9,
     "fundMeanAbs": 0.0067,
     "parts": {
@@ -4381,47 +4381,47 @@
      "age": 100,
      "volLvl": 67.6,
      "volStab": 69.9,
-     "er": 63.5,
+     "er": 60.8,
      "dd": 31.1,
-     "fund": 87.6
+     "fund": 87.8
     }
    }
   },
   "ONT": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 335691,
-    "medRange": 5.13,
-    "er": 0.168,
+    "medVol": 368688,
+    "medRange": 5.15,
+    "er": 0.187,
     "maxDD": 59.2,
     "fundMeanAbs": 0.0086,
     "parts": {
-     "liq": 0.9,
+     "liq": 2.2,
      "age": 100,
-     "volLvl": 83.4,
-     "volStab": 65.5,
-     "er": 59.7,
+     "volLvl": 83,
+     "volStab": 65.6,
+     "er": 55.2,
      "dd": 31.9,
      "fund": 83
     }
    }
   },
   "ALGO": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 5179452,
-    "medRange": 7.41,
-    "er": 0.032,
+    "medVol": 7902602,
+    "medRange": 7.55,
+    "er": 0.001,
     "maxDD": 45.4,
     "fundMeanAbs": 0.0178,
     "parts": {
-     "liq": 40.5,
+     "liq": 46.6,
      "age": 100,
-     "volLvl": 49.5,
+     "volLvl": 47.8,
      "volStab": 68.7,
-     "er": 92.3,
+     "er": 99.7,
      "dd": 47.8,
      "fund": 60.3
     }
@@ -4448,22 +4448,22 @@
    }
   },
   "TRUMP": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 58704727,
+    "medVol": 68307770,
     "medRange": 7.65,
-    "er": 0.182,
+    "er": 0.201,
     "maxDD": 75.1,
-    "fundMeanAbs": 0.0209,
+    "fundMeanAbs": 0.0203,
     "parts": {
-     "liq": 75.6,
+     "liq": 77.8,
      "age": 100,
      "volLvl": 46.6,
-     "volStab": 57.6,
-     "er": 56.2,
+     "volStab": 56.1,
+     "er": 51.8,
      "dd": 13.7,
-     "fund": 55.7
+     "fund": 56.7
     }
    }
   },
@@ -4508,40 +4508,40 @@
    }
   },
   "BONK": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 1591383,
-    "medRange": 7.02,
-    "er": 0.064,
+    "medRange": 6.98,
+    "er": 0.093,
     "maxDD": 67,
     "fundMeanAbs": 0.0176,
     "parts": {
      "liq": 23.4,
      "age": 100,
-     "volLvl": 54.6,
-     "volStab": 64.8,
-     "er": 84.5,
+     "volLvl": 55.1,
+     "volStab": 65.1,
+     "er": 77.8,
      "dd": 22.9,
      "fund": 65.4
     }
    }
   },
   "UB": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 232,
-    "medVol": 1410052,
+    "medVol": 1421036,
     "medRange": 6.93,
-    "er": 0.138,
+    "er": 0.158,
     "maxDD": 63.3,
     "fundMeanAbs": 0.0052,
     "parts": {
-     "liq": 21.6,
+     "liq": 21.8,
      "age": 100,
      "volLvl": 55.8,
-     "volStab": 65.8,
-     "er": 66.8,
+     "volStab": 65.5,
+     "er": 62.1,
      "dd": 27.2,
      "fund": 90.6
     }
@@ -4568,62 +4568,62 @@
    }
   },
   "PROS": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 232,
     "medVol": 1453023,
     "medRange": 8.96,
-    "er": 0.052,
+    "er": 0.05,
     "maxDD": 45.9,
     "fundMeanAbs": 0.0051,
     "parts": {
      "liq": 22.1,
      "age": 100,
      "volLvl": 33.2,
-     "volStab": 64.3,
-     "er": 87.6,
+     "volStab": 65.2,
+     "er": 88.1,
      "dd": 47.2,
      "fund": 90.7
     }
    }
   },
   "OFC": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 251,
-    "medVol": 364507,
-    "medRange": 9.76,
-    "er": 0.219,
+    "medVol": 348255,
+    "medRange": 9.68,
+    "er": 0.225,
     "maxDD": 93.6,
     "fundMeanAbs": 0.0082,
     "parts": {
-     "liq": 2.1,
+     "liq": 1.4,
      "age": 100,
-     "volLvl": 26.9,
-     "volStab": 68.5,
-     "er": 47.4,
+     "volLvl": 27.4,
+     "volStab": 68.3,
+     "er": 46,
      "dd": 0,
      "fund": 83.8
     }
    }
   },
   "SATS": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 395001,
     "medRange": 5.85,
-    "er": 0.14,
+    "er": 0.17,
     "maxDD": 58.5,
-    "fundMeanAbs": 0.0118,
+    "fundMeanAbs": 0.0122,
     "parts": {
      "liq": 3.2,
      "age": 100,
      "volLvl": 71.9,
      "volStab": 60.7,
-     "er": 66.3,
+     "er": 59.1,
      "dd": 32.7,
-     "fund": 75.9
+     "fund": 75.3
     }
    }
   },
@@ -4648,20 +4648,20 @@
    }
   },
   "QTUM": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 182471,
-    "medRange": 5.07,
-    "er": 0.151,
+    "medRange": 5.08,
+    "er": 0.173,
     "maxDD": 50.8,
     "fundMeanAbs": 0.0491,
     "parts": {
      "liq": 0,
      "age": 100,
-     "volLvl": 84.2,
-     "volStab": 65.8,
-     "er": 63.9,
+     "volLvl": 84,
+     "volStab": 65.9,
+     "er": 58.5,
      "dd": 41.6,
      "fund": 0
     }
@@ -4708,22 +4708,22 @@
    }
   },
   "SOL": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 727374929,
+    "medVol": 718747497,
     "medRange": 4.72,
-    "er": 0.183,
-    "maxDD": 55.6,
-    "fundMeanAbs": 0.0058,
+    "er": 0.211,
+    "maxDD": 56,
+    "fundMeanAbs": 0.0057,
     "parts": {
      "liq": 100,
      "age": 100,
      "volLvl": 89.5,
      "volStab": 63.4,
-     "er": 56.2,
-     "dd": 36.1,
-     "fund": 89.4
+     "er": 49.5,
+     "dd": 35.6,
+     "fund": 89.5
     }
    }
   },
@@ -4788,20 +4788,20 @@
    }
   },
   "DOOD": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 1829197,
+    "medVol": 1760501,
     "medRange": 7.83,
-    "er": 0.058,
+    "er": 0.069,
     "maxDD": 66.3,
     "fundMeanAbs": 0.0063,
     "parts": {
-     "liq": 25.4,
+     "liq": 24.9,
      "age": 100,
      "volLvl": 44.5,
      "volStab": 57.4,
-     "er": 86.2,
+     "er": 83.5,
      "dd": 23.7,
      "fund": 86.1
     }
@@ -4868,62 +4868,62 @@
    }
   },
   "AKE": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 91,
-    "medVol": 34403849,
-    "medRange": 29.34,
-    "er": 0.13,
+    "medVol": 33392820,
+    "medRange": 27.17,
+    "er": 0.104,
     "maxDD": 99.3,
     "fundMeanAbs": 0.0073,
     "parts": {
-     "liq": 67.9,
-     "age": 50.6,
-     "volLvl": 0.4,
-     "volStab": 46.8,
-     "er": 68.7,
+     "liq": 67.5,
+     "age": 50.8,
+     "volLvl": 0.5,
+     "volStab": 42.7,
+     "er": 75.1,
      "dd": 0,
      "fund": 85.4
     }
    }
   },
   "XDP": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 79,
-    "medVol": 1428668,
-    "medRange": 8.07,
-    "er": 0.179,
+    "medVol": 1502526,
+    "medRange": 8.27,
+    "er": 0.173,
     "maxDD": 61.2,
-    "fundMeanAbs": 0.0073,
+    "fundMeanAbs": 0.0079,
     "parts": {
-     "liq": 21.8,
-     "age": 43.8,
-     "volLvl": 41.8,
-     "volStab": 54.2,
-     "er": 57,
+     "liq": 22.6,
+     "age": 44,
+     "volLvl": 39.7,
+     "volStab": 55.7,
+     "er": 58.6,
      "dd": 29.7,
-     "fund": 86.6
+     "fund": 85.4
     }
    }
   },
   "KSM": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 286552,
     "medRange": 6.1,
-    "er": 0.149,
+    "er": 0.237,
     "maxDD": 65.3,
-    "fundMeanAbs": 0.016,
+    "fundMeanAbs": 0.017,
     "parts": {
      "liq": 0,
      "age": 100,
      "volLvl": 68,
-     "volStab": 69.4,
-     "er": 64.4,
+     "volStab": 69.7,
+     "er": 43.1,
      "dd": 24.9,
-     "fund": 68.2
+     "fund": 65.3
     }
    }
   },
@@ -4948,82 +4948,82 @@
    }
   },
   "UMA": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 124271,
+    "medVol": 132706,
     "medRange": 5.87,
-    "er": 0.143,
+    "er": 0.175,
     "maxDD": 61.6,
-    "fundMeanAbs": 0.0748,
+    "fundMeanAbs": 0.0754,
     "parts": {
      "liq": 0,
      "age": 100,
      "volLvl": 71.6,
      "volStab": 64.9,
-     "er": 65.8,
+     "er": 57.9,
      "dd": 29.1,
      "fund": 0
     }
    }
   },
   "AEON": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 142,
     "medVol": 1442912,
     "medRange": 11.44,
-    "er": 0.223,
+    "er": 0.231,
     "maxDD": 90.2,
-    "fundMeanAbs": 0.005,
+    "fundMeanAbs": 0.0051,
     "parts": {
      "liq": 22,
-     "age": 78.9,
+     "age": 79,
      "volLvl": 17.3,
-     "volStab": 67.3,
-     "er": 46.4,
+     "volStab": 68.2,
+     "er": 44.7,
      "dd": 0,
-     "fund": 90.8
+     "fund": 90.7
     }
    }
   },
   "NES": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 175,
-    "medVol": 7116165,
-    "medRange": 11.1,
-    "er": 0.063,
-    "maxDD": 77,
-    "fundMeanAbs": 0.3295,
+    "medVol": 6616748,
+    "medRange": 11.16,
+    "er": 0.075,
+    "maxDD": 82.6,
+    "fundMeanAbs": 0.3592,
     "parts": {
-     "liq": 45.1,
-     "age": 97.2,
-     "volLvl": 18.9,
-     "volStab": 15.7,
-     "er": 84.9,
-     "dd": 11.4,
+     "liq": 44,
+     "age": 97.3,
+     "volLvl": 18.6,
+     "volStab": 8.8,
+     "er": 82.1,
+     "dd": 5,
      "fund": 0
     }
    }
   },
   "JUP": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 5585220,
-    "medRange": 7.89,
-    "er": 0.027,
+    "medVol": 5224617,
+    "medRange": 7.85,
+    "er": 0.044,
     "maxDD": 54.5,
-    "fundMeanAbs": 0.0076,
+    "fundMeanAbs": 0.0075,
     "parts": {
-     "liq": 41.6,
+     "liq": 40.6,
      "age": 100,
-     "volLvl": 43.8,
-     "volStab": 62.4,
-     "er": 93.6,
+     "volLvl": 44.3,
+     "volStab": 60.7,
+     "er": 89.4,
      "dd": 37.3,
-     "fund": 86.1
+     "fund": 86.2
     }
    }
   },
@@ -5068,22 +5068,22 @@
    }
   },
   "ORDI": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 2954950,
-    "medRange": 6.63,
-    "er": 0.158,
-    "maxDD": 60.3,
-    "fundMeanAbs": 0.0061,
+    "medVol": 2646723,
+    "medRange": 6.4,
+    "er": 0.19,
+    "maxDD": 60.9,
+    "fundMeanAbs": null,
     "parts": {
-     "liq": 32.4,
+     "liq": 30.8,
      "age": 100,
-     "volLvl": 60.1,
-     "volStab": 66.1,
-     "er": 62.2,
-     "dd": 30.7,
-     "fund": 88.9
+     "volLvl": 63.4,
+     "volStab": 64.3,
+     "er": 54.5,
+     "dd": 30,
+     "fund": 50
     }
    }
   },
@@ -5108,82 +5108,82 @@
    }
   },
   "MUBARAK": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 2381158,
-    "medRange": 9.03,
-    "er": 0.01,
+    "medRange": 9.38,
+    "er": 0.018,
     "maxDD": 74.5,
-    "fundMeanAbs": 0.0112,
+    "fundMeanAbs": 0.0111,
     "parts": {
      "liq": 29.2,
      "age": 100,
-     "volLvl": 32.6,
-     "volStab": 58.2,
-     "er": 97.7,
+     "volLvl": 29.7,
+     "volStab": 59.8,
+     "er": 95.7,
      "dd": 14.3,
-     "fund": 73.4
+     "fund": 74.8
     }
    }
   },
   "VIRTUAL": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 1995599,
-    "medRange": 6.88,
-    "er": 0.191,
+    "medRange": 6.72,
+    "er": 0.216,
     "maxDD": 71.1,
-    "fundMeanAbs": 0.0041,
+    "fundMeanAbs": 0.004,
     "parts": {
      "liq": 26.7,
      "age": 100,
-     "volLvl": 56.6,
-     "volStab": 67.1,
-     "er": 54.1,
+     "volLvl": 58.8,
+     "volStab": 66.3,
+     "er": 48.1,
      "dd": 18.2,
-     "fund": 92.5
+     "fund": 92.7
     }
    }
   },
   "ONDO": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 11810834,
-    "medRange": 7.5,
-    "er": 0.091,
-    "maxDD": 63.2,
-    "fundMeanAbs": null,
+    "medVol": 11436486,
+    "medRange": 7.47,
+    "er": 0.131,
+    "maxDD": 64.1,
+    "fundMeanAbs": 0.0067,
     "parts": {
-     "liq": 52.4,
+     "liq": 51.9,
      "age": 100,
-     "volLvl": 48.4,
-     "volStab": 60.3,
-     "er": 78.1,
-     "dd": 27.3,
-     "fund": 50
+     "volLvl": 48.7,
+     "volStab": 61.3,
+     "er": 68.5,
+     "dd": 26.3,
+     "fund": 87.6
     }
    }
   },
   "LTC": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 25805849,
+    "medVol": 28234762,
     "medRange": 5.16,
-    "er": 0.074,
+    "er": 0.09,
     "maxDD": 57.4,
-    "fundMeanAbs": 0.0048,
+    "fundMeanAbs": 0.0049,
     "parts": {
-     "liq": 63.7,
+     "liq": 65,
      "age": 100,
      "volLvl": 82.9,
-     "volStab": 66.3,
-     "er": 82.2,
+     "volStab": 62.6,
+     "er": 78.4,
      "dd": 34,
-     "fund": 91.1
+     "fund": 91
     }
    }
   },
@@ -5208,42 +5208,42 @@
    }
   },
   "ASTER": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 5260858,
+    "medVol": 4920075,
     "medRange": 4.79,
-    "er": 0.197,
+    "er": 0.253,
     "maxDD": 54.4,
     "fundMeanAbs": 0.0035,
     "parts": {
-     "liq": 40.7,
+     "liq": 39.7,
      "age": 100,
      "volLvl": 88.4,
      "volStab": 63.7,
-     "er": 52.6,
+     "er": 39.3,
      "dd": 37.4,
      "fund": 93.5
     }
    }
   },
   "IOST": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 924667,
+    "medVol": 901506,
     "medRange": 6.08,
-    "er": 0.102,
+    "er": 0.091,
     "maxDD": 74.5,
-    "fundMeanAbs": 0.0135,
+    "fundMeanAbs": 0.0127,
     "parts": {
-     "liq": 15.5,
+     "liq": 15.2,
      "age": 100,
      "volLvl": 68.4,
-     "volStab": 59,
-     "er": 75.6,
+     "volStab": 63.1,
+     "er": 78.3,
      "dd": 14.3,
-     "fund": 69.3
+     "fund": 71.9
     }
    }
   },
@@ -5288,22 +5288,22 @@
    }
   },
   "MON": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 6505899,
-    "medRange": 9.22,
-    "er": 0.178,
+    "medVol": 6506458,
+    "medRange": 9.26,
+    "er": 0.194,
     "maxDD": 82.2,
-    "fundMeanAbs": 0.0049,
+    "fundMeanAbs": 0.0051,
     "parts": {
      "liq": 43.8,
      "age": 100,
-     "volLvl": 30.9,
-     "volStab": 64.5,
-     "er": 57.2,
+     "volLvl": 30.6,
+     "volStab": 65.3,
+     "er": 53.5,
      "dd": 5.5,
-     "fund": 90.9
+     "fund": 90.7
     }
    }
   },
@@ -5328,20 +5328,20 @@
    }
   },
   "KAITO": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 2789951,
-    "medRange": 6.99,
-    "er": 0.214,
-    "maxDD": 92,
-    "fundMeanAbs": 0.0067,
+    "medRange": 7.07,
+    "er": 0.238,
+    "maxDD": 92.2,
+    "fundMeanAbs": 0.0066,
     "parts": {
      "liq": 31.5,
      "age": 100,
-     "volLvl": 55.1,
-     "volStab": 63.5,
-     "er": 48.6,
+     "volLvl": 53.9,
+     "volStab": 64,
+     "er": 42.9,
      "dd": 0,
      "fund": 87.8
     }
@@ -5388,22 +5388,22 @@
    }
   },
   "RLS": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 473340,
-    "medRange": 9.67,
-    "er": 0.19,
+    "medVol": 489883,
+    "medRange": 10.02,
+    "er": 0.178,
     "maxDD": 73.4,
-    "fundMeanAbs": 0.0165,
+    "fundMeanAbs": 0.0154,
     "parts": {
-     "liq": 5.8,
+     "liq": 6.3,
      "age": 100,
-     "volLvl": 27.5,
-     "volStab": 68.4,
-     "er": 54.5,
+     "volLvl": 25.1,
+     "volStab": 67.2,
+     "er": 57.2,
      "dd": 15.6,
-     "fund": 61.3
+     "fund": 64.5
     }
    }
   },
@@ -5428,12 +5428,12 @@
    }
   },
   "LIGHT": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 630145,
     "medRange": 8.73,
-    "er": 0.067,
+    "er": 0.07,
     "maxDD": 38,
     "fundMeanAbs": null,
     "parts": {
@@ -5441,49 +5441,49 @@
      "age": 100,
      "volLvl": 35.2,
      "volStab": 54.6,
-     "er": 83.9,
+     "er": 83.3,
      "dd": 56.3,
      "fund": 50
     }
    }
   },
   "LAB": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 3738400,
-    "medRange": 10.83,
-    "er": 0.134,
+    "medRange": 10.79,
+    "er": 0.154,
     "maxDD": 99.9,
-    "fundMeanAbs": null,
+    "fundMeanAbs": 0.0065,
     "parts": {
      "liq": 35.8,
      "age": 100,
-     "volLvl": 20.3,
-     "volStab": 59.3,
-     "er": 67.8,
+     "volLvl": 20.5,
+     "volStab": 60.8,
+     "er": 63,
      "dd": 0,
-     "fund": 50
+     "fund": 88.1
     }
    }
   },
   "FIL": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 28775191,
-    "medRange": 7.98,
-    "er": 0.124,
+    "medVol": 28141245,
+    "medRange": 7.95,
+    "er": 0.14,
     "maxDD": 69,
     "fundMeanAbs": 0.0045,
     "parts": {
-     "liq": 65.3,
+     "liq": 65,
      "age": 100,
-     "volLvl": 42.7,
-     "volStab": 64.1,
-     "er": 70.2,
+     "volLvl": 43.1,
+     "volStab": 63.9,
+     "er": 66.4,
      "dd": 20.7,
-     "fund": 91.7
+     "fund": 91.8
     }
    }
   },
@@ -5508,61 +5508,61 @@
    }
   },
   "0G": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 814929,
+    "medVol": 707755,
     "medRange": 8.09,
-    "er": 0.138,
+    "er": 0.173,
     "maxDD": 80.5,
     "fundMeanAbs": 0.0074,
     "parts": {
-     "liq": 13.7,
+     "liq": 11.7,
      "age": 100,
      "volLvl": 41.6,
-     "volStab": 59.1,
-     "er": 67,
+     "volStab": 62,
+     "er": 58.6,
      "dd": 7.4,
      "fund": 86.4
     }
    }
   },
   "GRASS": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 3495203,
+    "medVol": 3417147,
     "medRange": 10.94,
-    "er": 0.006,
+    "er": 0.021,
     "maxDD": 66.4,
     "fundMeanAbs": 0.0046,
     "parts": {
-     "liq": 34.8,
+     "liq": 34.5,
      "age": 100,
      "volLvl": 19.7,
      "volStab": 64.4,
-     "er": 98.7,
+     "er": 95,
      "dd": 23.6,
      "fund": 91.6
     }
    }
   },
   "KMNO": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 303816,
     "medRange": 7,
-    "er": 0.059,
-    "maxDD": 64.3,
+    "er": 0.098,
+    "maxDD": 66.3,
     "fundMeanAbs": 0.008,
     "parts": {
      "liq": 0,
      "age": 100,
      "volLvl": 54.8,
-     "volStab": 59.7,
-     "er": 85.9,
-     "dd": 26.1,
+     "volStab": 60.4,
+     "er": 76.4,
+     "dd": 23.7,
      "fund": 84.2
     }
    }
@@ -5608,42 +5608,42 @@
    }
   },
   "ONE": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 3013200,
-    "medRange": 10.38,
-    "er": 0.01,
+    "medVol": 2920374,
+    "medRange": 9.89,
+    "er": 0.033,
     "maxDD": 86.5,
-    "fundMeanAbs": 0.0189,
+    "fundMeanAbs": 0.0186,
     "parts": {
-     "liq": 32.6,
+     "liq": 32.2,
      "age": 100,
-     "volLvl": 22.8,
-     "volStab": 31.7,
-     "er": 97.7,
+     "volLvl": 25.9,
+     "volStab": 34.4,
+     "er": 92.1,
      "dd": 0.5,
-     "fund": 48.6
+     "fund": 49.1
     }
    }
   },
   "ESP": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 1015610,
     "medRange": 7.12,
-    "er": 0.001,
+    "er": 0.018,
     "maxDD": 46.6,
-    "fundMeanAbs": 0.0346,
+    "fundMeanAbs": 0.0305,
     "parts": {
      "liq": 16.9,
      "age": 100,
      "volLvl": 53.2,
      "volStab": 67.1,
-     "er": 99.6,
+     "er": 95.7,
      "dd": 46.4,
-     "fund": 7.7
+     "fund": 17.6
     }
    }
   },
@@ -5688,22 +5688,22 @@
    }
   },
   "SSV": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 610373,
+    "medVol": 658309,
     "medRange": 6.53,
-    "er": 0.134,
+    "er": 0.145,
     "maxDD": 53.2,
-    "fundMeanAbs": 0.0165,
+    "fundMeanAbs": null,
     "parts": {
-     "liq": 9.5,
+     "liq": 10.6,
      "age": 100,
      "volLvl": 61.4,
      "volStab": 58.6,
-     "er": 67.9,
+     "er": 65.2,
      "dd": 38.8,
-     "fund": 63.7
+     "fund": 50
     }
    }
   },
@@ -5768,22 +5768,22 @@
    }
   },
   "MET": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 1368502,
-    "medRange": 9.58,
-    "er": 0.033,
+    "medRange": 9.55,
+    "er": 0.055,
     "maxDD": 70.6,
     "fundMeanAbs": 0.0107,
     "parts": {
      "liq": 21.2,
      "age": 100,
-     "volLvl": 28.2,
-     "volStab": 68.9,
-     "er": 92.1,
+     "volLvl": 28.4,
+     "volStab": 68.8,
+     "er": 86.8,
      "dd": 18.8,
-     "fund": 78
+     "fund": 78.1
     }
    }
   },
@@ -5808,20 +5808,20 @@
    }
   },
   "CASHCAT": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
-    "days": 104,
-    "medVol": 6605538,
-    "medRange": 14.85,
-    "er": 0.172,
+    "days": 105,
+    "medVol": 6484804,
+    "medRange": 14.58,
+    "er": 0.265,
     "maxDD": 87,
     "fundMeanAbs": 0.0063,
     "parts": {
-     "liq": 44,
-     "age": 57.8,
-     "volLvl": 7.4,
-     "volStab": 72.7,
-     "er": 58.8,
+     "liq": 43.7,
+     "age": 58.1,
+     "volLvl": 7.8,
+     "volStab": 70.2,
+     "er": 36.3,
      "dd": 0,
      "fund": 87.2
     }
@@ -5848,22 +5848,22 @@
    }
   },
   "POPCAT": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 243649,
     "medRange": 7.35,
-    "er": 0.142,
+    "er": 0.167,
     "maxDD": 65.2,
-    "fundMeanAbs": 0.0116,
+    "fundMeanAbs": 0.0117,
     "parts": {
      "liq": 0,
      "age": 100,
      "volLvl": 50.2,
      "volStab": 67.2,
-     "er": 66,
+     "er": 59.9,
      "dd": 25,
-     "fund": 71.6
+     "fund": 71.4
     }
    }
   },
@@ -5888,42 +5888,42 @@
    }
   },
   "FLOW": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 461011,
-    "medRange": 6.49,
-    "er": 0.183,
+    "medVol": 486160,
+    "medRange": 6.5,
+    "er": 0.209,
     "maxDD": 70.5,
-    "fundMeanAbs": 0.0248,
+    "fundMeanAbs": null,
     "parts": {
-     "liq": 5.5,
+     "liq": 6.2,
      "age": 100,
-     "volLvl": 62,
-     "volStab": 64.6,
-     "er": 56.1,
+     "volLvl": 61.9,
+     "volStab": 64.7,
+     "er": 49.8,
      "dd": 18.9,
-     "fund": 37.8
+     "fund": 50
     }
    }
   },
   "S": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 720122,
-    "medRange": 7.86,
-    "er": 0.008,
+    "medRange": 7.92,
+    "er": 0.02,
     "maxDD": 62.5,
-    "fundMeanAbs": 0.0144,
+    "fundMeanAbs": 0.0146,
     "parts": {
      "liq": 11.9,
      "age": 100,
-     "volLvl": 44.1,
-     "volStab": 58.9,
-     "er": 98.1,
+     "volLvl": 43.4,
+     "volStab": 57.9,
+     "er": 95.3,
      "dd": 28.1,
-     "fund": 73.5
+     "fund": 73.3
     }
    }
   },
@@ -5948,42 +5948,42 @@
    }
   },
   "CNPY": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 100,
     "medVol": 1367562,
     "medRange": 13.53,
-    "er": 0.265,
+    "er": 0.275,
     "maxDD": 92.1,
     "fundMeanAbs": 0.0272,
     "parts": {
      "liq": 21.2,
-     "age": 55.5,
+     "age": 55.7,
      "volLvl": 10.2,
      "volStab": 75.4,
-     "er": 36.5,
+     "er": 33.9,
      "dd": 0,
      "fund": 36.9
     }
    }
   },
   "SLX": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 198,
-    "medVol": 1596161,
+    "medVol": 1559510,
     "medRange": 7.23,
-    "er": 0.254,
+    "er": 0.277,
     "maxDD": 96.6,
-    "fundMeanAbs": 0.0059,
+    "fundMeanAbs": null,
     "parts": {
-     "liq": 23.4,
+     "liq": 23.1,
      "age": 100,
      "volLvl": 51.8,
      "volStab": 56.4,
-     "er": 38.9,
+     "er": 33.5,
      "dd": 0,
-     "fund": 89.2
+     "fund": 50
     }
    }
   },
@@ -6008,140 +6008,140 @@
    }
   },
   "APR": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 2342203,
+    "medVol": 1923371,
     "medRange": 12.4,
-    "er": 0.342,
+    "er": 0.368,
     "maxDD": 96.6,
-    "fundMeanAbs": 0.0146,
+    "fundMeanAbs": 0.0151,
     "parts": {
-     "liq": 29,
+     "liq": 26.1,
      "age": 100,
      "volLvl": 13.5,
-     "volStab": 51.8,
-     "er": 18,
+     "volStab": 50.7,
+     "er": 11.6,
      "dd": 0,
-     "fund": 69.7
+     "fund": 68.7
     }
    }
   },
   "ZORA": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 327566,
+    "medVol": 341181,
     "medRange": 6.89,
-    "er": 0.203,
+    "er": 0.228,
     "maxDD": 68.7,
     "fundMeanAbs": 0.0076,
     "parts": {
-     "liq": 0.5,
+     "liq": 1.1,
      "age": 100,
      "volLvl": 56.3,
      "volStab": 73.4,
-     "er": 51.2,
+     "er": 45.3,
      "dd": 21,
      "fund": 84.9
     }
    }
   },
   "BAT": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 1590279,
+    "medVol": 1523710,
     "medRange": 8.43,
-    "er": 0.023,
+    "er": 0.029,
     "maxDD": 74.1,
-    "fundMeanAbs": 0.0135,
+    "fundMeanAbs": null,
     "parts": {
-     "liq": 23.4,
+     "liq": 22.8,
      "age": 100,
      "volLvl": 38.1,
      "volStab": 55.7,
-     "er": 94.5,
+     "er": 93.1,
      "dd": 14.8,
-     "fund": 72.9
+     "fund": 50
     }
    }
   },
   "HYPE": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 186278164,
     "medRange": 5.68,
-    "er": 0.08,
+    "er": 0.1,
     "maxDD": 40.3,
     "fundMeanAbs": 0.0055,
     "parts": {
      "liq": 92.3,
      "age": 100,
      "volLvl": 74.7,
-     "volStab": 70.6,
-     "er": 80.7,
+     "volStab": 70.9,
+     "er": 76.1,
      "dd": 53.7,
-     "fund": 89.9
+     "fund": 90
     }
    }
   },
   "SOON": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 1781368,
     "medRange": 7.03,
-    "er": 0.041,
+    "er": 0.033,
     "maxDD": 59.5,
-    "fundMeanAbs": 0.013,
+    "fundMeanAbs": 0.0133,
     "parts": {
      "liq": 25,
      "age": 100,
      "volLvl": 54.5,
      "volStab": 63.3,
-     "er": 90.1,
+     "er": 92.1,
      "dd": 31.5,
-     "fund": 73.9
+     "fund": 73.1
     }
    }
   },
   "MMT": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 19818603,
-    "medRange": 7.86,
-    "er": 0.024,
+    "medRange": 7.85,
+    "er": 0.034,
     "maxDD": 67,
-    "fundMeanAbs": 0.0369,
+    "fundMeanAbs": 0.0323,
     "parts": {
      "liq": 59.9,
      "age": 100,
-     "volLvl": 44.1,
-     "volStab": 50.6,
-     "er": 94.2,
+     "volLvl": 44.2,
+     "volStab": 50.7,
+     "er": 92,
      "dd": 23,
-     "fund": 3.6
+     "fund": 14.4
     }
    }
   },
   "POL": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 1703006,
-    "medRange": 5.65,
-    "er": 0.135,
+    "medRange": 5.6,
+    "er": 0.167,
     "maxDD": 54,
-    "fundMeanAbs": 0.0085,
+    "fundMeanAbs": 0.0086,
     "parts": {
      "liq": 24.4,
      "age": 100,
-     "volLvl": 75.1,
-     "volStab": 64.6,
-     "er": 67.6,
+     "volLvl": 75.9,
+     "volStab": 63.9,
+     "er": 60,
      "dd": 37.9,
      "fund": 84.3
     }
@@ -6188,81 +6188,81 @@
    }
   },
   "PARTI": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 1455883,
+    "medVol": 1556236,
     "medRange": 8.72,
-    "er": 0.078,
+    "er": 0.069,
     "maxDD": 65.8,
     "fundMeanAbs": 0.0115,
     "parts": {
-     "liq": 22.1,
+     "liq": 23.1,
      "age": 100,
      "volLvl": 35.3,
-     "volStab": 61.1,
-     "er": 81.2,
+     "volStab": 58.6,
+     "er": 83.5,
      "dd": 24.3,
      "fund": 71.7
     }
    }
   },
   "NEAR": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 98920046,
     "medRange": 10.18,
-    "er": 0.01,
-    "maxDD": 60.8,
+    "er": 0.039,
+    "maxDD": 62.8,
     "fundMeanAbs": 0.0065,
     "parts": {
      "liq": 83.2,
      "age": 100,
      "volLvl": 24.1,
-     "volStab": 63.2,
-     "er": 97.6,
-     "dd": 30.1,
+     "volStab": 65.2,
+     "er": 90.5,
+     "dd": 27.7,
      "fund": 88.2
     }
    }
   },
   "ZETA": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 587683,
-    "medRange": 7.32,
-    "er": 0.043,
-    "maxDD": 67.7,
-    "fundMeanAbs": null,
+    "medVol": 633074,
+    "medRange": 7.39,
+    "er": 0.054,
+    "maxDD": 69.5,
+    "fundMeanAbs": 0.1369,
     "parts": {
-     "liq": 9,
+     "liq": 10,
      "age": 100,
-     "volLvl": 50.7,
-     "volStab": 67.3,
-     "er": 89.8,
-     "dd": 22.1,
-     "fund": 50
+     "volLvl": 49.7,
+     "volStab": 67.7,
+     "er": 87,
+     "dd": 20,
+     "fund": 0
     }
    }
   },
   "HBAR": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 5126220,
+    "medVol": 5708880,
     "medRange": 5.37,
-    "er": 0.111,
-    "maxDD": 64.6,
-    "fundMeanAbs": 0.0066,
+    "er": 0.138,
+    "maxDD": 64.9,
+    "fundMeanAbs": 0.0067,
     "parts": {
-     "liq": 40.3,
+     "liq": 41.9,
      "age": 100,
-     "volLvl": 79.5,
-     "volStab": 53.9,
-     "er": 73.3,
-     "dd": 25.7,
+     "volLvl": 79.6,
+     "volStab": 53.8,
+     "er": 66.8,
+     "dd": 25.4,
      "fund": 87.8
     }
    }
@@ -6288,102 +6288,102 @@
    }
   },
   "AXS": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 710279,
-    "medRange": 6.14,
-    "er": 0.147,
+    "medRange": 5.99,
+    "er": 0.169,
     "maxDD": 65.5,
-    "fundMeanAbs": 0.006,
+    "fundMeanAbs": 0.0059,
     "parts": {
      "liq": 11.7,
      "age": 100,
-     "volLvl": 67.4,
-     "volStab": 58.8,
-     "er": 64.6,
+     "volLvl": 69.7,
+     "volStab": 57.8,
+     "er": 59.5,
      "dd": 24.7,
-     "fund": 89
+     "fund": 89.2
     }
    }
   },
   "SPX": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 672725,
-    "medRange": 7.93,
-    "er": 0.154,
+    "medVol": 658079,
+    "medRange": 7.85,
+    "er": 0.169,
     "maxDD": 65.4,
     "fundMeanAbs": 0.0113,
     "parts": {
-     "liq": 10.9,
+     "liq": 10.6,
      "age": 100,
-     "volLvl": 43.3,
-     "volStab": 69.4,
-     "er": 63,
+     "volLvl": 44.3,
+     "volStab": 69.1,
+     "er": 59.4,
      "dd": 24.8,
      "fund": 78
     }
    }
   },
   "WIF": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 4052010,
+    "medVol": 4392420,
     "medRange": 6.74,
-    "er": 0.116,
+    "er": 0.127,
     "maxDD": 62.7,
     "fundMeanAbs": null,
     "parts": {
-     "liq": 36.9,
+     "liq": 38.1,
      "age": 100,
      "volLvl": 58.5,
      "volStab": 57.3,
-     "er": 72.1,
+     "er": 69.5,
      "dd": 28,
      "fund": 50
     }
    }
   },
   "RECALL": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 112551,
-    "medRange": 7.35,
-    "er": 0.211,
-    "maxDD": 70.9,
+    "medRange": 7.48,
+    "er": 0.221,
+    "maxDD": 71.3,
     "fundMeanAbs": 0.0064,
     "parts": {
      "liq": 0,
      "age": 100,
-     "volLvl": 50.3,
-     "volStab": 66.2,
-     "er": 49.4,
-     "dd": 18.5,
+     "volLvl": 48.6,
+     "volStab": 66.8,
+     "er": 47,
+     "dd": 18,
      "fund": 87.1
     }
    }
   },
   "SUSHI": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 532558,
     "medRange": 6.13,
-    "er": 0.131,
+    "er": 0.177,
     "maxDD": 60.4,
-    "fundMeanAbs": 0.0081,
+    "fundMeanAbs": 0.0082,
     "parts": {
      "liq": 7.5,
      "age": 100,
      "volLvl": 67.6,
-     "volStab": 58.7,
-     "er": 68.5,
+     "volStab": 61.1,
+     "er": 57.6,
      "dd": 30.5,
-     "fund": 85.1
+     "fund": 85
     }
    }
   },
@@ -6408,22 +6408,22 @@
    }
   },
   "DASH": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 3924691,
+    "medVol": 3849384,
     "medRange": 7.07,
-    "er": 0.17,
-    "maxDD": 63.4,
-    "fundMeanAbs": 0.0051,
+    "er": 0.219,
+    "maxDD": 64,
+    "fundMeanAbs": 0.0052,
     "parts": {
-     "liq": 36.5,
+     "liq": 36.2,
      "age": 100,
      "volLvl": 54,
      "volStab": 58.5,
-     "er": 59.3,
-     "dd": 27.1,
-     "fund": 90.6
+     "er": 47.4,
+     "dd": 26.4,
+     "fund": 90.5
     }
    }
   },
@@ -6448,12 +6448,12 @@
    }
   },
   "GPS": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 345399,
     "medRange": 6.36,
-    "er": 0.15,
+    "er": 0.158,
     "maxDD": 63.2,
     "fundMeanAbs": 0.005,
     "parts": {
@@ -6461,49 +6461,49 @@
      "age": 100,
      "volLvl": 64,
      "volStab": 71.4,
-     "er": 64.1,
+     "er": 62.2,
      "dd": 27.3,
      "fund": 90.8
     }
    }
   },
   "CRO": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 684250,
     "medRange": 5.16,
-    "er": 0.162,
+    "er": 0.2,
     "maxDD": 56.1,
     "fundMeanAbs": 0.0142,
     "parts": {
      "liq": 11.2,
      "age": 100,
      "volLvl": 82.9,
-     "volStab": 64.9,
-     "er": 61,
+     "volStab": 66.1,
+     "er": 52.1,
      "dd": 35.5,
      "fund": 71.5
     }
    }
   },
   "STRK": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 25021847,
-    "medRange": 10.55,
-    "er": 0.043,
+    "medVol": 34517958,
+    "medRange": 10.56,
+    "er": 0.03,
     "maxDD": 78.1,
-    "fundMeanAbs": 0.0256,
+    "fundMeanAbs": 0.0268,
     "parts": {
-     "liq": 63.3,
+     "liq": 67.9,
      "age": 100,
      "volLvl": 21.8,
-     "volStab": 43.2,
-     "er": 89.7,
+     "volStab": 43.3,
+     "er": 92.7,
      "dd": 10.2,
-     "fund": 41
+     "fund": 36.5
     }
    }
   },
@@ -6568,62 +6568,62 @@
    }
   },
   "WCT": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 260490,
+    "medVol": 259517,
     "medRange": 6.8,
-    "er": 0.121,
-    "maxDD": 56.3,
-    "fundMeanAbs": 0.0073,
+    "er": 0.15,
+    "maxDD": 55.3,
+    "fundMeanAbs": 0.0056,
     "parts": {
      "liq": 0,
      "age": 100,
      "volLvl": 57.6,
      "volStab": 70,
-     "er": 71,
-     "dd": 35.3,
-     "fund": 81.9
+     "er": 63.9,
+     "dd": 36.4,
+     "fund": 87.3
     }
    }
   },
   "AVAX": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 17393521,
-    "medRange": 6.09,
-    "er": 0.062,
+    "medVol": 15543707,
+    "medRange": 6.08,
+    "er": 0.076,
     "maxDD": 55.3,
     "fundMeanAbs": 0.0067,
     "parts": {
-     "liq": 58,
+     "liq": 56.4,
      "age": 100,
-     "volLvl": 68.1,
-     "volStab": 65.4,
-     "er": 85.2,
+     "volLvl": 68.4,
+     "volStab": 65.1,
+     "er": 81.7,
      "dd": 36.4,
      "fund": 87.7
     }
    }
   },
   "ACT": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 1627545,
+    "medVol": 2065361,
     "medRange": 7.81,
-    "er": 0.038,
+    "er": 0.047,
     "maxDD": 46.8,
     "fundMeanAbs": 0.0133,
     "parts": {
-     "liq": 23.7,
+     "liq": 27.2,
      "age": 100,
      "volLvl": 44.7,
-     "volStab": 63.1,
-     "er": 90.8,
+     "volStab": 61.5,
+     "er": 88.7,
      "dd": 46.1,
-     "fund": 68.4
+     "fund": 68.5
     }
    }
   },
@@ -6668,72 +6668,72 @@
    }
   },
   "AERO": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 2817939,
-    "medRange": 8.1,
-    "er": 0.082,
+    "medVol": 2666578,
+    "medRange": 7.98,
+    "er": 0.114,
     "maxDD": 70.6,
     "fundMeanAbs": 0.0052,
     "parts": {
-     "liq": 31.7,
+     "liq": 30.9,
      "age": 100,
-     "volLvl": 41.5,
-     "volStab": 70.8,
-     "er": 80.3,
+     "volLvl": 42.8,
+     "volStab": 73.8,
+     "er": 72.7,
      "dd": 18.8,
      "fund": 89.3
     }
    }
   },
   "STX": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 2120426,
+    "medVol": 2092506,
     "medRange": 8.31,
-    "er": 0.04,
-    "maxDD": 57.6,
+    "er": 0.068,
+    "maxDD": 60.1,
     "fundMeanAbs": 0.0114,
     "parts": {
-     "liq": 27.5,
+     "liq": 27.4,
      "age": 100,
      "volLvl": 39.3,
-     "volStab": 74.2,
-     "er": 90.4,
-     "dd": 33.7,
-     "fund": 79.1
+     "volStab": 74,
+     "er": 83.7,
+     "dd": 30.8,
+     "fund": 79.2
     }
    }
   },
   "GIGGLE": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 712131,
     "medRange": 6.26,
-    "er": 0.167,
+    "er": 0.187,
     "maxDD": 68.5,
-    "fundMeanAbs": null,
+    "fundMeanAbs": 0.0051,
     "parts": {
      "liq": 11.8,
      "age": 100,
      "volLvl": 65.5,
      "volStab": 60.5,
-     "er": 59.8,
+     "er": 55,
      "dd": 21.2,
-     "fund": 50
+     "fund": 90.7
     }
    }
   },
   "AUCTION": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 206238,
+    "medVol": 214334,
     "medRange": 5.71,
-    "er": 0.169,
+    "er": 0.185,
     "maxDD": 53.6,
     "fundMeanAbs": 0.0056,
     "parts": {
@@ -6741,7 +6741,7 @@
      "age": 100,
      "volLvl": 74.2,
      "volStab": 72,
-     "er": 59.4,
+     "er": 55.7,
      "dd": 38.3,
      "fund": 89.7
     }
@@ -6768,60 +6768,60 @@
    }
   },
   "GMX": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 311796,
     "medRange": 5.86,
-    "er": 0.022,
-    "maxDD": 32,
+    "er": 0.049,
+    "maxDD": 32.6,
     "fundMeanAbs": 0.0111,
     "parts": {
      "liq": 0,
      "age": 100,
      "volLvl": 71.8,
      "volStab": 67.6,
-     "er": 94.7,
-     "dd": 63.2,
+     "er": 88.1,
+     "dd": 62.6,
      "fund": 79.6
     }
    }
   },
   "ZRO": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 7649102,
+    "medVol": 7224101,
     "medRange": 10.97,
-    "er": 0.046,
-    "maxDD": 72.6,
-    "fundMeanAbs": null,
+    "er": 0.057,
+    "maxDD": 73.3,
+    "fundMeanAbs": 0.0054,
     "parts": {
-     "liq": 46.1,
+     "liq": 45.3,
      "age": 100,
      "volLvl": 19.6,
      "volStab": 69.9,
-     "er": 89,
-     "dd": 16.5,
-     "fund": 50
+     "er": 86.3,
+     "dd": 15.7,
+     "fund": 90
     }
    }
   },
   "ARB": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 17002683,
-    "medRange": 8.04,
-    "er": 0.09,
+    "medRange": 7.83,
+    "er": 0.117,
     "maxDD": 59.4,
     "fundMeanAbs": 0.0058,
     "parts": {
      "liq": 57.7,
      "age": 100,
-     "volLvl": 42.1,
-     "volStab": 62.3,
-     "er": 78.3,
+     "volLvl": 44.4,
+     "volStab": 61.1,
+     "er": 72,
      "dd": 31.7,
      "fund": 89.4
     }
@@ -6848,60 +6848,60 @@
    }
   },
   "IMX": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 795533,
-    "medRange": 7.04,
-    "er": 0.114,
+    "medRange": 7.1,
+    "er": 0.12,
     "maxDD": 67,
-    "fundMeanAbs": 0.0155,
+    "fundMeanAbs": 0.0183,
     "parts": {
      "liq": 13.4,
      "age": 100,
-     "volLvl": 54.2,
-     "volStab": 63.1,
-     "er": 72.5,
+     "volLvl": 53.5,
+     "volStab": 62.2,
+     "er": 71.3,
      "dd": 23,
-     "fund": 68.1
+     "fund": 60.4
     }
    }
   },
   "LINEA": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 582620,
-    "medRange": 6.49,
-    "er": 0.118,
+    "medRange": 6.45,
+    "er": 0.133,
     "maxDD": 56.2,
-    "fundMeanAbs": 0.0057,
+    "fundMeanAbs": 0.0056,
     "parts": {
      "liq": 8.8,
      "age": 100,
-     "volLvl": 62.1,
-     "volStab": 65.9,
-     "er": 71.7,
+     "volLvl": 62.7,
+     "volStab": 65.7,
+     "er": 68.1,
      "dd": 35.4,
-     "fund": 89.5
+     "fund": 89.7
     }
    }
   },
   "BASED": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 261,
     "medVol": 2041116,
-    "medRange": 8.74,
-    "er": 0.079,
+    "medRange": 8.8,
+    "er": 0.054,
     "maxDD": 72.8,
     "fundMeanAbs": 0.0056,
     "parts": {
      "liq": 27,
      "age": 100,
-     "volLvl": 35.1,
-     "volStab": 60.9,
-     "er": 81.1,
+     "volLvl": 34.5,
+     "volStab": 60.6,
+     "er": 87.1,
      "dd": 16.3,
      "fund": 89.6
     }
@@ -6928,21 +6928,21 @@
    }
   },
   "XTZ": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 320566,
     "medRange": 5.97,
-    "er": 0.086,
-    "maxDD": 52.8,
+    "er": 0.1,
+    "maxDD": 54.4,
     "fundMeanAbs": 0.0092,
     "parts": {
      "liq": 0.2,
      "age": 100,
      "volLvl": 70,
      "volStab": 68.2,
-     "er": 79.4,
-     "dd": 39.3,
+     "er": 76.1,
+     "dd": 37.4,
      "fund": 83.2
     }
    }
@@ -6968,12 +6968,12 @@
    }
   },
   "ANIME": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 304367,
+    "medVol": 293733,
     "medRange": 6.11,
-    "er": 0.112,
+    "er": 0.118,
     "maxDD": 51.2,
     "fundMeanAbs": null,
     "parts": {
@@ -6981,27 +6981,27 @@
      "age": 100,
      "volLvl": 67.8,
      "volStab": 58.3,
-     "er": 73,
+     "er": 71.7,
      "dd": 41.1,
      "fund": 50
     }
    }
   },
   "DYDX": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 995311,
-    "medRange": 7.17,
-    "er": 0.132,
+    "medVol": 964232,
+    "medRange": 7.14,
+    "er": 0.158,
     "maxDD": 74,
     "fundMeanAbs": 0.0082,
     "parts": {
-     "liq": 16.6,
+     "liq": 16.1,
      "age": 100,
-     "volLvl": 52.5,
-     "volStab": 67.3,
-     "er": 68.3,
+     "volLvl": 53,
+     "volStab": 67.1,
+     "er": 62.2,
      "dd": 14.9,
      "fund": 85
     }
@@ -7028,22 +7028,22 @@
    }
   },
   "JCT": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 30,
-    "medVol": 1812017,
-    "medRange": 14.55,
-    "er": 0.401,
+    "medVol": 1792327,
+    "medRange": 13.6,
+    "er": 0.407,
     "maxDD": 71.3,
-    "fundMeanAbs": 0.0197,
+    "fundMeanAbs": 0.0201,
     "parts": {
-     "liq": 25.3,
-     "age": 16.7,
-     "volLvl": 7.9,
-     "volStab": 55.5,
-     "er": 3.8,
+     "liq": 25.1,
+     "age": 16.8,
+     "volLvl": 10,
+     "volStab": 52.4,
+     "er": 2.3,
      "dd": 18,
-     "fund": 59.1
+     "fund": 58.4
     }
    }
   },
@@ -7068,21 +7068,21 @@
    }
   },
   "CHZ": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 900616,
-    "medRange": 5.31,
-    "er": 0.215,
-    "maxDD": 70.7,
+    "medRange": 5.26,
+    "er": 0.25,
+    "maxDD": 70.9,
     "fundMeanAbs": 0.0119,
     "parts": {
      "liq": 15.2,
      "age": 100,
-     "volLvl": 80.5,
-     "volStab": 62.8,
-     "er": 48.4,
-     "dd": 18.7,
+     "volLvl": 81.3,
+     "volStab": 62.5,
+     "er": 40.1,
+     "dd": 18.4,
      "fund": 77
     }
    }
@@ -7108,122 +7108,122 @@
    }
   },
   "AAVE": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 29022686,
-    "medRange": 7.04,
-    "er": 0.066,
+    "medVol": 28285852,
+    "medRange": 6.84,
+    "er": 0.099,
     "maxDD": 60.4,
     "fundMeanAbs": 0.0057,
     "parts": {
-     "liq": 65.4,
+     "liq": 65.1,
      "age": 100,
-     "volLvl": 54.3,
-     "volStab": 63,
-     "er": 84.1,
+     "volLvl": 57.1,
+     "volStab": 66.4,
+     "er": 76.3,
      "dd": 30.5,
      "fund": 89.5
     }
    }
   },
   "ZAMA": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 2833039,
     "medRange": 8.77,
-    "er": 0.046,
-    "maxDD": 68.5,
+    "er": 0.064,
+    "maxDD": 69.3,
     "fundMeanAbs": 0.0071,
     "parts": {
      "liq": 31.7,
      "age": 100,
      "volLvl": 34.8,
      "volStab": 61.4,
-     "er": 89,
-     "dd": 21.2,
-     "fund": 87.1
+     "er": 84.6,
+     "dd": 20.3,
+     "fund": 87
     }
    }
   },
   "MERL": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 1161627,
-    "medRange": 8.13,
-    "er": 0.023,
+    "medVol": 1134726,
+    "medRange": 7.95,
+    "er": 0.025,
     "maxDD": 29.5,
     "fundMeanAbs": 0.005,
     "parts": {
-     "liq": 18.8,
+     "liq": 18.5,
      "age": 100,
-     "volLvl": 41.2,
-     "volStab": 64.7,
-     "er": 94.5,
+     "volLvl": 43.2,
+     "volStab": 65.1,
+     "er": 94.1,
      "dd": 66.1,
      "fund": 90.7
     }
    }
   },
   "EGLD": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 313636,
-    "medRange": 6.94,
-    "er": 0.181,
+    "medRange": 6.7,
+    "er": 0.198,
     "maxDD": 66.4,
     "fundMeanAbs": 0.0116,
     "parts": {
      "liq": 0,
      "age": 100,
-     "volLvl": 55.6,
-     "volStab": 71.7,
-     "er": 56.6,
+     "volLvl": 59.1,
+     "volStab": 70.2,
+     "er": 52.5,
      "dd": 23.7,
-     "fund": 78.6
+     "fund": 78.7
     }
    }
   },
   "LUNA": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 335951,
-    "medRange": 5.63,
-    "er": 0.163,
+    "medRange": 5.25,
+    "er": 0.184,
     "maxDD": 55.4,
     "fundMeanAbs": 0.0053,
     "parts": {
      "liq": 0.9,
      "age": 100,
-     "volLvl": 75.4,
-     "volStab": 63.1,
-     "er": 60.9,
+     "volLvl": 81.4,
+     "volStab": 59.4,
+     "er": 55.9,
      "dd": 36.3,
      "fund": 90.3
     }
    }
   },
   "TRX": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 10024492,
-    "medRange": 1.52,
-    "er": 0.217,
+    "medVol": 10144116,
+    "medRange": 1.54,
+    "er": 0.212,
     "maxDD": 26,
-    "fundMeanAbs": 0.0125,
+    "fundMeanAbs": 0.0124,
     "parts": {
-     "liq": 50,
+     "liq": 50.2,
      "age": 100,
-     "volLvl": 42.2,
-     "volStab": 57.8,
-     "er": 48,
+     "volLvl": 43,
+     "volStab": 59.3,
+     "er": 49.2,
      "dd": 70,
-     "fund": 77.2
+     "fund": 77.3
     }
    }
   },
@@ -7248,42 +7248,42 @@
    }
   },
   "BABY": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 695722,
+    "medVol": 759111,
     "medRange": 7.59,
-    "er": 0.156,
-    "maxDD": 70.7,
-    "fundMeanAbs": 0.0939,
+    "er": 0.164,
+    "maxDD": 71,
+    "fundMeanAbs": 0.0955,
     "parts": {
-     "liq": 11.4,
+     "liq": 12.7,
      "age": 100,
      "volLvl": 47.2,
-     "volStab": 69.4,
-     "er": 62.6,
-     "dd": 18.7,
+     "volStab": 69.9,
+     "er": 60.7,
+     "dd": 18.3,
      "fund": 0
     }
    }
   },
   "DATA": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 167,
-    "medVol": 1660507,
-    "medRange": 8.32,
-    "er": 0.309,
+    "medVol": 1663382,
+    "medRange": 8.73,
+    "er": 0.313,
     "maxDD": 85.7,
-    "fundMeanAbs": 0.0184,
+    "fundMeanAbs": 0.0186,
     "parts": {
      "liq": 24,
-     "age": 92.8,
-     "volLvl": 39.2,
-     "volStab": 69.5,
-     "er": 25.9,
+     "age": 92.9,
+     "volLvl": 35.2,
+     "volStab": 68.5,
+     "er": 25,
      "dd": 1.4,
-     "fund": 56.7
+     "fund": 56.3
     }
    }
   },
@@ -7348,100 +7348,100 @@
    }
   },
   "BAND": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 144557,
+    "medVol": 142328,
     "medRange": 5.64,
-    "er": 0.118,
-    "maxDD": 53.8,
-    "fundMeanAbs": 0.0122,
+    "er": 0.141,
+    "maxDD": 54.4,
+    "fundMeanAbs": 0.0121,
     "parts": {
      "liq": 0,
      "age": 100,
      "volLvl": 75.2,
      "volStab": 62.8,
-     "er": 71.7,
-     "dd": 38.1,
-     "fund": 77.7
+     "er": 66.1,
+     "dd": 37.4,
+     "fund": 77.8
     }
    }
   },
   "LDO": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 2283247,
-    "medRange": 7.5,
-    "er": 0.121,
+    "medVol": 2282588,
+    "medRange": 7.35,
+    "er": 0.151,
     "maxDD": 65.2,
-    "fundMeanAbs": null,
+    "fundMeanAbs": 0.0071,
     "parts": {
      "liq": 28.6,
      "age": 100,
-     "volLvl": 48.4,
-     "volStab": 63.1,
-     "er": 71,
+     "volLvl": 50.3,
+     "volStab": 61.2,
+     "er": 63.7,
      "dd": 25,
-     "fund": 50
+     "fund": 87
     }
    }
   },
   "ZRX": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 175242,
     "medRange": 5.31,
-    "er": 0.157,
+    "er": 0.164,
     "maxDD": 55.2,
-    "fundMeanAbs": 0.0177,
+    "fundMeanAbs": 0.0184,
     "parts": {
      "liq": 0,
      "age": 100,
      "volLvl": 80.5,
-     "volStab": 69.9,
-     "er": 62.3,
+     "volStab": 67.4,
+     "er": 60.5,
      "dd": 36.6,
-     "fund": 64
+     "fund": 62.7
     }
    }
   },
   "ZEC": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 1142393822,
-    "medRange": 9.31,
-    "er": 0.13,
-    "maxDD": 61.3,
-    "fundMeanAbs": 0.0063,
+    "medRange": 9.06,
+    "er": 0.188,
+    "maxDD": 61.9,
+    "fundMeanAbs": null,
     "parts": {
      "liq": 100,
      "age": 100,
-     "volLvl": 30.3,
-     "volStab": 68.8,
-     "er": 68.9,
-     "dd": 29.5,
-     "fund": 88.5
+     "volLvl": 32.2,
+     "volStab": 67.7,
+     "er": 54.9,
+     "dd": 28.8,
+     "fund": 50
     }
    }
   },
   "SIGN": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 112110,
-    "medRange": 6.04,
-    "er": 0.077,
+    "medRange": 6.25,
+    "er": 0.088,
     "maxDD": 48.2,
     "fundMeanAbs": 0.005,
     "parts": {
      "liq": 0,
      "age": 100,
-     "volLvl": 69,
-     "volStab": 68,
-     "er": 81.5,
+     "volLvl": 65.7,
+     "volStab": 67.8,
+     "er": 79,
      "dd": 44.6,
      "fund": 90.8
     }
@@ -7468,22 +7468,22 @@
    }
   },
   "TRUTH": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 448949,
-    "medRange": 8.47,
-    "er": 0.091,
+    "medRange": 8.51,
+    "er": 0.074,
     "maxDD": 74.6,
-    "fundMeanAbs": 0.014,
+    "fundMeanAbs": 0.0145,
     "parts": {
      "liq": 5.1,
      "age": 100,
-     "volLvl": 37.7,
-     "volStab": 58.1,
-     "er": 78.3,
+     "volLvl": 37.3,
+     "volStab": 56.3,
+     "er": 82.3,
      "dd": 14.3,
-     "fund": 68.4
+     "fund": 66.3
     }
    }
   },
@@ -7508,42 +7508,42 @@
    }
   },
   "1INCH": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 256473,
+    "medVol": 255864,
     "medRange": 4.83,
-    "er": 0.213,
+    "er": 0.247,
     "maxDD": 59.4,
-    "fundMeanAbs": 0.0103,
+    "fundMeanAbs": 0.0102,
     "parts": {
      "liq": 0,
      "age": 100,
      "volLvl": 87.8,
      "volStab": 63.5,
-     "er": 48.8,
+     "er": 40.8,
      "dd": 31.7,
-     "fund": 81.2
+     "fund": 81.3
     }
    }
   },
   "FARTCOIN": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 3795305,
+    "medVol": 3984242,
     "medRange": 8.25,
-    "er": 0.147,
+    "er": 0.16,
     "maxDD": 76,
-    "fundMeanAbs": null,
+    "fundMeanAbs": 0.0075,
     "parts": {
-     "liq": 36,
+     "liq": 36.7,
      "age": 100,
      "volLvl": 39.9,
-     "volStab": 64,
-     "er": 64.7,
+     "volStab": 63.8,
+     "er": 61.6,
      "dd": 12.6,
-     "fund": 50
+     "fund": 86.2
     }
    }
   },
@@ -7568,60 +7568,60 @@
    }
   },
   "DOT": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 8223287,
-    "medRange": 6.83,
-    "er": 0.141,
+    "medVol": 8332529,
+    "medRange": 6.81,
+    "er": 0.183,
     "maxDD": 62.8,
     "fundMeanAbs": 0.0102,
     "parts": {
-     "liq": 47.2,
+     "liq": 47.4,
      "age": 100,
-     "volLvl": 57.2,
-     "volStab": 62.8,
-     "er": 66.2,
+     "volLvl": 57.4,
+     "volStab": 64.1,
+     "er": 56.2,
      "dd": 27.8,
-     "fund": 81.2
+     "fund": 81.4
     }
    }
   },
   "JELLYJELLY": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 536973,
-    "medRange": 6.14,
-    "er": 0.012,
+    "medRange": 6.16,
+    "er": 0.081,
     "maxDD": 50.7,
-    "fundMeanAbs": 0.0065,
+    "fundMeanAbs": 0.007,
     "parts": {
      "liq": 7.7,
      "age": 100,
-     "volLvl": 67.4,
-     "volStab": 62.8,
-     "er": 97.2,
+     "volLvl": 67.1,
+     "volStab": 62.6,
+     "er": 80.4,
      "dd": 41.7,
-     "fund": 88.1
+     "fund": 87.1
     }
    }
   },
   "COAI": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 263171,
+    "medVol": 264629,
     "medRange": 7.43,
-    "er": 0.143,
+    "er": 0.148,
     "maxDD": 68,
     "fundMeanAbs": 0.005,
     "parts": {
      "liq": 0,
      "age": 100,
      "volLvl": 49.2,
-     "volStab": 67.2,
-     "er": 65.7,
+     "volStab": 66.7,
+     "er": 64.5,
      "dd": 21.8,
      "fund": 90.8
     }
@@ -7648,20 +7648,20 @@
    }
   },
   "LQTY": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 165041,
-    "medRange": 6.17,
-    "er": 0.152,
+    "medRange": 6.23,
+    "er": 0.164,
     "maxDD": 60.3,
     "fundMeanAbs": 0.0108,
     "parts": {
      "liq": 0,
      "age": 100,
-     "volLvl": 67,
-     "volStab": 62.4,
-     "er": 63.5,
+     "volLvl": 66,
+     "volStab": 63.3,
+     "er": 60.6,
      "dd": 30.7,
      "fund": 77.8
     }
@@ -7728,20 +7728,20 @@
    }
   },
   "BARD": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 2750512,
     "medRange": 6.69,
-    "er": 0.107,
+    "er": 0.096,
     "maxDD": 67.6,
-    "fundMeanAbs": 0.2489,
+    "fundMeanAbs": 0.2863,
     "parts": {
      "liq": 31.3,
      "age": 100,
      "volLvl": 59.2,
      "volStab": 60,
-     "er": 74.3,
+     "er": 77,
      "dd": 22.3,
      "fund": 0
     }
@@ -7788,102 +7788,102 @@
    }
   },
   "2Z": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 798192,
+    "medVol": 849458,
     "medRange": 7.66,
-    "er": 0.252,
+    "er": 0.266,
     "maxDD": 85.7,
     "fundMeanAbs": 0.0056,
     "parts": {
-     "liq": 13.4,
+     "liq": 14.3,
      "age": 100,
      "volLvl": 46.4,
      "volStab": 65.5,
-     "er": 39.5,
+     "er": 36.2,
      "dd": 1.5,
-     "fund": 89.8
+     "fund": 89.7
     }
    }
   },
   "YB": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 1050331,
     "medRange": 7.64,
-    "er": 0.064,
+    "er": 0.073,
     "maxDD": 59.3,
-    "fundMeanAbs": null,
+    "fundMeanAbs": 0.0211,
     "parts": {
      "liq": 17.4,
      "age": 100,
      "volLvl": 46.6,
      "volStab": 63.2,
-     "er": 84.7,
+     "er": 82.4,
      "dd": 31.8,
-     "fund": 50
+     "fund": 52.9
     }
    }
   },
   "AI": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 231,
-    "medVol": 909098,
-    "medRange": 6.67,
-    "er": 0.146,
+    "medVol": 847485,
+    "medRange": 6.68,
+    "er": 0.159,
     "maxDD": 71.9,
-    "fundMeanAbs": 0.0071,
+    "fundMeanAbs": 0.0068,
     "parts": {
-     "liq": 15.3,
+     "liq": 14.3,
      "age": 100,
-     "volLvl": 59.5,
-     "volStab": 60.9,
-     "er": 64.8,
+     "volLvl": 59.4,
+     "volStab": 61,
+     "er": 61.8,
      "dd": 17.3,
-     "fund": 85.7
+     "fund": 86.3
     }
    }
   },
   "RENDER": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 1873027,
-    "medRange": 6.88,
-    "er": 0.057,
-    "maxDD": 54.4,
+    "medRange": 6.86,
+    "er": 0.087,
+    "maxDD": 55.5,
     "fundMeanAbs": 0.0053,
     "parts": {
      "liq": 25.8,
      "age": 100,
-     "volLvl": 56.4,
-     "volStab": 65.4,
-     "er": 86.2,
-     "dd": 37.5,
-     "fund": 90.3
+     "volLvl": 56.7,
+     "volStab": 63.5,
+     "er": 79.2,
+     "dd": 36.1,
+     "fund": 90.2
     }
    }
   },
   "ETC": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 5531583,
+    "medVol": 5687498,
     "medRange": 5.31,
-    "er": 0.133,
+    "er": 0.156,
     "maxDD": 58.9,
     "fundMeanAbs": 0.0072,
     "parts": {
-     "liq": 41.4,
+     "liq": 41.8,
      "age": 100,
      "volLvl": 80.5,
      "volStab": 62.1,
-     "er": 68.1,
+     "er": 62.6,
      "dd": 32.2,
-     "fund": 86.8
+     "fund": 86.9
     }
    }
   },
@@ -7908,12 +7908,12 @@
    }
   },
   "MEW": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 417044,
     "medRange": 6.45,
-    "er": 0.099,
+    "er": 0.119,
     "maxDD": 57.5,
     "fundMeanAbs": 0.0058,
     "parts": {
@@ -7921,47 +7921,47 @@
      "age": 100,
      "volLvl": 62.7,
      "volStab": 67.6,
-     "er": 76.2,
+     "er": 71.5,
      "dd": 33.8,
      "fund": 89.4
     }
    }
   },
   "CRV": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 6162707,
-    "medRange": 6.92,
-    "er": 0.195,
+    "medRange": 6.79,
+    "er": 0.222,
     "maxDD": 69.9,
-    "fundMeanAbs": 0.0075,
+    "fundMeanAbs": 0.0074,
     "parts": {
      "liq": 43,
      "age": 100,
-     "volLvl": 56,
-     "volStab": 69.5,
-     "er": 53.2,
+     "volLvl": 57.7,
+     "volStab": 68.9,
+     "er": 46.7,
      "dd": 19.6,
-     "fund": 86.3
+     "fund": 86.4
     }
    }
   },
   "BIGTIME": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 1434586,
     "medRange": 7.33,
-    "er": 0.125,
+    "er": 0.133,
     "maxDD": 59,
-    "fundMeanAbs": 0.1434,
+    "fundMeanAbs": 0.1306,
     "parts": {
      "liq": 21.9,
      "age": 100,
      "volLvl": 50.5,
      "volStab": 57.4,
-     "er": 70.1,
+     "er": 68.2,
      "dd": 32.1,
      "fund": 0
     }
@@ -7988,22 +7988,22 @@
    }
   },
   "THETA": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 283123,
     "medRange": 6.63,
-    "er": 0.11,
+    "er": 0.143,
     "maxDD": 56,
-    "fundMeanAbs": null,
+    "fundMeanAbs": 0.0098,
     "parts": {
      "liq": 0,
      "age": 100,
      "volLvl": 60.1,
      "volStab": 64.1,
-     "er": 73.7,
+     "er": 65.7,
      "dd": 35.6,
-     "fund": 50
+     "fund": 82.1
     }
    }
   },
@@ -8028,20 +8028,20 @@
    }
   },
   "A": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 329163,
+    "medVol": 310762,
     "medRange": 6.23,
-    "er": 0.078,
+    "er": 0.084,
     "maxDD": 57.4,
     "fundMeanAbs": 0.0049,
     "parts": {
-     "liq": 0.6,
+     "liq": 0,
      "age": 100,
      "volLvl": 66,
      "volStab": 59,
-     "er": 81.4,
+     "er": 79.9,
      "dd": 34,
      "fund": 91
     }
@@ -8068,22 +8068,22 @@
    }
   },
   "BREV": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 1041391,
     "medRange": 7.36,
-    "er": 0.061,
+    "er": 0.072,
     "maxDD": 56.1,
-    "fundMeanAbs": 0.0331,
+    "fundMeanAbs": 0.0333,
     "parts": {
      "liq": 17.3,
      "age": 100,
      "volLvl": 50.1,
-     "volStab": 53.7,
-     "er": 85.4,
+     "volStab": 55.2,
+     "er": 82.6,
      "dd": 35.4,
-     "fund": 16.4
+     "fund": 16.2
     }
    }
   },
@@ -8108,20 +8108,20 @@
    }
   },
   "NMR": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 495876,
+    "medVol": 537134,
     "medRange": 6.68,
-    "er": 0.035,
+    "er": 0.042,
     "maxDD": 67.1,
-    "fundMeanAbs": 0.1161,
+    "fundMeanAbs": 0.1162,
     "parts": {
-     "liq": 6.5,
+     "liq": 7.7,
      "age": 100,
      "volLvl": 59.4,
      "volStab": 58,
-     "er": 91.6,
+     "er": 89.9,
      "dd": 22.8,
      "fund": 0
     }
@@ -8168,42 +8168,42 @@
    }
   },
   "COMP": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 671925,
+    "medVol": 644987,
     "medRange": 5.57,
-    "er": 0.138,
-    "maxDD": 58.7,
+    "er": 0.148,
+    "maxDD": 58.9,
     "fundMeanAbs": 0.0111,
     "parts": {
-     "liq": 10.9,
+     "liq": 10.3,
      "age": 100,
      "volLvl": 76.3,
-     "volStab": 68.5,
-     "er": 66.8,
-     "dd": 32.5,
+     "volStab": 67.6,
+     "er": 64.5,
+     "dd": 32.3,
      "fund": 77.2
     }
    }
   },
   "CC": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 2018789,
     "medRange": 7.04,
-    "er": 0.052,
-    "maxDD": 59.4,
-    "fundMeanAbs": 0.0131,
+    "er": 0.089,
+    "maxDD": 58.7,
+    "fundMeanAbs": 0.0125,
     "parts": {
      "liq": 26.8,
      "age": 100,
      "volLvl": 54.3,
-     "volStab": 64.9,
-     "er": 87.5,
-     "dd": 31.7,
-     "fund": 73.6
+     "volStab": 65,
+     "er": 78.6,
+     "dd": 32.5,
+     "fund": 74.6
     }
    }
   },
@@ -8228,20 +8228,20 @@
    }
   },
   "HOME": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 873477,
     "medRange": 6.48,
-    "er": 0.13,
-    "maxDD": 88.2,
+    "er": 0.147,
+    "maxDD": 87,
     "fundMeanAbs": 0.006,
     "parts": {
      "liq": 14.7,
      "age": 100,
      "volLvl": 62.2,
      "volStab": 65.5,
-     "er": 68.8,
+     "er": 64.7,
      "dd": 0,
      "fund": 87.9
     }
@@ -8368,27 +8368,27 @@
    }
   },
   "BOME": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 2003427,
-    "medRange": 8.58,
-    "er": 0.154,
+    "medRange": 8.51,
+    "er": 0.18,
     "maxDD": 73.7,
-    "fundMeanAbs": 0.0074,
+    "fundMeanAbs": 0.0073,
     "parts": {
      "liq": 26.7,
      "age": 100,
-     "volLvl": 36.6,
-     "volStab": 64.7,
-     "er": 63,
+     "volLvl": 37.2,
+     "volStab": 63.4,
+     "er": 56.9,
      "dd": 15.2,
-     "fund": 86.5
+     "fund": 86.6
     }
    }
   },
   "PIEVERSE": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 100731561,
@@ -8401,19 +8401,19 @@
      "age": 100,
      "volLvl": 28.9,
      "volStab": 28.1,
-     "er": 41.4,
+     "er": 41.5,
      "dd": 47.6,
-     "fund": 79.6
+     "fund": 79.7
     }
    }
   },
   "GAS": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 273114,
+    "medVol": 294197,
     "medRange": 5.36,
-    "er": 0.136,
+    "er": 0.15,
     "maxDD": 50.5,
     "fundMeanAbs": 0.0318,
     "parts": {
@@ -8421,19 +8421,19 @@
      "age": 100,
      "volLvl": 79.7,
      "volStab": 73.6,
-     "er": 67.3,
+     "er": 64.1,
      "dd": 41.9,
-     "fund": 31
+     "fund": 30.9
     }
    }
   },
   "SEI": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 1958379,
     "medRange": 6.84,
-    "er": 0.071,
+    "er": 0.09,
     "maxDD": 64.7,
     "fundMeanAbs": 0.0066,
     "parts": {
@@ -8441,29 +8441,29 @@
      "age": 100,
      "volLvl": 57.1,
      "volStab": 63.4,
-     "er": 82.9,
+     "er": 78.5,
      "dd": 25.6,
      "fund": 87.9
     }
    }
   },
   "OP": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 8033643,
+    "medVol": 8047852,
     "medRange": 7.84,
-    "er": 0.081,
+    "er": 0.1,
     "maxDD": 61.7,
-    "fundMeanAbs": 0.0107,
+    "fundMeanAbs": 0.0106,
     "parts": {
-     "liq": 46.8,
+     "liq": 46.9,
      "age": 100,
      "volLvl": 44.3,
      "volStab": 66.6,
-     "er": 80.5,
+     "er": 76,
      "dd": 29.1,
-     "fund": 80.3
+     "fund": 80.5
     }
    }
   },
@@ -8508,22 +8508,22 @@
    }
   },
   "MOVE": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 529524,
-    "medRange": 6.76,
-    "er": 0.172,
+    "medRange": 6.69,
+    "er": 0.197,
     "maxDD": 72,
-    "fundMeanAbs": 0.0284,
+    "fundMeanAbs": 0.0272,
     "parts": {
      "liq": 7.5,
      "age": 100,
-     "volLvl": 58.2,
-     "volStab": 68.6,
-     "er": 58.6,
+     "volLvl": 59.2,
+     "volStab": 68.1,
+     "er": 52.7,
      "dd": 17.2,
-     "fund": 38.4
+     "fund": 41.7
     }
    }
   },
@@ -8548,42 +8548,42 @@
    }
   },
   "ETHW": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 173663,
     "medRange": 6.06,
-    "er": 0.182,
+    "er": 0.193,
     "maxDD": 64.1,
     "fundMeanAbs": 0.0062,
     "parts": {
      "liq": 0,
      "age": 100,
      "volLvl": 68.6,
-     "volStab": 63.1,
-     "er": 56.3,
+     "volStab": 63.2,
+     "er": 53.8,
      "dd": 26.3,
      "fund": 87.5
     }
    }
   },
   "ATOM": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 2999430,
     "medRange": 5.69,
-    "er": 0.139,
-    "maxDD": 54,
-    "fundMeanAbs": 0.0149,
+    "er": 0.17,
+    "maxDD": 55.9,
+    "fundMeanAbs": 0.015,
     "parts": {
      "liq": 32.6,
      "age": 100,
      "volLvl": 74.4,
      "volStab": 63.8,
-     "er": 66.7,
-     "dd": 37.9,
-     "fund": 66.6
+     "er": 59.3,
+     "dd": 35.7,
+     "fund": 66.5
     }
    }
   },
@@ -8628,22 +8628,22 @@
    }
   },
   "CVX": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 182569,
     "medRange": 6.78,
-    "er": 0.147,
+    "er": 0.174,
     "maxDD": 70.2,
-    "fundMeanAbs": 0.0171,
+    "fundMeanAbs": null,
     "parts": {
      "liq": 0,
      "age": 100,
      "volLvl": 57.9,
      "volStab": 62.2,
-     "er": 64.7,
+     "er": 58.2,
      "dd": 19.2,
-     "fund": 59
+     "fund": 50
     }
    }
   },
@@ -8668,122 +8668,122 @@
    }
   },
   "CELO": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 215265,
-    "medRange": 6.55,
-    "er": 0.112,
+    "medRange": 6.65,
+    "er": 0.122,
     "maxDD": 60,
     "fundMeanAbs": 0.0101,
     "parts": {
      "liq": 0,
      "age": 100,
-     "volLvl": 61.2,
-     "volStab": 69.3,
-     "er": 73,
+     "volLvl": 59.7,
+     "volStab": 69.8,
+     "er": 70.8,
      "dd": 31,
      "fund": 81.5
     }
    }
   },
   "DGAI": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
-    "days": 104,
-    "medVol": 3433633,
-    "medRange": 5.96,
-    "er": 0.037,
+    "days": 105,
+    "medVol": 3399398,
+    "medRange": 5.94,
+    "er": 0.05,
     "maxDD": 38.2,
-    "fundMeanAbs": 0.0057,
+    "fundMeanAbs": 0.0056,
     "parts": {
-     "liq": 34.5,
-     "age": 57.8,
-     "volLvl": 70.3,
-     "volStab": 60.1,
-     "er": 91.1,
+     "liq": 34.4,
+     "age": 58.1,
+     "volLvl": 70.5,
+     "volStab": 60,
+     "er": 88,
      "dd": 56.1,
-     "fund": 89.6
+     "fund": 89.7
     }
    }
   },
   "AR": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 1173344,
+    "medVol": 1133360,
     "medRange": 7.55,
-    "er": 0.05,
+    "er": 0.063,
     "maxDD": 64.5,
     "fundMeanAbs": 0.0084,
     "parts": {
-     "liq": 19,
+     "liq": 18.5,
      "age": 100,
      "volLvl": 47.8,
-     "volStab": 54,
-     "er": 88,
+     "volStab": 53.1,
+     "er": 84.9,
      "dd": 25.8,
      "fund": 84.6
     }
    }
   },
   "AZTEC": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 355675,
+    "medVol": 373057,
     "medRange": 8.11,
-    "er": 0.076,
+    "er": 0.102,
     "maxDD": 71.5,
-    "fundMeanAbs": 0.0711,
+    "fundMeanAbs": null,
     "parts": {
-     "liq": 1.7,
+     "liq": 2.4,
      "age": 100,
      "volLvl": 41.3,
      "volStab": 68.9,
-     "er": 81.6,
+     "er": 75.6,
      "dd": 17.7,
-     "fund": 0
+     "fund": 50
     }
    }
   },
   "KII": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 83,
-    "medVol": 109281,
+    "medVol": 113848,
     "medRange": 1.8,
-    "er": 0.013,
-    "maxDD": 11.6,
+    "er": 0.023,
+    "maxDD": 12.3,
     "fundMeanAbs": 0.0104,
     "parts": {
      "liq": 0,
-     "age": 46.1,
-     "volLvl": 57.3,
-     "volStab": 43.2,
-     "er": 96.9,
-     "dd": 86.7,
+     "age": 46.3,
+     "volLvl": 57.7,
+     "volStab": 43.6,
+     "er": 94.5,
+     "dd": 85.8,
      "fund": 76.1
     }
    }
   },
   "WET": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 197903,
-    "medRange": 7,
-    "er": 0.149,
+    "medRange": 7.01,
+    "er": 0.169,
     "maxDD": 65.2,
-    "fundMeanAbs": 0.0123,
+    "fundMeanAbs": 0.0122,
     "parts": {
      "liq": 0,
      "age": 100,
-     "volLvl": 54.9,
-     "volStab": 67.7,
-     "er": 64.2,
+     "volLvl": 54.8,
+     "volStab": 67.8,
+     "er": 59.4,
      "dd": 25.1,
-     "fund": 72.6
+     "fund": 72.9
     }
    }
   },
@@ -8808,39 +8808,39 @@
    }
   },
   "AEVO": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 326674,
+    "medVol": 386196,
     "medRange": 6.04,
-    "er": 0.115,
+    "er": 0.138,
     "maxDD": 57.3,
-    "fundMeanAbs": null,
+    "fundMeanAbs": 0.007,
     "parts": {
-     "liq": 0.5,
+     "liq": 2.9,
      "age": 100,
      "volLvl": 69,
-     "volStab": 65.5,
-     "er": 72.3,
+     "volStab": 63.9,
+     "er": 66.9,
      "dd": 34.1,
-     "fund": 50
+     "fund": 87.1
     }
    }
   },
   "AXIS": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 56,
-    "medVol": 1752814,
-    "medRange": 14.03,
-    "er": 0.49,
+    "medVol": 1633308,
+    "medRange": 13.78,
+    "er": 0.492,
     "maxDD": 82.2,
-    "fundMeanAbs": 0.0627,
+    "fundMeanAbs": 0.0626,
     "parts": {
-     "liq": 24.8,
-     "age": 31.1,
-     "volLvl": 9,
-     "volStab": 69.4,
+     "liq": 23.8,
+     "age": 31.2,
+     "volLvl": 9.6,
+     "volStab": 68.8,
      "er": 0,
      "dd": 5.4,
      "fund": 0
@@ -8888,41 +8888,41 @@
    }
   },
   "PEOPLE": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 1665186,
-    "medRange": 6.75,
-    "er": 0.137,
+    "medVol": 1595176,
+    "medRange": 6.67,
+    "er": 0.19,
     "maxDD": 71.3,
-    "fundMeanAbs": 0.0109,
+    "fundMeanAbs": 0.0108,
     "parts": {
-     "liq": 24,
+     "liq": 23.4,
      "age": 100,
-     "volLvl": 58.3,
-     "volStab": 65.1,
-     "er": 67.2,
+     "volLvl": 59.5,
+     "volStab": 65.7,
+     "er": 54.3,
      "dd": 18,
-     "fund": 78.9
+     "fund": 79
     }
    }
   },
   "PENDLE": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 1253178,
+    "medVol": 1288879,
     "medRange": 7.04,
-    "er": 0.214,
-    "maxDD": 68,
+    "er": 0.258,
+    "maxDD": 70.1,
     "fundMeanAbs": null,
     "parts": {
-     "liq": 19.9,
+     "liq": 20.3,
      "age": 100,
      "volLvl": 54.3,
      "volStab": 69.4,
-     "er": 48.8,
-     "dd": 21.7,
+     "er": 38.1,
+     "dd": 19.4,
      "fund": 50
     }
    }
@@ -8948,22 +8948,22 @@
    }
   },
   "EIGEN": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
-    "medVol": 1268638,
+    "medVol": 1153417,
     "medRange": 8.06,
-    "er": 0.169,
-    "maxDD": 78.9,
-    "fundMeanAbs": 0.0095,
+    "er": 0.188,
+    "maxDD": 79.1,
+    "fundMeanAbs": 0.0096,
     "parts": {
-     "liq": 20.1,
+     "liq": 18.7,
      "age": 100,
      "volLvl": 41.9,
-     "volStab": 67.8,
-     "er": 59.4,
-     "dd": 9.2,
-     "fund": 82.6
+     "volStab": 66.2,
+     "er": 54.9,
+     "dd": 9.1,
+     "fund": 82.4
     }
    }
   },
@@ -9028,42 +9028,42 @@
    }
   },
   "ENSO": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 1725469,
     "medRange": 7.57,
-    "er": 0.308,
+    "er": 0.313,
     "maxDD": 73.7,
-    "fundMeanAbs": 0.0097,
+    "fundMeanAbs": 0.0096,
     "parts": {
      "liq": 24.6,
      "age": 100,
      "volLvl": 47.6,
-     "volStab": 56,
-     "er": 26.1,
+     "volStab": 57.2,
+     "er": 24.9,
      "dd": 15.2,
-     "fund": 78.6
+     "fund": 78.7
     }
    }
   },
   "SHELL": {
-   "at": 1797420543261,
+   "at": 1797442149477,
    "lt": {
     "days": 299,
     "medVol": 515682,
-    "medRange": 7.68,
-    "er": 0.107,
+    "medRange": 7.9,
+    "er": 0.085,
     "maxDD": 30.8,
-    "fundMeanAbs": null,
+    "fundMeanAbs": 0.0066,
     "parts": {
      "liq": 7.1,
      "age": 100,
-     "volLvl": 46.2,
-     "volStab": 64.8,
-     "er": 74.4,
+     "volLvl": 43.6,
+     "volStab": 65.8,
+     "er": 79.5,
      "dd": 64.5,
-     "fund": 50
+     "fund": 86.7
     }
    }
   },
@@ -9091,283 +9091,283 @@
  "gridEma": {
   "PI": [
    56,
-   1797441250985
+   1797442149477
   ],
   "EDGE": [
    41.89,
-   1797441250985
+   1797442149477
   ],
   "XLM": [
    63.03,
-   1797441250985
+   1797442149477
   ],
   "ACU": [
    46,
-   1797441250985
+   1797442149477
   ],
   "UNI": [
-   71.94,
-   1797441250985
+   71.93,
+   1797442149477
   ],
   "NEIRO": [
    41,
-   1797441250985
+   1797442149477
   ],
   "ZKP": [
-   42,
-   1797441250985
+   41.99,
+   1797442149477
   ],
   "APE": [
    40.22,
-   1797441250985
+   1797442149477
   ],
   "RAY": [
    52,
-   1797441250985
+   1797442149477
   ],
   "OL": [
    42,
-   1797441250985
+   1797442149477
   ],
   "H": [
-   40,
-   1797441250985
+   39.99,
+   1797442149477
   ],
   "APT": [
    58.06,
-   1797441250985
+   1797442149477
   ],
   "NEO": [
    45.04,
-   1797441250985
+   1797442149477
   ],
   "SNX": [
    45.49,
-   1797441250985
+   1797442149477
   ],
   "W": [
-   52,
-   1797441250985
+   51.99,
+   1797442149477
   ],
   "LIT": [
-   64.71,
-   1797441250985
+   64.7,
+   1797442149477
   ],
   "SYRUP": [
    43.03,
-   1797441250985
+   1797442149477
   ],
   "LPT": [
-   47.95,
-   1797441250985
+   47.94,
+   1797442149477
   ],
   "FLOKI": [
    48.49,
-   1797441250985
+   1797442149477
   ],
   "MEME": [
-   42.92,
-   1797441250985
+   42.93,
+   1797442149477
   ],
   "DOGE": [
    79.03,
-   1797441250985
+   1797442149477
   ],
   "KGEN": [
    36.66,
-   1797441250985
+   1797442149477
   ],
   "BTW": [
-   43.68,
-   1797441250985
+   43.69,
+   1797442149477
   ],
   "WAL": [
-   48.99,
-   1797441250985
+   48.98,
+   1797442149477
   ],
   "ETH": [
-   82.9,
-   1797441250985
+   82.89,
+   1797442149477
   ],
   "LAYER": [
-   44.01,
-   1797441250985
+   44,
+   1797442149477
   ],
   "PUMP": [
    68.99,
-   1797441250985
+   1797442149477
   ],
   "VANA": [
    37.23,
-   1797441250985
+   1797442149477
   ],
   "ZBT": [
    48,
-   1797441250985
+   1797442149477
   ],
   "KITE": [
-   48.71,
-   1797441250985
+   48.7,
+   1797442149477
   ],
   "SUI": [
    71.92,
-   1797441250985
+   1797442149477
   ],
   "ATH": [
    44.06,
-   1797441250985
+   1797442149477
   ],
   "AIXBT": [
    46.14,
-   1797441250985
+   1797442149477
   ],
   "TRIA": [
    37.29,
-   1797441250985
+   1797442149477
   ],
   "PEPE": [
    75.62,
-   1797441250985
+   1797442149477
   ],
   "DOS": [
-   40.73,
-   1797441250985
+   40.71,
+   1797442149477
   ],
   "QUANT": [
    41.98,
-   1797441250985
+   1797442149477
   ],
   "GLM": [
    44.31,
-   1797441250985
+   1797442149477
   ],
   "ACH": [
    44.12,
-   1797440345695
+   1797442149477
   ],
   "PLUME": [
    47.05,
-   1797441250985
+   1797442149477
   ],
   "RE": [
    38.93,
-   1797441250985
+   1797442149477
   ],
   "BCH": [
    72.96,
-   1797441250985
+   1797442149477
   ],
   "BLUR": [
-   37.93,
-   1797441250985
+   37.94,
+   1797442149477
   ],
   "SENT": [
    53.84,
-   1797441250985
+   1797442149477
   ],
   "ALLO": [
    53.43,
-   1797440345695
+   1797442149477
   ],
   "YGG": [
-   52.6,
-   1797441250985
+   52.59,
+   1797442149477
   ],
   "METIS": [
-   41.96,
-   1797441250985
+   41.95,
+   1797442149477
   ],
   "GRAM": [
    59.95,
-   1797441250985
+   1797442149477
   ],
   "ZK": [
    48.07,
-   1797441250985
+   1797442149477
   ],
   "AVNT": [
    43.79,
-   1797441250985
+   1797442149477
   ],
   "HMSTR": [
    50.98,
-   1797441250985
+   1797442149477
   ],
   "AGLD": [
    46.08,
-   1797441250985
+   1797442149477
   ],
   "ONT": [
    45.81,
-   1797440345695
+   1797442149477
   ],
   "ALGO": [
-   59.99,
-   1797441250985
+   60,
+   1797442149477
   ],
   "ADA": [
    68.6,
-   1797441250985
+   1797442149477
   ],
   "TRUMP": [
    62.59,
-   1797441250985
+   1797442149477
   ],
   "ME": [
-   37.95,
-   1797440345695
+   37.97,
+   1797442149477
   ],
   "GALA": [
    51.97,
-   1797441250985
+   1797442149477
   ],
   "BONK": [
    51.01,
-   1797441250985
+   1797442149477
   ],
   "UB": [
    50.57,
-   1797441250985
+   1797442149477
   ],
   "BICO": [
    42.95,
-   1797441250985
+   1797442149477
   ],
   "PROS": [
-   51.93,
-   1797441250985
+   51.94,
+   1797442149477
   ],
   "OFC": [
    35.05,
-   1797441250985
+   1797442149477
   ],
   "SATS": [
    45.03,
-   1797441250985
+   1797442149477
   ],
   "MORPHO": [
    51,
-   1797441250985
+   1797442149477
   ],
   "QTUM": [
    39.01,
-   1797441250985
+   1797442149477
   ],
   "SPACE": [
    51.57,
-   1797440345695
+   1797442149477
   ],
   "BRETT": [
    42.26,
    1797441250985
   ],
   "SOL": [
-   83.03,
-   1797441250985
+   83.02,
+   1797442149477
   ],
   "RIVER": [
-   48.02,
-   1797441250985
+   48.04,
+   1797442149477
   ],
   "STABLE": [
    30.05,
@@ -9383,107 +9383,107 @@
   ],
   "USDC": [
    48.97,
-   1797441250985
+   1797442149477
   ],
   "AT": [
    37.03,
-   1797441250985
+   1797442149477
   ],
   "WLD": [
    63.94,
-   1797441250985
+   1797442149477
   ],
   "AKE": [
    51.99,
-   1797441250985
+   1797442149477
   ],
   "XDP": [
-   41.34,
-   1797441250985
+   41.35,
+   1797442149477
   ],
   "KSM": [
-   43.06,
-   1797441250985
+   43.05,
+   1797442149477
   ],
   "IRYS": [
    52.07,
-   1797441250985
+   1797442149477
   ],
   "UMA": [
-   36.86,
-   1797441250985
+   36.85,
+   1797442149477
   ],
   "AEON": [
    40.96,
-   1797441250985
+   1797442149477
   ],
   "NES": [
-   43.45,
-   1797441250985
+   43.43,
+   1797442149477
   ],
   "JUP": [
    60.05,
-   1797441250985
+   1797442149477
   ],
   "PYTH": [
    54.04,
-   1797441250985
+   1797442149477
   ],
   "MAGIC": [
    53.17,
-   1797441250985
+   1797442149477
   ],
   "ORDI": [
-   55.06,
-   1797441250985
+   55.04,
+   1797442149477
   ],
   "TURBO": [
    44.02,
-   1797441250985
+   1797442149477
   ],
   "MUBARAK": [
    52.97,
-   1797441250985
+   1797442149477
   ],
   "VIRTUAL": [
-   52.01,
-   1797441250985
+   52,
+   1797442149477
   ],
   "ONDO": [
-   61.81,
-   1797440345695
+   61.8,
+   1797442149477
   ],
   "LTC": [
    73.6,
-   1797441250985
+   1797442149477
   ],
   "SPK": [
    51.07,
-   1797441250985
+   1797442149477
   ],
   "ASTER": [
-   62.91,
-   1797441250985
+   62.9,
+   1797442149477
   ],
   "IOST": [
    48.99,
-   1797441250985
+   1797442149477
   ],
   "BNB": [
    71.02,
-   1797441250985
+   1797442149477
   ],
   "SAHARA": [
    39.15,
-   1797440345695
+   1797442149477
   ],
   "MON": [
    52.62,
-   1797441250985
+   1797442149477
   ],
   "RSR": [
    46.76,
-   1797441250985
+   1797442149477
   ],
   "KAITO": [
    50,
@@ -9491,11 +9491,11 @@
   ],
   "ENA": [
    67.84,
-   1797441250985
+   1797442149477
   ],
   "USELESS": [
    53.43,
-   1797441250985
+   1797442149477
   ],
   "RLS": [
    37.04,
@@ -9503,59 +9503,59 @@
   ],
   "GRT": [
    43.05,
-   1797441250985
+   1797442149477
   ],
   "LIGHT": [
-   48.64,
-   1797441250985
+   48.63,
+   1797442149477
   ],
   "LAB": [
    47.79,
-   1797441250985
+   1797442149477
   ],
   "FIL": [
    65.17,
-   1797440345695
+   1797442149477
   ],
   "CP": [
    27.99,
-   1797441250985
+   1797442149477
   ],
   "0G": [
-   44.6,
-   1797441250985
+   44.59,
+   1797442149477
   ],
   "GRASS": [
-   54.48,
-   1797441250985
+   54.47,
+   1797442149477
   ],
   "KMNO": [
-   44.93,
-   1797440345695
+   44.92,
+   1797442149477
   ],
   "OPN": [
    43.98,
-   1797441250985
+   1797442149477
   ],
   "FET": [
-   43.9,
-   1797440345695
+   43.89,
+   1797442149477
   ],
   "ONE": [
    44.97,
-   1797441250985
+   1797442149477
   ],
   "ESP": [
    44.97,
-   1797441250985
+   1797442149477
   ],
   "NIGHT": [
    59.13,
-   1797440345695
+   1797442149477
   ],
   "ETHFI": [
    57.06,
-   1797441250985
+   1797442149477
   ],
   "SSV": [
    45.56,
@@ -9563,191 +9563,191 @@
   ],
   "PENGU": [
    58.77,
-   1797440345695
+   1797442149477
   ],
   "RESOLV": [
    47.09,
-   1797441250985
+   1797442149477
   ],
   "UP": [
    39.03,
-   1797441250985
+   1797442149477
   ],
   "MET": [
-   49.66,
-   1797441250985
+   49.65,
+   1797442149477
   ],
   "SAND": [
    55.08,
    1797441250985
   ],
   "CASHCAT": [
-   45.04,
-   1797441250985
+   45.03,
+   1797442149477
   ],
   "MANA": [
    45.08,
-   1797441250985
+   1797442149477
   ],
   "POPCAT": [
    41,
-   1797441250985
+   1797442149477
   ],
   "TAO": [
    65.76,
-   1797441250985
+   1797442149477
   ],
   "FLOW": [
    39.07,
-   1797441250985
+   1797442149477
   ],
   "S": [
    47.96,
-   1797439446184
+   1797442149477
   ],
   "ARKM": [
    43.14,
-   1797441250985
+   1797442149477
   ],
   "CNPY": [
    30.24,
    1797440345695
   ],
   "SLX": [
-   44.55,
-   1797441250985
+   44.53,
+   1797442149477
   ],
   "ARX": [
    43.82,
-   1797441250985
+   1797442149477
   ],
   "APR": [
-   38.02,
-   1797441250985
+   38.01,
+   1797442149477
   ],
   "ZORA": [
    42.01,
-   1797441250985
+   1797442149477
   ],
   "BAT": [
-   50.89,
-   1797441250985
+   50.88,
+   1797442149477
   ],
   "HYPE": [
    83.92,
-   1797441250985
+   1797442149477
   ],
   "SOON": [
-   54.83,
-   1797441250985
+   54.82,
+   1797442149477
   ],
   "MMT": [
-   56.31,
-   1797441250985
+   56.32,
+   1797442149477
   ],
   "STRN": [
    48.98,
-   1797441250985
+   1797442149477
   ],
   "POL": [
    54.98,
-   1797441250985
+   1797442149477
   ],
   "PROVE": [
    44.05,
-   1797441250985
+   1797442149477
   ],
   "ZIL": [
    42.05,
-   1797441250985
+   1797442149477
   ],
   "PARTI": [
    48.85,
-   1797441250985
+   1797442149477
   ],
   "NEAR": [
-   73.05,
-   1797441250985
+   73.04,
+   1797442149477
   ],
   "ZETA": [
    38.5,
-   1797441250985
+   1797442149477
   ],
   "HBAR": [
    60.02,
-   1797441250985
+   1797442149477
   ],
   "BILL": [
    38.02,
-   1797441250985
+   1797442149477
   ],
   "AXS": [
    47.84,
    1797441250985
   ],
   "SPX": [
-   43.98,
-   1797440345695
+   43.99,
+   1797442149477
   ],
   "WIF": [
-   57.28,
-   1797441250985
+   57.27,
+   1797442149477
   ],
   "RECALL": [
    38.81,
    1797441250985
   ],
   "SUSHI": [
-   46.78,
-   1797440345695
+   46.77,
+   1797442149477
   ],
   "RAVE": [
    46.64,
-   1797441250985
+   1797442149477
   ],
   "DASH": [
-   55.85,
-   1797440345695
+   55.82,
+   1797442149477
   ],
   "TRUST": [
    43.67,
-   1797441250985
+   1797442149477
   ],
   "GPS": [
    45.96,
-   1797441250985
+   1797442149477
   ],
   "CRO": [
-   49.9,
-   1797441250985
+   49.89,
+   1797442149477
   ],
   "STRK": [
    57.86,
-   1797441250985
+   1797442149477
   ],
   "INJ": [
    65.11,
-   1797441250985
+   1797442149477
   ],
   "ENJ": [
    45.46,
-   1797441250985
+   1797442149477
   ],
   "OKB": [
    68.77,
-   1797441250985
+   1797442149477
   ],
   "WCT": [
    41.57,
-   1797441250985
+   1797442149477
   ],
   "AVAX": [
-   68.43,
-   1797440345695
+   68.42,
+   1797442149477
   ],
   "ACT": [
-   51.18,
-   1797441250985
+   51.19,
+   1797442149477
   ],
   "MOODENG": [
    51.05,
@@ -9755,15 +9755,15 @@
   ],
   "NOT": [
    43.8,
-   1797441250985
+   1797442149477
   ],
   "AERO": [
    54.71,
-   1797441250985
+   1797442149477
   ],
   "STX": [
-   54.01,
-   1797441250985
+   54,
+   1797442149477
   ],
   "GIGGLE": [
    46.66,
@@ -9771,59 +9771,59 @@
   ],
   "AUCTION": [
    46.04,
-   1797441250985
+   1797442149477
   ],
   "SHIB": [
    63.77,
-   1797441250985
+   1797442149477
   ],
   "GMX": [
-   50.93,
-   1797441250985
+   50.92,
+   1797442149477
   ],
   "ZRO": [
-   58.64,
-   1797441250985
+   58.63,
+   1797442149477
   ],
   "ARB": [
    65.01,
-   1797441250985
+   1797442149477
   ],
   "MINA": [
    46.74,
    1797441250985
   ],
   "IMX": [
-   46.98,
-   1797441250985
+   46.97,
+   1797442149477
   ],
   "LINEA": [
    49.03,
-   1797441250985
+   1797442149477
   ],
   "BASED": [
-   50.78,
-   1797440345695
+   50.77,
+   1797442149477
   ],
   "FOGO": [
-   35.93,
-   1797441250985
+   35.92,
+   1797442149477
   ],
   "XTZ": [
    46.78,
-   1797441250985
+   1797442149477
   ],
   "PIPPIN": [
    53.99,
-   1797441250985
+   1797442149477
   ],
   "ANIME": [
    42.01,
-   1797441250985
+   1797442149477
   ],
   "DYDX": [
-   48.8,
-   1797440345695
+   48.78,
+   1797442149477
   ],
   "LA": [
    39.94,
@@ -9831,19 +9831,19 @@
   ],
   "JCT": [
    26.21,
-   1797441250985
+   1797442149477
   ],
   "FLOCK": [
    33.35,
-   1797441250985
+   1797442149477
   ],
   "CHZ": [
    47.05,
-   1797441250985
+   1797442149477
   ],
   "INIT": [
    52.62,
-   1797441250985
+   1797442149477
   ],
   "AAVE": [
    68.51,
@@ -9851,7 +9851,7 @@
   ],
   "ZAMA": [
    53.09,
-   1797441250985
+   1797442149477
   ],
   "MERL": [
    54.83,
@@ -9859,63 +9859,63 @@
   ],
   "EGLD": [
    41.07,
-   1797441250985
+   1797442149477
   ],
   "LUNA": [
-   46.48,
-   1797441250985
+   46.47,
+   1797442149477
   ],
   "TRX": [
-   59.95,
-   1797440345695
+   59.96,
+   1797442149477
   ],
   "BEAT": [
-   46.37,
-   1797441250985
+   46.36,
+   1797442149477
   ],
   "BABY": [
    36.45,
-   1797441250985
+   1797442149477
   ],
   "DATA": [
-   40.68,
-   1797441250985
+   40.67,
+   1797442149477
   ],
   "EDEN": [
    33.5,
-   1797441250985
+   1797442149477
   ],
   "MEGA": [
    54.76,
-   1797441250985
+   1797442149477
   ],
   "ICP": [
    59.13,
-   1797441250985
+   1797442149477
   ],
   "BAND": [
    45.48,
-   1797441250985
+   1797442149477
   ],
   "LDO": [
    52.53,
-   1797441250985
+   1797442149477
   ],
   "ZRX": [
    44.43,
-   1797441250985
+   1797442149477
   ],
   "ZEC": [
-   77.59,
-   1797441250985
+   77.57,
+   1797442149477
   ],
   "SIGN": [
-   48.58,
-   1797441250985
+   48.57,
+   1797442149477
   ],
   "CT": [
    40.77,
-   1797441250985
+   1797442149477
   ],
   "TRUTH": [
    39.33,
@@ -9923,55 +9923,55 @@
   ],
   "YFI": [
    48.12,
-   1797441250985
+   1797442149477
   ],
   "1INCH": [
-   44.19,
-   1797440345695
+   44.18,
+   1797442149477
   ],
   "FARTCOIN": [
    52.74,
-   1797441250985
+   1797442149477
   ],
   "API3": [
    42.45,
-   1797441250985
+   1797442149477
   ],
   "DOT": [
-   60.64,
-   1797441250985
+   60.63,
+   1797442149477
   ],
   "JELLYJELLY": [
-   51.22,
-   1797441250985
+   51.21,
+   1797442149477
   ],
   "COAI": [
    42.01,
-   1797441250985
+   1797442149477
   ],
   "WLFI": [
    46.07,
-   1797441250985
+   1797442149477
   ],
   "LQTY": [
    42.75,
-   1797441250985
+   1797442149477
   ],
   "IOTA": [
    44.39,
-   1797441250985
+   1797442149477
   ],
   "TRB": [
-   56.01,
-   1797440345695
+   56,
+   1797442149477
   ],
   "CFX": [
-   50.47,
-   1797440345695
+   50.45,
+   1797442149477
   ],
   "BARD": [
    46.01,
-   1797441250985
+   1797442149477
   ],
   "BLEND": [
    41.52,
@@ -9979,23 +9979,23 @@
   ],
   "ZEN": [
    47.08,
-   1797441250985
+   1797442149477
   ],
   "2Z": [
    41.07,
-   1797441250985
+   1797442149477
   ],
   "YB": [
-   45.27,
-   1797441250985
+   45.28,
+   1797442149477
   ],
   "AI": [
    47.04,
    1797441250985
   ],
   "RENDER": [
-   55.99,
-   1797441250985
+   55.98,
+   1797442149477
   ],
   "ETC": [
    61.88,
@@ -10003,127 +10003,127 @@
   ],
   "O": [
    52.01,
-   1797441250985
+   1797442149477
   ],
   "MEW": [
    48.03,
-   1797441250985
+   1797442149477
   ],
   "CRV": [
    56.6,
-   1797441250985
+   1797442149477
   ],
   "BIGTIME": [
    41.58,
-   1797441250985
+   1797442149477
   ],
   "ORDER": [
    45.72,
-   1797441250985
+   1797442149477
   ],
   "THETA": [
-   43.86,
-   1797440345695
+   43.85,
+   1797442149477
   ],
   "PONS": [
    48.64,
-   1797441250985
+   1797442149477
   ],
   "A": [
    47.92,
-   1797441250985
+   1797442149477
   ],
   "ROBO": [
    35.98,
-   1797441250985
+   1797442149477
   ],
   "BREV": [
    43.59,
-   1797441250985
+   1797442149477
   ],
   "BTC": [
    81.95,
-   1797441250985
+   1797442149477
   ],
   "NMR": [
    39.93,
-   1797441250985
+   1797442149477
   ],
   "LINK": [
    71.09,
-   1797441250985
+   1797442149477
   ],
   "XPL": [
-   56.51,
-   1797440345695
+   56.48,
+   1797442149477
   ],
   "COMP": [
    49.72,
    1797440345695
   ],
   "CC": [
-   54.68,
-   1797441250985
+   54.67,
+   1797442149477
   ],
   "DNA": [
    39.22,
-   1797441250985
+   1797442149477
   ],
   "HOME": [
-   47.92,
-   1797441250985
+   47.91,
+   1797442149477
   ],
   "KAT": [
-   39.98,
-   1797440345695
+   39.97,
+   1797442149477
   ],
   "JTO": [
    50.04,
-   1797441250985
+   1797442149477
   ],
   "TIA": [
    58.99,
-   1797441250985
+   1797442149477
   ],
   "SKY": [
    55.03,
-   1797441250985
+   1797442149477
   ],
   "ENS": [
    47.02,
-   1797441250985
+   1797442149477
   ],
   "CAP": [
-   53.69,
-   1797440345695
+   53.68,
+   1797442149477
   ],
   "BOME": [
    49.04,
-   1797441250985
+   1797442149477
   ],
   "PIEVERSE": [
    65.01,
-   1797441250985
+   1797442149477
   ],
   "GAS": [
    42.24,
-   1797441250985
+   1797442149477
   ],
   "SEI": [
-   54.5,
-   1797441250985
+   54.49,
+   1797442149477
   ],
   "OP": [
    60.04,
-   1797441250985
+   1797442149477
   ],
   "BIO": [
    44.97,
-   1797441250985
+   1797442149477
   ],
   "CORE": [
    42.1,
-   1797441250985
+   1797442149477
   ],
   "MOVE": [
    39.5,
@@ -10131,83 +10131,83 @@
   ],
   "SAPIEN": [
    31.58,
-   1797441250985
+   1797442149477
   ],
   "ETHW": [
    42.83,
-   1797441250985
+   1797442149477
   ],
   "ATOM": [
-   55.96,
-   1797441250985
+   55.95,
+   1797442149477
   ],
   "BSB": [
    44.97,
-   1797441250985
+   1797442149477
   ],
   "VVV": [
    64.89,
-   1797441250985
+   1797442149477
   ],
   "CVX": [
-   39.03,
-   1797441250985
+   39.02,
+   1797442149477
   ],
   "GRVT": [
    50.98,
-   1797441250985
+   1797442149477
   ],
   "CELO": [
    44.29,
-   1797441250985
+   1797442149477
   ],
   "DGAI": [
    58.49,
-   1797441250985
+   1797442149477
   ],
   "AR": [
    49.56,
-   1797440345695
+   1797442149477
   ],
   "AZTEC": [
-   34.04,
-   1797441250985
+   34.05,
+   1797442149477
   ],
   "KII": [
    44.72,
-   1797441250985
+   1797442149477
   ],
   "WET": [
    41.03,
-   1797441250985
+   1797442149477
   ],
   "HUMA": [
-   47.79,
-   1797439446184
+   47.77,
+   1797442149477
   ],
   "AEVO": [
    45.73,
-   1797441250985
+   1797442149477
   ],
   "AXIS": [
    20.02,
-   1797441250985
+   1797442149477
   ],
   "BERA": [
-   43.95,
-   1797440345695
+   43.94,
+   1797442149477
   ],
   "WOO": [
    39.82,
-   1797441250985
+   1797442149477
   ],
   "PEOPLE": [
-   50.17,
-   1797441250985
+   50.16,
+   1797442149477
   ],
   "PENDLE": [
-   47.63,
-   1797441250985
+   47.61,
+   1797442149477
   ],
   "CHIP": [
    48.01,
@@ -10219,15 +10219,15 @@
   ],
   "GMT": [
    42.06,
-   1797441250985
+   1797442149477
   ],
   "MASK": [
-   44.97,
-   1797440345695
+   44.96,
+   1797442149477
   ],
   "OPG": [
    49.34,
-   1797441250985
+   1797442149477
   ],
   "ENSO": [
    43.78,
@@ -10235,11 +10235,11 @@
   ],
   "SHELL": [
    46.33,
-   1797441250985
+   1797442149477
   ],
   "XRP": [
    80.35,
-   1797441250985
+   1797442149477
   ]
  }
 }
